@@ -1,6 +1,6 @@
 # Using the two orientations together
 
-Alejandro Perez-Valseca · 20 December 2026 · [Exact comparison](../pruebas/reverse.py) · [Independent checks](../pruebas/reverse_audit.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Python integer comparison](../pruebas/reverse.py) · [Second calculation](../pruebas/reverse_audit.py)
 
 **Theorem.** [Goss's bound](https://zenodo.org/records/21430486) holds for every $k\ge248$. In particular **$N(255,2)=65\,025$**. With the [integer checks](goss.md) at the smaller lengths and the [periodic construction](../RESULTS.md#the-counterexample), this gives the entire family
 

@@ -1,6 +1,6 @@
 # Two interlaced diagonals and weighted tests
 
-Alejandro Perez-Valseca · 20 December 2026 · [Exact comparison](../pruebas/twin.py) · [Independent checks](../pruebas/twin_audit.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Python integer comparison](../pruebas/twin.py) · [Second calculation](../pruebas/twin_audit.py)
 
 **Theorem.** [Goss's bound](https://zenodo.org/records/21430486) holds for every $k\ge818$. For $k\equiv3\pmod4$ it holds from $k\ge679$. Consequently the [periodic construction](../RESULTS.md#the-counterexample) gives
 

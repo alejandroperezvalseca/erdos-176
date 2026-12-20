@@ -7,6 +7,7 @@ from odd import covered
 from twin import gap
 from kernel import gap as kernel_gap
 from reverse import gap as reverse_gap
+from quarter import gap as quarter_gap
 
 
 def remaining():
@@ -22,6 +23,8 @@ def remaining():
         if 191 <= k < 818 and kernel_gap(k) > 0:
             continue
         if 191 <= k < 386 and reverse_gap(k) > 0:
+            continue
+        if k in (243, 247) and quarter_gap(k) > 0:
             continue
         if not any((k+1) % r == 0 for r in range(3, isqrt(k//100)+1, 2)):
             yield k

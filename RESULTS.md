@@ -4,7 +4,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
-The [two-orientation argument](notes/reverse.md) gives **$N(k,2)\le k^2$ for every $k\ge248$**. Together with the [integer checks](notes/goss.md) through 127, it gives **$N(2^m-1,2)=(2^m-1)^2$ for every $m\ge2$**, including $N(255,2)=65\,025$, $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$. The finite part uses [reversed tests](pruebas/reverse.py) below 386, [periodic projection](notes/kernel.md) from 386 to 817 and [two diagonal strings](notes/twin.md) from 818 to 1939. [Lean verifies the earlier bound](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ using the standard mathlib axioms.
+The [four-shift argument](notes/quarter.md) gives **$N(k,2)\le k^2$ for every $k\ge242$**. Together with the [integer checks](notes/goss.md) through 127, it gives **$N(2^m-1,2)=(2^m-1)^2$ for every $m\ge2$**, including $N(255,2)=65\,025$, $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$. The written proof uses Python integer comparisons in three ranges. It uses [the extra count at 243 and 247](pruebas/quarter.py), [reversed tests](pruebas/reverse.py) from 248 to 385, [periodic projection](notes/kernel.md) from 386 to 817 and [two diagonal strings](notes/twin.md) from 818 to 1939. [Lean verifies the earlier bound](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ using the standard mathlib axioms.
 
 **Among primes $p\ge11$, the first exception to the prime formula is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 
@@ -90,14 +90,14 @@ The standalone proof depends only on propext and Quot.sound. The general Mersenn
 
 ## Goss's conjecture
 
-The [explicit quadratic test](notes/goss.md) works through $k=199$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
+The [explicit quadratic test](notes/goss.md) works through $k=201$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
 
 In particular, 127 is another prime counterexample. The proposed formula gives 16004. The [direct lower-bound check](pruebas/mersenne.py) tests all 1,024,128 progressions in the length-16128 witness, with 512,064 sums of each sign. The upper bound at 127 uses the integer checker. The Lean proof of the lower construction applies for every exponent.
 
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 199
+tmp/check-goss 3 201
 ~~~
 
 For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ with indices from zero. It suffices to show

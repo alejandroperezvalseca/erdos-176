@@ -106,19 +106,22 @@ def polynomial(k, m, height):
     return c, fee
 
 
-def compare(k):
+def compare(k, bounds=None, height=None, parts=1024):
     p, q, t = k+1, k-1, k*(k-1)
-    m, height = parameters(k)
-    bounds = [band(k, j) for j in range(m+1)]
-    require(bounds == [strip(k, j) for j in range(m+1)])
+    if bounds is None:
+        m, height = parameters(k)
+        bounds = [band(k, j) for j in range(m+1)]
+        require(bounds == [strip(k, j) for j in range(m+1)])
+        hi = min(p*q*q, 2*min(triangular(k, l) for l in range(1, isqrt(k)+2)))
+    else:
+        m, hi = len(bounds)-1, p*q*q
     lo = bounds[0]
-    hi = min(p*q*q, 2*min(triangular(k, l) for l in range(1, isqrt(k)+2)))
     if lo > hi:
         return lo-hi
     c, fee = polynomial(k, m, height)
     actual, charge, den = projection(k, m, height)
     require(charge == fee*den and all(a == b*den for a, b in zip(actual, c)))
-    width = ceil(R(hi-lo+1, 1024))
+    width = ceil(R(hi-lo+1, parts))
     best = None
     for l in range(lo, hi+1, width):
         r = min(l+width-1, hi)

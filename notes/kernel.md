@@ -1,6 +1,6 @@
 # Cancelling a periodic part of the window sums
 
-Alejandro Perez-Valseca · 20 December 2026 · [Exact comparison](../pruebas/kernel.py) · [Independent checks](../pruebas/kernel_audit.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Python integer comparison](../pruebas/kernel.py) · [Second calculation](../pruebas/kernel_audit.py)
 
 **Theorem.** [Goss's conjectured bound](https://zenodo.org/records/21430486) holds for all $k\ge386$. For $k\equiv3\pmod4$ it holds from $k=319$. In particular the [periodic lower bound](../RESULTS.md#the-counterexample) gives
 
