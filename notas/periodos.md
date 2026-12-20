@@ -58,3 +58,7 @@ Todos los pasos $0<d<T$ satisfacen $|S_d(a)|=1$ para todo inicio. El paso $T/2$ 
 Fijemos un paso $0<d<T$. En un recorrido de $T$ términos, la suma $A$ no cambia al desplazar el inicio un puesto de la progresión. Al quitar cualquiera de sus términos $u$, los demás forman una progresión de $k$ términos en el ciclo, por lo que $|A-u|=1$. Si $A\ne0$, esto obliga a que todos los signos sean iguales, lo que contradice $k>1$. Luego $A=0$.
 
 Si $T$ tuviera un divisor impar $r>1$, el paso $T/r$ recorrería $T/r$ veces el mismo ciclo de longitud impar $r$. Su suma no podría ser cero. Por tanto $T$ es potencia de dos. En sentido contrario, la [prueba por emparejamiento](mersenne.md) funciona siempre que las dos mitades sean opuestas. Esto prueba la suficiencia y el recuento.
+
+## Comprobación formal
+
+En [Classification.lean](../formal/Erdos176/Period/Classification.lean), el teorema `Erdos176.Period.classify` prueba la equivalencia para cada sucesión periódica y `Erdos176.Period.exists_short` da la equivalencia de existencia. El [segundo momento](../formal/Erdos176/Period/Energy.lean), los [pasos de borde](../formal/Erdos176/Period/Lines.lean), el [periodo doble](../formal/Erdos176/Period/Double.lean), la [restricción del periodo](../formal/Erdos176/Period/Size.lean) y [la reducción por bisección](../formal/Erdos176/Period/Balance.lean) se verifican simbólicamente. El recuento de palabras es la consecuencia elemental de poder escoger libremente la primera mitad.

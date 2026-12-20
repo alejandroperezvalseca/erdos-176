@@ -6,6 +6,8 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 La [construcción de periodo 32](notas/mersenne.md) evita el umbral en 960 posiciones. Así $N(31,2)\ge961$, por encima del valor conjeturado 932. En general, si $k=2^m-1$ con $m\ge2$, se obtiene $N(k,2)\ge k^2$ por emparejamiento de términos.
 
+La [clasificación de periodos cortos](notas/periodos.md) demuestra que, para $k\ge7$ impar y $N=k(k-1)+2$, un contraejemplo de periodo $T\le2k$ existe si y solo si $k+1$ es potencia de dos. En ese caso $T=k+1$ y la segunda mitad del patrón es la primera con signo invertido. Para los demás $k$ impares, la clasificación deja abiertas las sucesiones de periodo mayor.
+
 ## Valores exactos
 
 **$N(19,2)=344$.** Existe un ejemplo en 343 y en 344 una combinación de cuadrados enteros descarta cualquier ejemplo. La [prueba con el certificado](notas/certificado.md) explica ambos lados y los antecedentes. El [teorema de Lean](formal/Erdos176/Nineteen.lean) establece la equivalencia para todo tamaño del intervalo.
