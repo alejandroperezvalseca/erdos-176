@@ -44,6 +44,8 @@ El paso 32 aparece por primera vez al añadir la posición 961. La progresión $
 
 ## Comprobación formal de la refutación
 
+El [archivo autónomo](../pruebas/Contraejemplo31.lean) comprueba el caso 31 solo con la biblioteca estándar de Lean 4.28.0. Define la primalidad por divisores, demuestra que ninguno de los enteros de 2 a 30 divide a 31 y para cada paso de 1 a 31 encuentra una separación de 1, 2, 4, 8 o 16 puestos que invierte el signo. Así prueba que se evita el umbral en todo intervalo de longitud a lo sumo 960. Se puede revisar con `lean pruebas/Contraejemplo31.lean`.
+
 En [Mersenne.lean](../formal/Erdos176/Mersenne.lean), la prueba de cancelación es por inducción en el exponente. Con paso impar se emparejan directamente las dos mitades. Para un paso par se dividen el paso y el tamaño de los bloques por dos y se aplica la hipótesis a cada mitad. El teorema `mersenne_lower` prueba que para $k+1=2\cdot2^m$, $k\ge2$ y $n<k^2$ existe una sucesión que evita el umbral.
 
 El teorema `prime_formula_false` refuta incluso la afirmación más débil de que $p(p-1)+2$ posiciones basten para todos los primos $p\ge11$. Lean comprueba que 31 es primo y que $932<961$. Ningún paso de esta refutación usa `native_decide`, los pesos de un certificado ni una búsqueda exhaustiva.
