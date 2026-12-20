@@ -10,6 +10,8 @@ N(2^m-1,2)=(2^m-1)^2\qquad (m\ge13)
 
 by the [periodic construction](../RESULTS.md#the-counterexample).
 
+The [centered tests](center.md) use the intermediate column estimates below to reduce the threshold to $1940$.
+
 The [grid proof](grid.md) counts errors in individual columns. A column with many errors can be expensive in that count, even though relatively few pairs can use it. We cap both the number of pairs we demand and the number of errors we charge. The cap allows a sharper conversion from errors to variance.
 
 ## 1. Charging one step at a time

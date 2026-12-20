@@ -8,7 +8,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Algebra and indexing checks](../
 \boxed{N(k,2)\le k^2+3k.}
 ```
 
-Here $N(k,2)$ is the least length forcing a sum of absolute value at least two on a $k$-term arithmetic progression with positive step, for every string of signs. The argument below proves the bound for all odd $k\ge101$. The [integer certificates](goss.md) give the stronger bound $k^2$ for all odd $k\le157$. For even $k$, consecutive windows of sum zero force period $k$, contradicting the progression with step $k$ at length $k(k-1)+1$.
+Here $N(k,2)$ is the least length forcing a sum of absolute value at least two on a $k$-term arithmetic progression with positive step, for every string of signs. The argument below proves the bound for all odd $k\ge101$. The [integer certificates](goss.md) give the stronger bound $k^2$ for all odd $k\le165$. For even $k$, consecutive windows of sum zero force period $k$, contradicting the progression with step $k$ at length $k(k-1)+1$.
 
 The [periodic construction](../RESULTS.md#the-counterexample) gives $N(k,2)\ge k^2$ when $k=2^m-1$, $m\ge2$. The [prime lower bound](../formal/Erdos176/PrimeLower.lean) gives $N(p,2)\ge p(p-1)+2$ for every odd prime $p$. Consequently
 
