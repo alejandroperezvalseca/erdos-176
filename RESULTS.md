@@ -1,10 +1,12 @@
-# A counterexample at 31 and exact thresholds for fixed-length progressions
+# Discrepancy on fixed-length progressions, sharp leading term and exact thresholds
 
 Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.md)
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
 **The first exception in this range is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
+
+The [general bound](notes/linear.md) is $N(k,2)\le k^2+3k$ for every $k\ge2$. The leading coefficient is sharp by the construction below. The proof for the unbounded odd range starts at 101. It uses a double count and a local inequality on strings of signs.
 
 ## The counterexample
 
@@ -99,7 +101,7 @@ $$
 
 Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). Proving this matrix inequality uniformly remains open here.
 
-## An upper bound for all lengths
+## A separate formal bound
 
 For $k\ge3$ the [quartic weight argument](notes/quartic.md) gives $N(k,2)\le \lceil9(k^2-1)/5\rceil-1$. The argument uses the [weighted second moment](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) with a different weight and a joint positivity lemma for pairs of slots with the same separation. The [algebra check](pruebas/quartic.py) uses the degree bounds and all 588 coefficients of five polynomials in the binomial basis.
 
