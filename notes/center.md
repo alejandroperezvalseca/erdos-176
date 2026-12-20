@@ -10,6 +10,8 @@ N(2^m-1,2)=(2^m-1)^2\qquad (m\ge11).
 
 An avoiding word must contain many pairs of opposite signs in the same column modulo $k+1$. We count these pairs at one end of a progression, carry the count a few positions into the progression, and use the fact that the resulting tests have small pairwise inner products.
 
+The [interior-row proof](interior.md) improves the Lean thresholds by applying the first grid test inside each strip. The original argument below still gives an independent proof from 1940.
+
 ## 1. The input from the cycle
 
 Fix an odd $k\ge1940$. Write $p=k+1$, $q=k-1$, $n=k^2$. Suppose $f$ is a string of $n$ signs, indexed from zero, in which every $k$-term arithmetic progression with nonzero step sums to $\pm1$. Let $B$ be the sum of squares of all $p$-term progression sums with positive step. The [stability estimate](stability.md) gives, with $L=19$,

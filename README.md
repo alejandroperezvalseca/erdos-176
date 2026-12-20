@@ -10,6 +10,8 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
 
+The [Lean proof with centered strips](notes/interior.md) now gives the square bound for every $k\ge1389$ and for $k\equiv3\pmod4$ from $894$. In particular Lean proves [the exact threshold at 1023](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms.
+
 **An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
 ```math
@@ -70,6 +72,7 @@ python3 pruebas/large.py
 python3 pruebas/grid.py
 python3 pruebas/cap.py
 python3 pruebas/center.py
+python3 pruebas/interior.py
 python3 pruebas/odd.py
 python3 pruebas/square.py
 python3 pruebas/square_audit.py

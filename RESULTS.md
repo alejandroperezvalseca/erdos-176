@@ -6,7 +6,7 @@ Let $N(k,\ell)$ be the least length such that every string of signs of that leng
 
 The [proof of Goss's conjecture](notes/square.md) gives **$N(k,2)\le k^2$ for every $k\ge2$**. With the [known stripe construction](#the-counterexample), it gives **$N(2^m-1,2)=(2^m-1)^2$ for every $m\ge2$**, including $N(255,2)=65\,025$, $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$.
 
-The proof below 1940 uses an [integer matrix test](notes/goss.md) at 101 odd lengths, [column scores](notes/profile.md) at eight and a [short comparison](notes/square.md#3-short-comparison) at 860. [Lean proves the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ using the standard mathlib axioms. The [reproduction guide](notes/square.md#5-reproduction) distinguishes recalculating the matrix pivots from reading the saved table.
+The proof below 1940 uses an [integer matrix test](notes/goss.md) at 101 odd lengths, [column scores](notes/profile.md) at eight and a [short comparison](notes/square.md#3-short-comparison) at 860. The [later proof in Lean](formal/Erdos176/Cycle/Bound.lean) applies for every $k\ge1389$ and for $k\equiv3\pmod4$ with $k\ge894$. It uses [a count restricted to the interior rows](notes/interior.md) and the standard mathlib axioms. The [reproduction guide](notes/square.md#5-reproduction) distinguishes recalculating the matrix pivots from reading the saved table.
 
 **Among primes $p\ge11$, the first exception to the prime formula is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 
