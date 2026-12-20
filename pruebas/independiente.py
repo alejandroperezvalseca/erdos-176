@@ -76,7 +76,7 @@ def descomponer(matriz, total):
     # Si Q = L Lᵀ + E, entonces xᵀQx ≥ -∑|Eᵢⱼ| para todo vector de signos.
     # Se usa isqrt únicamente para elegir los enteros de L.
     n = len(matriz)
-    escala = 1 << 20
+    escala = 1
     Q = [[x*escala**2 for x in fila] for fila in matriz]
     for k in range(n):
         pivote = isqrt(Q[k][k])
