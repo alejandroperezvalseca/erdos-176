@@ -8,9 +8,9 @@ The [large-length argument](cap.md) proves the conjecture for every $k\ge5769$ b
 
 Use positions $0,\ldots,n-1$ where $n=k^2$. For positive $d$ and $0\le a\le n-1-(k-1)d$, put
 
-$$
+```math
 S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}.
-$$
+```
 
 ## Even lengths
 
@@ -18,20 +18,20 @@ For even $k$, avoidance would make every sum zero by parity. Subtracting consecu
 
 ## One formula for the odd lengths from 11 onwards
 
-Let $h=(k+1)/2$ and $b_i=\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}$. For a real vector $x$, define
+Let $h=(k+1)/2$ and $`b_i=\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}`$. For a real vector $x$, define
 
-$$
+```math
 Q_k(x)=2\sum_{d=1}^{k}\sum_{a=0}^{n-1-(k-1)d} S(a,d)^2
 +(k-3)S(0,k+1)^2-\sum_{i=0}^{n-1} b_i x_i^2.
-$$
+```
 
 **Lemma.** Nonnegativity of $Q_k$ on all integer vectors implies $N(k,2)\le k^2$.
 
 **Proof.** Steps 1 through $k$ admit $(k^3+k)/2$ progressions. Only the start zero is possible at step $k+1$. The sum of the progression weights is $k^3+2k-3$. Counting the nested intervals in the minimum and the multiples of $h$, including zero, gives
 
-$$
+```math
 \sum_i b_i=\sum_{t=0}^{k-2}(k^2-2t)+k(2k-1)=k^3+2k-2.
-$$
+```
 
 On an avoiding string each squared sum would be one, since $k$ is odd. This gives $Q_k(x)=-1$, proving the lemma.
 
@@ -45,7 +45,7 @@ The extra diagonal weight is placed on that progression and its midpoints. The f
 
 ## The four small odd lengths
 
-Set $c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}$, $M=\sum_i c_i$ and $P=k^3+k+w$.
+Set $`c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}`$, $M=\sum_i c_i$ and $P=k^3+k+w$.
 
 | $k$ | $B$ | $C$ | $e$ | $w$ |
 |---:|---:|---:|---:|---:|
@@ -76,9 +76,9 @@ python3 pruebas/goss_directo.py 3 5 7 9 11 13 15
 
 Let $A$ represent the form. Given $d\le k$ and $j=i+rd$, $0\le r\le k-1$, the possible positions of $i$ within a progression containing $i,j$ are exactly the integers in
 
-$$
+```math
 \left[\max(0,k-1-\lfloor(n-1-i)/d\rfloor),\;\min(k-1-r,\lfloor i/d\rfloor)\right].
-$$
+```
 
 Count these positions, multiply by the weight and include the case $r=0$. Add the final progression and subtract the diagonal.
 

@@ -4,15 +4,15 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 **Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/cap.md) for every $k\ge5769$. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. Combining the upper bound with the periodic construction gives
 
-$$
+```math
 \boxed{N(k,2)\le k^2\quad(k\ge5769),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge13).}
-$$
+```
 
 **A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
-$$
+```math
 \boxed{N(k,2)\le k^2+\min\{\lfloor k/2\rfloor,\lfloor5\sqrt k\rfloor\}.}
-$$
+```
 
 **An arithmetic criterion.** We also prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
 
@@ -47,9 +47,9 @@ The [block proof](notes/linear.md) counts the same correlation by blocks of $k^2
 
 The [quartic weight argument](notes/quartic.md) gives, for every $k\ge3$,
 
-$$
+```math
 N(k,2)\le\left\lceil\frac{9(k^2-1)}5\right\rceil-1.
-$$
+```
 
 The proof groups all pairs of slots with the same separation. This lets us put more weight on progressions with large steps and improves the leading coefficient from $39/20$ to $9/5$. [Lean checks the full argument](formal/Erdos176/Quartic/Bound.lean) with the standard mathlib axioms. The [short Python check](pruebas/quartic.py) verifies the polynomial inequalities independently.
 

@@ -12,27 +12,27 @@ Una progresión de paso entre 1 y 18 contiene exactamente un representante de ca
 
 ## 2. Contradicción en 344
 
-Sea $x\in\{-1,1\}^{344}$ una coloración que evita el umbral. Para cada una de las 3116 progresiones $P$ de longitud 19, su vector indicador $v_P$ cumple $(v_P^t x)^2=1$, ya que una suma impar con valor absoluto menor que dos es $\pm1$. También $(e_i^t x)^2=1$ para cada vector coordenado.
+Sea $`x\in\{-1,1\}^{344}`$ una coloración que evita el umbral. Para cada una de las 3116 progresiones $P$ de longitud 19, su vector indicador $v_P$ cumple $(v_P^t x)^2=1$, ya que una suma impar con valor absoluto menor que dos es $\pm1$. También $(e_i^t x)^2=1$ para cada vector coordenado.
 
 Añadimos 26 292 vectores enteros $v$ cuya suma de coordenadas es impar. Siempre se cumple $v^tx\equiv\sum_i v_i\pmod2$, por lo que $(v^t x)^2\ge1$. Usamos un peso entero $w_v$ para cada aparición de un vector, de signo libre en las dos primeras familias y negativo en la tercera. Definimos
 
-$$
+```math
 Q=\sum_v w_v vv^t,\qquad s=\sum_v w_v.
-$$
+```
 
 Bajo nuestra hipótesis, $x^tQx\le s$. Los datos del [certificado](../resultados/cota19paridad.txt) dan exactamente
 
-$$
+```math
 s=-2\,762\,000\,000\,052.
-$$
+```
 
 Por otra parte, el procedimiento entero de la sección 3 descompone $Q=LL^t+E$ con
 
-$$
+```math
 \sum_{i,j}|E_{ij}|=235\,624\,849\,994.
-$$
+```
 
-Por tanto $x^t Qx=\lVert L^t x\rVert_2^2+x^t E x\ge-235\,624\,849\,994>s$. La contradicción deja un margen de $2\,526\,375\,150\,058$. De aquí se sigue $N(19,2)\le344$. Junto con el ejemplo, **$N(19,2)=344$**.
+Por tanto $`x^t Qx=\lVert L^t x\rVert_2^2+x^t E x\ge-235\,624\,849\,994>s`$. La contradicción deja un margen de $`2\,526\,375\,150\,058`$. De aquí se sigue $N(19,2)\le344$. Junto con el ejemplo, **$N(19,2)=344$**.
 
 ## 3. Verificación reproducible
 
@@ -44,9 +44,9 @@ python pruebas/independiente.py
 
 [El programa](../pruebas/independiente.py) enumera los pares de extremos cuya diferencia es divisible por 18. Construye la matriz completa $Q$ y empieza con $E=Q$. Para $i=0,\ldots,343$, calcula $p=\lfloor\sqrt{E_{ii}}\rfloor$ con raíz entera, pone $v_j=0$ para $j<i$, $v_i=p$ y
 
-$$
+```math
 v_j=\left\lfloor\frac{E_{ji}+\lfloor p/2\rfloor}{p}\right\rfloor\quad(j>i).
-$$
+```
 
 Sustituye $E$ por $E-vv^t$ y conserva **todas** las entradas residuales. Las columnas $v$ elegidas constituyen $L$. La exactitud solo depende de las restas y de la cota final sobre la suma de valores absolutos. Cualquier otro conjunto de columnas que deje error suficientemente pequeño sería igualmente válido.
 
@@ -79,11 +79,11 @@ python pruebas/certificado_paridad.py
 
 [Otro verificador](../pruebas/certificado_paridad.py) enumera por paso e inicio, almacena la mitad superior y demuestra que $Q$ es definida positiva. Se multiplica la matriz por $344^2$ para facilitar el redondeo. Si el primer pivote es $p>0$, escribimos la matriz por bloques como
 
-$$
+```math
 \begin{pmatrix}p&v^t\\v&B\end{pmatrix}.
-$$
+```
 
-Por el complemento de Schur, basta demostrar que $B-vv^t/p$ es definida positiva. El programa pasa a la matriz entera $B'=B-\lfloor vv^t/p\rfloor-mI$, donde el piso se toma entrada a entrada, incluso para cocientes negativos, y $m$ es la dimensión de $B$. La diferencia entre el complemento real y $B'$ es $mI-F$, con $0\le F_{ij}<1$. Esta diferencia es semidefinida positiva, ya que $z^t Fz\le(\sum_i |z_i|)^2\le m\sum_i z_i^2$. Los 344 pivotes enteros obtenidos son positivos. El mínimo es $46\,632\,292\,513\,504\,587$. Por inducción $Q$ es definida positiva.
+Por el complemento de Schur, basta demostrar que $B-vv^t/p$ es definida positiva. El programa pasa a la matriz entera $B'=B-\lfloor vv^t/p\rfloor-mI$, donde el piso se toma entrada a entrada, incluso para cocientes negativos, y $m$ es la dimensión de $B$. La diferencia entre el complemento real y $B'$ es $mI-F$, con $0\le F_{ij}<1$. Esta diferencia es semidefinida positiva, ya que $z^t Fz\le(\sum_i |z_i|)^2\le m\sum_i z_i^2$. Los 344 pivotes enteros obtenidos son positivos. El mínimo es $`46\,632\,292\,513\,504\,587`$. Por inducción $Q$ es definida positiva.
 
 ## 4. Antecedentes y alcance
 

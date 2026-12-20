@@ -6,25 +6,25 @@ La [construcción de periodo 32](mersenne.md) demuestra $N(31,2)\ge961$ y refuta
 
 Si $x$ fuera una sucesión de 961 signos que evita el umbral, la suma sobre cada progresión de 31 términos tendría valor absoluto uno por paridad. Los pasos posibles son $1,\ldots,32$. Hay
 
-$$
+```math
 \sum_{d=1}^{32}(961-30d)=14\,912
-$$
+```
 
 progresiones. Tomemos los 14 912 vectores indicadores de esas progresiones, en orden creciente de paso y dentro de cada paso por inicio, seguidos de los 961 vectores coordenados. Para cada uno se tiene $(v^t x)^2=1$.
 
 Sean $w_v$ los enteros del [certificado](../resultados/cota31.txt), en ese mismo orden tras la cabecera. La matriz $Q=\sum_v w_v vv^t$ debe satisfacer
 
-$$
+```math
 x^tQx=\sum_v w_v=-42\,914\,536\,388\,245.
-$$
+```
 
 Sin embargo, la [descomposición por cuadrados enteros](certificado.md) obtiene $Q=LL^t+E$ con
 
-$$
+```math
 x^tQx\ge-\sum_{i,j}|E_{ij}|=-364\,291\,483\,448.
-$$
+```
 
-El margen de contradicción es $42\,550\,244\,904\,797$. Un segundo cálculo mediante complementos de Schur prueba que $Q$ es definida positiva. Los 961 pivotes de la versión con redondeos conservadores son positivos y el menor es $231\,220\,688\,157\,451\,860$. Concluimos que **$N(31,2)=961$**.
+El margen de contradicción es $`42\,550\,244\,904\,797`$. Un segundo cálculo mediante complementos de Schur prueba que $Q$ es definida positiva. Los 961 pivotes de la versión con redondeos conservadores son positivos y el menor es $`231\,220\,688\,157\,451\,860`$. Concluimos que **$N(31,2)=961$**.
 
 ## Comprobación y reproducción
 
@@ -42,7 +42,7 @@ tmp/entorno/bin/python computo/cuadrado.py tmp/repetida31.txt
 python pruebas/independiente.py tmp/repetida31.txt
 ~~~
 
-El [programa](../computo/cuadrado.py) usa las filas de coordenadas y progresiones de una matriz $B$ y minimiza $\sum_v(\|v^t X\|^2-1)^2$ en dimensión 64. La búsqueda emplea la semilla 42 y 160 iteraciones de L-BFGS-B. Los residuos proponen los pesos. Se promedian con los de la reflexión del intervalo, se suma a la matriz $0{,}0016(B^tB+9I)$ y se redondean los pesos tras multiplicar por $10^{12}$. Una segunda ejecución local reprodujo el archivo byte por byte. La prueba solo necesita los enteros obtenidos.
+El [programa](../computo/cuadrado.py) usa las filas de coordenadas y progresiones de una matriz $B$ y minimiza $`\sum_v(\|v^t X\|^2-1)^2`$ en dimensión 64. La búsqueda emplea la semilla 42 y 160 iteraciones de L-BFGS-B. Los residuos proponen los pesos. Se promedian con los de la reflexión del intervalo, se suma a la matriz $0{,}0016(B^tB+9I)$ y se redondean los pesos tras multiplicar por $10^{12}$. Una segunda ejecución local reprodujo el archivo byte por byte. La prueba solo necesita los enteros obtenidos.
 
 ## Comprobación formal
 

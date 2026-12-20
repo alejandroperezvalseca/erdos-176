@@ -14,26 +14,26 @@ En particular, entre los primos $p\ge11$ la [fórmula para primos](mersenne.md) 
 
 Numeramos desde cero. En esta sección todos los índices se toman módulo $T$. Definimos
 
-$$
+```math
 S_d(a)=\sum_{j=0}^{k-1}f(a+jd),\qquad
 E=\sum_{d=0}^{T-1}\sum_{a=0}^{T-1} S_d(a)^2.
-$$
+```
 
 Al desarrollar, los términos diagonales aportan $kT^2$. Para $i<j$, escribiendo $b=j-i$ y cambiando $a$ por $a+id$, la contribución de ese par antes de multiplicar por dos es
 
-$$
+```math
 \sum_{a,d} f(a)f(a+bd)
 =\frac1T\sum_a\left(\sum_d f(a+bd)\right)^2\ge0.
-$$
+```
 
 Para la identidad, desarrollamos el cuadrado de la derecha y trasladamos simultáneamente el inicio y la diferencia de los dos índices de suma. Para cada primer índice fijo queda la suma de la izquierda. Por tanto $E\ge kT^2$.
 
 El paso cero aporta $Tk^2$. Las contribuciones para $d$ y $T-d$ coinciden por inversión de la progresión. Si cada paso no nulo aportara a lo sumo $T$ tendríamos $E\le Tk^2+T(T-1)$. En general, si $R$ es el exceso sobre esta última cantidad,
 
-$$
+```math
 T(k-1)(T-k-1)\le R.
-\tag{1}
-$$
+\qquad (1)
+```
 
 ## 2. Qué pasos cubre el intervalo finito
 
@@ -45,9 +45,9 @@ Para $1\le d\le k-2$ hay $N-(k-1)d\ge2k$ inicios, suficientes para todos los res
 
 **Periodo $2k$.** El paso $k-1$ tiene ciclos de longitud $k$, ya que $\gcd(2k,k-1)=2$ para $k$ impar. Las sumas solo dependen de la paridad del inicio, de modo que las dos están comprobadas. Queda el paso $k$. Los inicios 0 y 1 caben en el intervalo y sus sumas valen $\pm1$. También las de $k$ y $k+1$, porque el paso $k$ alterna entre dos posiciones y la suma al cuadrado no cambia al intercambiarlas. Para los otros $2k-4$ inicios basta $|S_k|\le k$. Se deduce
 
-$$
+```math
 2k(k-1)^2\le R\le(2k-4)(k^2-1).
-$$
+```
 
 El extremo izquierdo supera al derecho en $4(k-1)$. Esta contradicción completa la prueba de $T=k+1$.
 

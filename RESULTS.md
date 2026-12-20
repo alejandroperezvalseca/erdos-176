@@ -18,9 +18,9 @@ Put $q=2^m$ and $k=q-1$, with $m\ge2$. Repeat a block of $q/2$ plus signs follow
 
 Extend the progression by one term in the infinite periodic string. Write $d=2^s u$ with $u$ odd. Partition its $q$ terms into $2^s$ consecutive groups of $2^{m-s}$ terms. In each group the two halves cancel term by term, since corresponding positions differ by
 
-$$
+```math
 2^{m-s-1}d=2^{m-1}u\equiv q/2\pmod q.
-$$
+```
 
 Removing the auxiliary term leaves a sum of $1$ or $-1$. Thus **$N(2^m-1,2)\ge (2^m-1)^2$**. In particular $31$ is prime and $961>932$. The same obstruction applies to every Mersenne prime in the stated range, with no assumption that there are infinitely many such primes.
 
@@ -46,11 +46,11 @@ The values for 11, 13 and 17 were already reported by [T. Alexander Lystad](http
 
 Assume a sign vector $x$ avoids discrepancy two. Every progression has odd length in the table, so its indicator $v$ satisfies $(v^t x)^2=1$. The same holds for each coordinate vector. Any additional integer vector with odd coordinate sum satisfies $(v^t x)^2\ge1$. Give these additional vectors negative weights. The first two families may have weights of either sign. Then
 
-$$
+```math
 Q=\sum_v w_v vv^t,\qquad x^tQx\le \sum_v w_v.
-$$
+```
 
-The checker subtracts integer outer products to produce $Q=LL^t+E$. Necessarily $x^tQx\ge-\sum_{i,j}|E_{ij}|$. Each certificate contradicts this inequality. For 31 the sum of weights is $-42\,914\,536\,388\,245$, while the residual sum of absolute values is $364\,291\,483\,448$. No extra odd vectors are needed for this case. [Details and file format](notas/certificado.md) · [Lean proof of sufficiency](formal/Erdos176/Cert/Forms.lean)
+The checker subtracts integer outer products to produce $Q=LL^t+E$. Necessarily $x^tQx\ge-\sum_{i,j}|E_{ij}|$. Each certificate contradicts this inequality. For 31 the sum of weights is $`-42\,914\,536\,388\,245`$, while the residual sum of absolute values is $`364\,291\,483\,448`$. No extra odd vectors are needed for this case. [Details and file format](notas/certificado.md) · [Lean proof of sufficiency](formal/Erdos176/Cert/Forms.lean)
 
 ## Reproduce the checks
 
@@ -98,10 +98,10 @@ tmp/check-goss 3 127
 
 For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ with indices from zero. It suffices to show
 
-$$
+```math
 2\sum_{d=1}^{k}\sum_{a=0}^{n-1-(k-1)d} S(a,d)^2 + (k-3) S(0,k+1)^2
 \ \ge\ \sum_{i=0}^{n-1} \left(\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}\right)x_i^2.
-$$
+```
 
 Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). Proving this matrix inequality uniformly remains open here.
 

@@ -10,17 +10,17 @@ En $[1,508]$, si una coloración de signos $x$ evita el umbral, cada una de las 
 
 Para $Q=\sum_v w_v vv^t$ con los pesos del archivo, las formas adicionales llevan peso negativo. Se tendría
 
-$$
+```math
 x^tQx\le\sum_v w_v=-4\,583\,999\,999\,908.
-$$
+```
 
 Pero la [descomposición entera](../pruebas/independiente.py) $Q=LL^t+E$ da
 
-$$
+```math
 x^tQx\ge-\sum_{i,j}|E_{ij}|=-824\,542\,391\,235.
-$$
+```
 
-La contradicción tiene un margen de $3\,759\,457\,608\,673$. El verificador por complementos de Schur obtiene 508 pivotes positivos, el menor de ellos $134\,176\,280\,648\,350\,643$. Así **$N(23,2)=508$**.
+La contradicción tiene un margen de $`3\,759\,457\,608\,673`$. El verificador por complementos de Schur obtiene 508 pivotes positivos, el menor de ellos $`134\,176\,280\,648\,350\,643`$. Así **$N(23,2)=508$**.
 
 ## Comprobación
 

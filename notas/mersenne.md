@@ -6,29 +6,29 @@ El [mensaje 8414 del foro de Erdős Problems](https://www.erdosproblems.com/foru
 
 Para $m\ge2$ pongamos $q=2^m$ y $k=q-1$. Entonces
 
-$$
+```math
 \boxed{N(k,2)\ge k^2.}
-$$
+```
 
 Definimos una sucesión de periodo $q$ mediante un bloque de $q/2$ signos positivos y otro de $q/2$ negativos. Usamos sus primeros $k^2-1=(k-1)q$ términos. En cualquier progresión de $k$ posiciones dentro de ese intervalo el paso $d$ cumple
 
-$$
+```math
 1+(k-1)d\le(k-1)q,\qquad 1\le d<q.
-$$
+```
 
 Basta mostrar que en la sucesión periódica infinita la suma de **$q$ términos** de paso $d$ siempre es cero. Escribamos $d=2^s u$ con $u$ impar y $s<m$. Dividimos los $q$ términos en $2^s$ bloques de $2^{m-s}$ términos. En cada bloque emparejamos su primera mitad con la segunda. Las posiciones emparejadas difieren en
 
-$$
+```math
 2^{m-s-1}d=2^{m-1}u\equiv q/2\pmod q,
-$$
+```
 
 por lo que llevan signos opuestos. La suma de los primeros $q-1$ términos es el opuesto del término restante, luego vale $1$ o $-1$. El término auxiliar puede caer fuera del intervalo porque la sucesión periódica está definida en todos los enteros positivos.
 
 En el caso $q=32$ basta repetir treinta veces 16 signos positivos y 16 negativos. El número 31 es primo, pues ninguno de 2, 3 y 5 lo divide. Así
 
-$$
+```math
 N(31,2)\ge 961>932=31\cdot30+2.
-$$
+```
 
 La construcción funciona para toda longitud $2^m-1$, sea prima o compuesta. En particular, explica también la obstrucción en $3$ y $7$ y se aplica a cualquier primo de Mersenne $p\ge11$. No hace falta suponer que existan infinitos primos de Mersenne.
 

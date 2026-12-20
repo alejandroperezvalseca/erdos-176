@@ -12,22 +12,22 @@ Si se evitara el umbral, cada progresión sumaría cero por paridad. Al restar d
 
 ## Una sola desigualdad para los impares desde 11
 
-Sean $h=(k+1)/2$ y $b_i=\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}$. Consideremos la forma cuadrática
+Sean $h=(k+1)/2$ y $`b_i=\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}`$. Consideremos la forma cuadrática
 
-$$
+```math
 Q_k(x)=2\sum_{d=1}^{k}\sum_{a=0}^{n-1-(k-1)d} S(a,d)^2
 +(k-3)S(0,k+1)^2-\sum_{i=0}^{n-1}b_i x_i^2.
-$$
+```
 
 **Lema.** Si $Q_k(x)\ge0$ para todo $x$ entero, la conjetura de Goss vale para $k$.
 
 Los pasos de 1 a $k$ producen $(k^3+k)/2$ progresiones en total. El paso $k+1$ solo admite el inicio cero. El peso total asignado a las progresiones es, por tanto, $k^3+2k-3$. Por otra parte,
 
-$$
+```math
 \sum_i b_i
 =\sum_{t=0}^{k-2}(k^2-2t)+k(2k-1)
 =k^3+2k-2.
-$$
+```
 
 La primera suma cuenta las capas del mínimo y hay $2k-1$ múltiplos de $h$ contando el cero. Si una fila de signos evitara el umbral, cada progresión tendría suma de cuadrado uno, por ser impar la longitud. Resultaría $Q_k(x)=-1$. Esto prueba el lema.
 
@@ -41,7 +41,7 @@ El suplemento de la diagonal se aplica a los índices de esa última progresión
 
 ## Cuatro casos pequeños
 
-Para $k=3,5,7,9$ usamos la tabla siguiente. Ponemos $c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}$, $M=\sum_i c_i$ y $P=k^3+k+w$.
+Para $k=3,5,7,9$ usamos la tabla siguiente. Ponemos $`c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}`$, $M=\sum_i c_i$ y $P=k^3+k+w$.
 
 | $k$ | $B$ | $C$ | $e$ | $w$ |
 |---:|---:|---:|---:|---:|
@@ -72,11 +72,11 @@ python3 pruebas/goss_directo.py 3 5 7 9 11 13 15
 
 Sea $A$ la matriz simétrica de la forma. Para cada paso $d\le k$ y cada par $i,j=i+rd$, con $0\le r\le k-1$, la posición de $i$ en una progresión que los contenga puede ser cualquier entero entre
 
-$$
+```math
 \max(0,k-1-\lfloor(n-1-i)/d\rfloor)
 \quad\text{y}\quad
 \min(k-1-r,\lfloor i/d\rfloor).
-$$
+```
 
 Se suma el peso tantas veces como posibilidades haya, incluidas las diagonales $r=0$. Falta añadir el último paso y restar la diagonal prescrita.
 

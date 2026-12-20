@@ -108,9 +108,9 @@ lake build
 
 Los [enunciados generales](formal/Erdos176.lean) se refieren a signos de un intervalo finito. El resultado para la raíz garantiza $S^2>k$, incluso cuando $k$ es un cuadrado. Para la versión con varias escalas, cualquier entero $L\ge1$ con $3\cdot2^L\le\lfloor\sqrt{k}\rfloor$ permite usar
 
-$$
+```math
 N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
-$$
+```
 
 La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. La refutación para 31 y la clasificación periódica también se comprueban solo con esos axiomas. Los valores exactos y la minimalidad emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
 

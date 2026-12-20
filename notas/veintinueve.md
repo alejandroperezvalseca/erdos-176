@@ -14,18 +14,18 @@ Supongamos que una sucesión $x$ de 814 signos evita el umbral. Sean $v$ los ind
 
 Aplicando el [criterio de cuadrados enteros](certificado.md) a los pesos $w_v$ del archivo se tendría
 
-$$
+```math
 x^tQx\le \sum_v w_v=-8\,561\,999\,999\,986,\qquad
 Q=\sum_v w_v vv^t.
-$$
+```
 
 Sin embargo, la descomposición $Q=LL^t+E$ da
 
-$$
+```math
 x^tQx\ge-\sum_{i,j}|E_{ij}|=-5\,189\,775\,339\,631.
-$$
+```
 
-La contradicción tiene margen $3\,372\,224\,660\,355$. El verificador por complementos de Schur obtiene 814 pivotes positivos, el menor de ellos $468\,388\,454\,595\,856\,926$.
+La contradicción tiene margen $`3\,372\,224\,660\,355`$. El verificador por complementos de Schur obtiene 814 pivotes positivos, el menor de ellos $`468\,388\,454\,595\,856\,926`$.
 
 ## Reproducción
 

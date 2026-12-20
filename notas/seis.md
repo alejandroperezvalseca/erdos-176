@@ -6,11 +6,11 @@ Los pasos de 1 a 18 visitan cada columna exactamente una vez por progresión. La
 
 La reflexión $i\mapsto345-i$ permuta las columnas mediante $x\mapsto1-x\pmod {19}$ si se numeran desde cero. Hay $\binom{17}{4}=2380$ elecciones, de las que 28 son invariantes por reflexión. Quedan $(2380+28)/2=1204$ representantes y 4816 instancias al considerar las cuatro sumas. Los pasos de 20 en adelante no caben.
 
-Para las dos columnas largas, la codificación limita a diez los signos de cada tipo. En las otras progresiones, si $s\in\{-1,1\}$ y $m_s$ es el número de signos de tipo $s$ en las seis posiciones libres, se necesita
+Para las dos columnas largas, la codificación limita a diez los signos de cada tipo. En las otras progresiones, si $`s\in\{-1,1\}`$ y $m_s$ es el número de signos de tipo $s$ en las seis posiciones libres, se necesita
 
-$$
+```math
 s c+2m_s-6\le1.
-$$
+```
 
 Basta prohibir cada conjunto de $\lfloor(7-sc)/2\rfloor+1$ posiciones de signo $s$, eliminando cláusulas duplicadas. El [generador](../computo/certificar.py) usa esta codificación. Glucose produjo pruebas DRAT de insatisfacibilidad y drat-trim aceptó las 4816. Por tanto **una coloración válida de longitud 344 tendría que variar en al menos siete columnas**. Este cálculo parcial precede al [certificado para 344](certificado.md), que cubre todas las coloraciones sin limitar el número de columnas variables.
 
