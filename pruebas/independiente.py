@@ -114,8 +114,7 @@ def descomponer(matriz, total, orden):
 if __name__ == "__main__":
     raiz = Path(__file__).resolve().parents[1] / "resultados"
     rutas = sys.argv[1:] or [
-        raiz / "cota19paridad.txt",
-        raiz / "cota23paridad.txt",
+        *(raiz / f"cota{k}paridad.txt" for k in (11, 13, 17, 19, 23, 29)),
         raiz / "cota31.txt",
     ]
     for ruta in rutas:
