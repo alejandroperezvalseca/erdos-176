@@ -40,7 +40,7 @@ El [teorema de minimalidad](formal/Erdos176/Initial.lean) considera el conjunto 
 
 ## Conjetura de Goss
 
-La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y una misma fórmula de pesos para todos los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=63$. Junto con la construcción de Mersenne se obtiene **$N(63,2)=3969$**. Queda por demostrar la desigualdad para todos los impares desde 11.
+La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y una misma fórmula de pesos para todos los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=63$. Junto con la construcción de Mersenne se obtiene **$N(63,2)=3969$**. [Lean verifica la conjetura de 2 a 31](formal/Erdos176/Goss/Initial.lean) con cálculo nativo. Queda por demostrar la desigualdad para todos los impares desde 11.
 
 ## Cómo revisarlo
 

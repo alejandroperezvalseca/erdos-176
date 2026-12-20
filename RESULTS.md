@@ -95,7 +95,7 @@ $$
 \ \ge\ \sum_{i=0}^{n-1} \left(\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}\right)x_i^2.
 $$
 
-Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Proving this matrix inequality uniformly remains open here.
+Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). Proving this matrix inequality uniformly remains open here.
 
 ## Scope and attribution
 

@@ -23,7 +23,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [quadratic test](notes/goss.md) gives a sufficient condition for all odd lengths from 11 onwards. The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=63$. Combined with the lower bound above this gives **$N(63,2)=3969$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The general odd case remains open here.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [quadratic test](notes/goss.md) gives a sufficient condition for all odd lengths from 11 onwards. The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=63$. Combined with the lower bound above this gives **$N(63,2)=3969$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The general odd case remains open here.
 
 ## Check the results
 

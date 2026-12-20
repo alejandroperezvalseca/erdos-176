@@ -1,5 +1,4 @@
-import Erdos176.Initial
-import Erdos176.Goss.Reduction
+import Erdos176.Goss.Initial
 import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
 import Erdos176.Length

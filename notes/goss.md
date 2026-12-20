@@ -33,7 +33,7 @@ $$
 
 On an avoiding string each squared sum would be one, since $k$ is odd. This gives $Q_k(x)=-1$, proving the lemma.
 
-The [Lean reduction](../formal/Erdos176/Goss/Reduction.lean) starts at one, counts the nested intervals directly, and uses the standard mathlib axioms. The [four smaller odd cases](../formal/Erdos176/Goss/Small.lean) use native computation. The hypothesis on all larger odd lengths is explicit in the theorem of_large_odd.
+The [Lean reduction](../formal/Erdos176/Goss/Reduction.lean) starts at one, counts the nested intervals directly, and uses the standard mathlib axioms. The [four smaller odd cases](../formal/Erdos176/Goss/Small.lean) use native computation. The theorem `of_large_odd` displays the remaining hypothesis explicitly. A [separate Lean theorem](../formal/Erdos176/Goss/Initial.lean) proves the conjecture for every $2\le k\le31$ using the exact prime theorems and additional native checks at 15, 21, 25 and 27.
 
 ### Why the last step matters
 

@@ -2,7 +2,7 @@
 
 Sea $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ para una fila $x$ de $n=k^2$ números. Aquí numeramos desde **cero**, con $0\le a\le n-1-(k-1)d$ y $d\ge1$. [M. J. Goss, Jr.](https://zenodo.org/records/21430486) propone que, si $k\ge2$ y todos los $x_i$ son signos, siempre se puede conseguir $|S(a,d)|\ge2$.
 
-Esta nota da una condición suficiente con pesos explícitos y una manera de verificarla para cada tamaño. **La demostración para todos los impares sigue pendiente.** El caso par ya se deduce de Spencer. Damos una prueba breve y su formalización.
+Esta nota da una condición suficiente con pesos explícitos y una manera de verificarla para cada tamaño. **La demostración para todos los impares sigue pendiente.** [Lean cubre todos los casos de 2 a 31](../formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El caso par ya se deduce de Spencer. Damos una prueba breve y su formalización.
 
 Los [pivotes comprobados](../resultados/goss.txt) cubren todos los impares de 3 a 63. En particular la [construcción inferior](mersenne.md) y esta cota superior dan **$N(63,2)=3969$**.
 
