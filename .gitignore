@@ -9,3 +9,6 @@ __pycache__/
 *.lrat
 *.proof
 tmp/
+
+formal/.lake/
+*.npy

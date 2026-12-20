@@ -1,0 +1,11 @@
+name = "Erdos176"
+version = "0.1.0"
+defaultTargets = ["Erdos176"]
+
+[[lean_lib]]
+name = "Erdos176"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.28.0"
