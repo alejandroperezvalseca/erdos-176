@@ -2,6 +2,8 @@
 
 Alejandro Perez-Valseca · 20 December 2026 · [Lean 4 proof](../formal/Erdos176/Cycle/Bound.lean) · [Independent checks](../pruebas/large.py)
 
+The [grid argument](grid.md) lowers the threshold to 12,348. This note gives the two cyclic tests that it uses.
+
 **Theorem.** For every integer $k\ge57\,284$,
 
 $$
