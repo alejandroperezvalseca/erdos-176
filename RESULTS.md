@@ -6,7 +6,7 @@ Let $N(k,\ell)$ be the least length such that every string of signs of that leng
 
 **The first exception in this range is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 
-The [general bound](notes/linear.md) is $N(k,2)\le k^2+3k$ for every $k\ge2$. The leading coefficient is sharp by the construction below. The proof for the unbounded odd range starts at 101. It uses a double count and a local inequality on strings of signs.
+The [general bound](notes/four.md) is $N(k,2)\le k^2+\lfloor k/2\rfloor$ for every $k\ge2$. The leading coefficient is sharp by the construction below. The [formal proof](formal/Erdos176/Four/Bound.lean) covers odd $k\ge33$ by pair counting, the smaller odd lengths by native computation, and every even length by periodicity.
 
 ## The counterexample
 

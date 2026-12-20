@@ -17,7 +17,7 @@ $$
 \lim_{\substack{p\to\infty\\p\ {\rm prime}}}\frac{N(p,2)}{p^2}=1.
 $$
 
-[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures the exact bound $k^2$. The theorem leaves an additive gap of at most $3k$.
+[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures the exact bound $k^2$. The [subsequent pair-counting proof](four.md) reduces the gap from $3k$ to $(k-1)/2$ for odd $k$.
 
 ## 1. Counting one correlation in two ways
 

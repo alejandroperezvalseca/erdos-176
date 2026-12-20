@@ -2,13 +2,13 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**An asymptotically sharp bound.** For every $k\ge2$ the [block argument and finite certificates](notes/linear.md) give
+**An asymptotically sharp bound, verified in Lean.** For every $k\ge2$ the [pair-counting argument](notes/four.md) gives
 
 $$
-\boxed{N(k,2)\le k^2+3k.}
+\boxed{N(k,2)\le k^2+\lfloor k/2\rfloor.}
 $$
 
-The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes.
+The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. [Lean checks the full theorem](formal/Erdos176/Four/Bound.lean). The argument for odd $k\ge33$ uses just four signs at a time and three partitions into residue classes.
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
 
@@ -33,7 +33,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [quadratic test](notes/goss.md) gives a sufficient condition for all odd lengths from 11 onwards. The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$. Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The general odd case remains open here.
 
-## Two general arguments
+## Earlier bounds
 
 The [block proof](notes/linear.md) counts the same correlation by blocks of $k^2$ positions and by the possible slots of each progression. It proves $k^2+3k$ for every odd $k\ge101$. The remaining lengths follow from the finite checks and the even case above. The [indexing tests](pruebas/linear.py) are independent of the finite certificates.
 

@@ -1,4 +1,4 @@
-import Erdos176.Goss.Initial
+import Erdos176.Four.Bound
 import Erdos176.Quartic.Bound
 import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
@@ -55,6 +55,10 @@ theorem threshold_two_quartic (k : ℕ) (hk : 3 ≤ k) (f : ℕ → ℤ)
   rw [agree _ _ _ _ f hf ha he] at h
   exact ⟨a,d,ha,hd,he,h⟩
 
+/-- A bound with sharp leading coefficient and additive error at most k/2. -/
+theorem threshold_two_linear (k : ℕ) (hk : 2 ≤ k) :
+    ForcesTwo (k^2+k/2) k := Four.all_lengths k hk
+
 theorem threshold_root (k : ℕ) (hk : 6 ≤ k) (f : ℕ → ℤ)
     (hf : ∀ i, 0 < i → i ≤ 2*k*(k+8)*(Nat.sqrt k+1)-1 → f i ^ 2 = 1) :
     ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ 2*k*(k+8)*(Nat.sqrt k+1)-1 ∧
@@ -105,5 +109,6 @@ end Erdos176
 #print axioms Erdos176.threshold_two
 #print axioms Erdos176.threshold_two_improved
 #print axioms Erdos176.threshold_two_quartic
+#print axioms Erdos176.threshold_two_linear
 #print axioms Erdos176.threshold_root
 #print axioms Erdos176.threshold_multiscale
