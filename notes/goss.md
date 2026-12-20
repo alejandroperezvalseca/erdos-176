@@ -66,7 +66,7 @@ g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
 tmp/check-goss 3 127
 ~~~
 
-Each line gives $k$ and the two minimum integer pivots defined below. An error is inconclusive. The [Python checker](../pruebas/goss_directo.py) independently enumerates the progressions by endpoints and uses conservative Schur complements on the full matrix. It uses only the standard library and is slower.
+Each line gives $k$ and the two minimum integer pivots defined below. An error is inconclusive. The [Python checker](../pruebas/goss_directo.py) independently enumerates the progressions by endpoints and uses conservative Schur complements on the full matrix. It uses only the standard library and is slower. We also ran this check for all odd lengths through 31 and for $k=63$. At 63 all 3,969 pivots in the full matrix were positive, with minimum 25,112,080,695.
 
 ~~~sh
 python3 pruebas/goss_directo.py 3 5 7 9 11 13 15
@@ -90,4 +90,6 @@ Multiply each block by the largest positive integer making the absolute value of
 
 The final residual has diagonal at least $R$ and off-diagonal entries of absolute value at most $p/2\le2^{30}$. The inequality $2|uv|\le u^2+v^2$ proves strict positive definiteness. Adding the outer products back preserves it.
 
-The program checks that each factor entry has magnitude below $2^{31}$ and that the accumulated squares in any coordinate are bounded by the initial diagonal. Cauchy-Schwarz bounds every partial sum of products by $2^{62}-1$ in absolute value. The difference from the initial entry fits a signed 64-bit integer. The code groups the updates into panels for cache reuse. Before rescaling, the input limit $k\le201$ keeps the construction within range even in the four exceptional cases.
+The program checks that each factor entry has magnitude below $2^{31}$ and that the accumulated squares in any coordinate are bounded by the initial diagonal. Cauchy-Schwarz bounds every partial sum of products by $2^{62}-1$ in absolute value. The difference from the initial entry fits a signed 64-bit integer. Before rescaling, the input limit $k\le201$ keeps the construction within range even in the four exceptional cases.
+
+The checker stores only the upper triangle of one reflection block at a time. A block of size $s$ needs $4s(s+1)$ bytes plus row metadata and temporary vectors. It computes up to 64 factors in each panel and applies them to the remaining rows four at a time, keeping the order of the integer updates unchanged.

@@ -66,15 +66,17 @@ struct Form {
     }
 
     // Reflection splits the test into two matrices with about n/2 rows.
+    // The upper triangle stores entry (i,j) at b[i][j-i].
     Matrix block(bool plus) const {
         const int center=n/2, m=center+int(plus);
-        Matrix b(m,Row(m));
+        Matrix b(m);
         Row a(n);
         for (int i=0; i<m; ++i) {
+            b[i].resize(m-i);
             row(i,a);
             for (int j=i; j<center; ++j)
-                b[i][j]=a[j]+(plus?a[n-1-j]:-a[n-1-j]);
-            if (plus) b[i][center]=2*a[center];
+                b[i][j-i]=a[j]+(plus?a[n-1-j]:-a[n-1-j]);
+            if (plus) b[i][center-i]=2*a[center];
         }
         return b;
     }
@@ -96,22 +98,22 @@ static I isqrt(I x) {
 // the same limit. The initial entry was in [-limit,limit] as well.
 static void subtract(I* a, const Small* v, int i, int stop) {
     const I u=v[i];
-    for (int j=i; j<stop; ++j) a[j]-=u*v[j];
+    for (int j=i; j<stop; ++j) a[j-i]-=u*v[j];
 }
 
 static I certify(Matrix b) {
     const int m=static_cast<int>(b.size());
     I largest=0;
     for (int i=0; i<m; ++i) {
-        require(b[i][i]>0, "bad diagonal");
-        for (int j=i; j<m; ++j) largest=std::max(largest,std::abs(b[i][j]));
+        require(b[i][0]>0, "bad diagonal");
+        for (int j=i; j<m; ++j) largest=std::max(largest,std::abs(b[i][j-i]));
     }
     const I scale=limit/largest;
     require(scale>0,"rescaling failed");
     Row budget(m);
     for (int i=0; i<m; ++i) {
-        for (int j=i; j<m; ++j) b[i][j]*=scale;
-        budget[i]=b[i][i];
+        for (int j=i; j<m; ++j) b[i][j-i]*=scale;
+        budget[i]=b[i][0];
     }
     // Leave more on each diagonal than the total error in that row.
     const I reserve=(m-1)*(radix/2)+1;
@@ -122,12 +124,12 @@ static I certify(Matrix b) {
         const int end=std::min(l+width,m);
         for (int t=l; t<end; ++t) {
             auto& v=panel[t-l];
-            require(budget[t]==b[t][t] && b[t][t]>reserve, "inconclusive pivot");
-            const I p=isqrt(b[t][t]-reserve);
+            require(budget[t]==b[t][0] && b[t][0]>reserve, "inconclusive pivot");
+            const I p=isqrt(b[t][0]-reserve);
             smallest=std::min(smallest,p);
             v[t]=static_cast<Small>(p);
             for (int i=t+1; i<m; ++i) {
-                const I x=b[t][i], r=x%p;
+                const I x=b[t][i-t], r=x%p;
                 const I y=x/p+(2*r>p)-(2*r< -p);
                 require(-radix<y && y<radix, "factor out of range");
                 require(y*y<budget[i], "inconclusive column");
@@ -137,9 +139,29 @@ static I certify(Matrix b) {
             for (int i=t+1; i<end; ++i)
                 subtract(b[i].data(),v.data(),i,m);
         }
-        for (int i=end; i<m; ++i)
-            for (int t=l; t<end; ++t)
-                subtract(b[i].data(),panel[t-l].data(),i,m);
+        // Reuse the same factor entries in consecutive rows.
+        for (int i=end; i<m; i+=4) {
+            const int cut=std::min(i+4,m);
+            for (int t=l; t<end; ++t) {
+                const Small* v=panel[t-l].data();
+                for (int r=i; r<cut; ++r) subtract(b[r].data(),v,r,cut);
+                if (cut==m) continue;
+                I* p0=b[i].data();
+                I* p1=b[i+1].data();
+                I* p2=b[i+2].data();
+                I* p3=b[i+3].data();
+                const I x0=v[i];
+                const I x1=v[i+1];
+                const I x2=v[i+2];
+                const I x3=v[i+3];
+                for (int j=cut; j<m; ++j) {
+                    p0[j-i]-=x0*v[j];
+                    p1[j-i-1]-=x1*v[j];
+                    p2[j-i-2]-=x2*v[j];
+                    p3[j-i-3]-=x3*v[j];
+                }
+            }
+        }
     }
     return smallest;
 }
