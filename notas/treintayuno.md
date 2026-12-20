@@ -44,6 +44,15 @@ python pruebas/independiente.py tmp/repetida31.txt
 
 El [programa](../computo/cuadrado.py) usa las filas de coordenadas y progresiones de una matriz $B$ y minimiza $\sum_v(\|v^t X\|^2-1)^2$ en dimensión 64. La búsqueda emplea la semilla 42 y 160 iteraciones de L-BFGS-B. Los residuos proponen los pesos. Se promedian con los de la reflexión del intervalo, se suma a la matriz $0{,}0016(B^tB+9I)$ y se redondean los pesos tras multiplicar por $10^{12}$. Una segunda ejecución local reprodujo el archivo byte por byte. La prueba solo necesita los enteros obtenidos.
 
+## Comprobación formal
+
+El [teorema exact31](../formal/Erdos176/ThirtyOne.lean) afirma que se fuerza una discrepancia de al menos dos en longitud 31 si y solo si el intervalo mide al menos 961. La [refutación de la fórmula para primos](../formal/Erdos176/Mersenne.lean) usa solo los axiomas habituales de mathlib. La [cota superior](../formal/Erdos176/Upper31.lean) usa además `native_decide` para comprobar el margen, por lo que también depende del compilador de Lean. Desde una copia limpia, con las dependencias del proyecto disponibles, se puede comprobar el teorema mediante
+
+~~~sh
+cd formal
+lake build Erdos176.ThirtyOne
+~~~
+
 ## Por qué este certificado encaja justo en 961
 
 Para cualquier $k\ge2$ y $N\le k^2-1$, cada paso admisible es menor que $k+1$. Consideremos los vectores unitarios del plano representados por $z_j=\exp(2\pi i j/(k+1))$. Para un paso admisible, la suma de $k+1$ vectores vale cero por la serie geométrica. Así, la suma de los primeros $k$ tiene norma uno.

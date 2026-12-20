@@ -12,7 +12,7 @@ La [construcción de periodo 32](notas/mersenne.md) evita el umbral en 960 posic
 
 **$N(23,2)=508$.** El mismo método da el siguiente caso primo. Hay un ejemplo en 507 y un [certificado independiente para 508](notas/veintitres.md). La [formalización para 23](formal/Erdos176/TwentyThree.lean) reutiliza el verificador general.
 
-**$N(31,2)=961$.** La [cota superior en 961](notas/treintayuno.md) solo necesita cuadrados de coordenadas y progresiones. La [refutación para los primos](formal/Erdos176/Mersenne.lean) es una demostración simbólica en Lean que no usa el certificado.
+**$N(31,2)=961$.** La [cota superior en 961](notas/treintayuno.md) solo necesita cuadrados de coordenadas y progresiones. El [teorema exacto](formal/Erdos176/ThirtyOne.lean) combina ambas desigualdades. La [refutación para los primos](formal/Erdos176/Mersenne.lean) es una demostración simbólica en Lean que no usa el certificado.
 
 Para verificar las tres igualdades desde la raíz del proyecto basta Python 3, sin dependencias.
 
@@ -60,7 +60,7 @@ $$
 N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
 $$
 
-La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. Los cálculos concretos para 19 y 23 emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
+La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. Los cálculos concretos de los certificados para 19, 23 y 31 emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
 
 Para repetir los controles del argumento escrito con la biblioteca estándar, ejecutar desde la raíz
 
