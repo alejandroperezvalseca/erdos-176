@@ -131,6 +131,8 @@ $$
 p(p-1)+2\le N(p,2)\le 2p^2-3.
 $$
 
+La desigualdad inferior es conocida y también figura en [el trabajo de diciembre](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/paper.tex). El teorema [`Erdos176.prime_lower`](../formal/Erdos176/PrimeLower.lean) la demuestra simbólicamente para todo primo $p\ge3$ con el mismo ejemplo usado en los certificados.
+
 Por tanto el orden cuadrático es óptimo en los primos impares. Las pruebas para [19](certificado.md) y [23](veintitres.md) alcanzan la cota inferior en esos dos casos. La [versión con un segundo momento adicional](constante.md) mejora el coeficiente principal para $k$ grande. La [construcción periódica para 31](mersenne.md) muestra que la igualdad con la cota inferior falla incluso para algunos primos $p\ge11$.
 
 ## Antecedentes consultados
