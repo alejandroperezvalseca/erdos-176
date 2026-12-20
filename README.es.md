@@ -8,7 +8,7 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
 
-El [argumento de las dos diagonales](notes/twin.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge818$. En particular, $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge10$. La prueba usa [comparaciones enteras](pruebas/twin.py) por debajo de 1940 y el [teorema formalizado en Lean](formal/Erdos176/Cycle/Bound.lean) desde 1940.
+El [argumento de la proyección periódica](notes/kernel.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge386$. En particular, $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge9$. La prueba usa [comparaciones enteras](pruebas/kernel.py) por debajo de 1940 y el [teorema formalizado en Lean](formal/Erdos176/Cycle/Bound.lean) desde 1940.
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 
@@ -48,7 +48,7 @@ El [teorema de minimalidad](formal/Erdos176/Initial.lean) considera el conjunto 
 
 La [prueba por recuento de pares](notes/four.md) da **$N(k,2)\le k^2+\lfloor k/2\rfloor$** para todo $k\ge2$. [Lean verifica el teorema completo](formal/Erdos176/Four/Bound.lean). Se deduce que el límite superior de $N(k,2)/k^2$ es 1 y que el cociente tiende a 1 a lo largo de los primos. El [argumento anterior por bloques](notes/linear.md) daba una diferencia máxima de $3k$.
 
-La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y dos fórmulas de pesos para los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=191$. Junto con la construcción de Mersenne se obtienen **$N(63,2)=3969$** y **$N(127,2)=16129$**. [Lean verifica la conjetura de 2 a 31](formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El argumento general y los certificados dejan un conjunto finito de casos impares pendientes.
+La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y dos fórmulas de pesos para los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=197$. Junto con la construcción de Mersenne se obtienen **$N(63,2)=3969$** y **$N(127,2)=16129$**. [Lean verifica la conjetura de 2 a 31](formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El argumento general y los certificados dejan un conjunto finito de casos impares pendientes.
 
 ## Cómo revisarlo
 

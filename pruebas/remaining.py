@@ -5,6 +5,7 @@ from pathlib import Path
 
 from odd import covered
 from twin import gap
+from kernel import gap as kernel_gap
 
 
 def remaining():
@@ -16,6 +17,8 @@ def remaining():
         raise ValueError("Invalid sequence of recorded pivots")
     for k in range(3, 1940, 2):
         if k in checked or covered(k) or (k >= 31 and gap(k) > 0):
+            continue
+        if 191 <= k < 818 and kernel_gap(k) > 0:
             continue
         if not any((k+1) % r == 0 for r in range(3, isqrt(k//100)+1, 2)):
             yield k
