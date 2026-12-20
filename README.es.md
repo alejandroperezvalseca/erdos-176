@@ -12,6 +12,8 @@ El [argumento de las columnas centradas](notes/center.md) demuestra la cota de G
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 
+El [argumento de las columnas entrelazadas](notes/odd.md) da siete umbrales más bajos. Por ejemplo, si $3\mid k+1$ basta con $k\ge292$.
+
 ## 31 es la primera excepción a la fórmula para primos desde 11
 
 La [conjetura del foro](https://www.erdosproblems.com/forum/thread/176#post-8414) predice $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. Para $p=31$ predice 932 y **el valor exacto es 961**.
@@ -46,7 +48,7 @@ El [teorema de minimalidad](formal/Erdos176/Initial.lean) considera el conjunto 
 
 La [prueba por recuento de pares](notes/four.md) da **$N(k,2)\le k^2+\lfloor k/2\rfloor$** para todo $k\ge2$. [Lean verifica el teorema completo](formal/Erdos176/Four/Bound.lean). Se deduce que el límite superior de $N(k,2)/k^2$ es 1 y que el cociente tiende a 1 a lo largo de los primos. El [argumento anterior por bloques](notes/linear.md) daba una diferencia máxima de $3k$.
 
-La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y una misma fórmula de pesos para todos los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=169$. Junto con la construcción de Mersenne se obtienen **$N(63,2)=3969$** y **$N(127,2)=16129$**. [Lean verifica la conjetura de 2 a 31](formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El argumento general y los certificados dejan un conjunto finito de casos impares pendientes.
+La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y una misma fórmula de pesos para todos los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=171$. Junto con la construcción de Mersenne se obtienen **$N(63,2)=3969$** y **$N(127,2)=16129$**. [Lean verifica la conjetura de 2 a 31](formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El argumento general y los certificados dejan un conjunto finito de casos impares pendientes.
 
 ## Cómo revisarlo
 

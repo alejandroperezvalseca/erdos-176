@@ -16,6 +16,8 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 **An arithmetic criterion.** We also prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
 
+The [interlaced columns argument](notes/odd.md) gives seven earlier cutoffs. For instance, if $3\mid k+1$ it suffices to have $k\ge292$. [Lean checks the seven families](formal/Erdos176/Odd/Special.lean) by kernel reduction.
+
 The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. Lean verifies the [square-root bound and the odd-divisor criterion](formal/Erdos176/Stability/Bound.lean) and the [pair-counting theorem](formal/Erdos176/Four/Bound.lean).
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
@@ -39,7 +41,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=169$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 171 and 1939 that escape the odd-divisor criterion. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=171$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 173 and 1939 that escape the divisor criteria. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
 
 ## Earlier bounds
 
@@ -64,6 +66,7 @@ python3 pruebas/large.py
 python3 pruebas/grid.py
 python3 pruebas/cap.py
 python3 pruebas/center.py
+python3 pruebas/odd.py
 python3 pruebas/remaining.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
@@ -71,7 +74,7 @@ mkdir -p tmp
 g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check-primes
 tmp/check-primes
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 169
+tmp/check-goss 3 171
 ~~~
 
 For the counterexample alone, use Lean 4.28.0 without mathlib or the certificate files.

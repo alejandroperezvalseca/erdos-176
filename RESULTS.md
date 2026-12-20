@@ -10,6 +10,8 @@ The [large-length theorem](notes/center.md) gives **$N(k,2)\le k^2$ for every $k
 
 The [stability theorem](notes/stability.md) gives $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ for every $k\ge2$. It gives $N(k,2)\le k^2$ itself whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$, a condition of natural density one. The leading coefficient is sharp by the construction below.
 
+The [interlaced columns argument](notes/odd.md) gives seven earlier cutoffs. For instance, if $3\mid k+1$ it suffices to have $k\ge292$. [Lean checks the seven families](formal/Erdos176/Odd/Special.lean) by kernel reduction.
+
 Lean checks [both finite stability results](formal/Erdos176/Stability/Bound.lean). The [pair count](notes/four.md) gives the complementary bound $N(k,2)\le k^2+\lfloor k/2\rfloor$. Its [formal proof](formal/Erdos176/Four/Bound.lean) covers odd $k\ge33$ by pair counting, the smaller odd lengths by native computation, and every even length by periodicity.
 
 ## The counterexample
@@ -86,14 +88,14 @@ The standalone proof depends only on propext and Quot.sound. The general Mersenn
 
 ## Goss's conjecture
 
-The [explicit quadratic test](notes/goss.md) works through $k=169$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
+The [explicit quadratic test](notes/goss.md) works through $k=171$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
 
 In particular, 127 is another prime counterexample. The proposed formula gives 16004. The [direct lower-bound check](pruebas/mersenne.py) tests all 1,024,128 progressions in the length-16128 witness, with 512,064 sums of each sign. The upper bound at 127 uses the integer checker. The Lean proof of the lower construction applies for every exponent.
 
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 169
+tmp/check-goss 3 171
 ~~~
 
 For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ with indices from zero. It suffices to show
