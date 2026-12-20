@@ -1,3 +1,4 @@
+import Erdos176.Goss.Variant
 import Erdos176.Odd.Special
 import Erdos176.Cycle.Bound
 import Erdos176.Quartic.Bound
@@ -122,6 +123,7 @@ end Erdos176
 #print axioms Erdos176.threshold_two_linear
 #print axioms Erdos176.threshold_two_stability
 #print axioms Erdos176.goss_odd_divisor
+#print axioms Erdos176.Goss.of_variant
 #print axioms Erdos176.Odd.sufficient
 #print axioms Erdos176.goss_large
 #print axioms Erdos176.exact_mersenne_large

@@ -11,6 +11,8 @@ def datos(k):
     # Parámetros (tope, suplemento, desplazamiento, peso del último paso)
     ajustes = {3: (5, 3, 0, 2), 5: (10, 3, 0, 2), 7: (18, 13, 1, 4), 9: (10, 7, 1, 4)}
     tope, extra, origen, final = ajustes.get(k, (k - 1, k, 0, k - 3))
+    if k >= 185:
+        tope, extra, final = k - 2, k + (k - 1) // 2, k - 3 + (k - 7) // 2
     diagonal = [min(i + 1 + origen, n - i + origen, tope) for i in range(n)]
     for i in range(0, n, (k + 1) // 2):
         diagonal[i] += extra

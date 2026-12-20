@@ -31,6 +31,11 @@ struct Form {
         if (k==5) { cap=10; bonus=3; last=2; }
         if (k==7) { cap=18; bonus=13; shift=1; last=4; }
         if (k==9) { cap=10; bonus=7; shift=1; last=4; }
+        if (k>=185) {
+            cap=k-2;
+            bonus=(3*k-1)/2;
+            last=(3*k-13)/2;
+        }
         I cost = 0;
         for (int i=0; i<n; ++i) {
             diagonal[i] = std::min({i+1+shift, n-i+shift, cap});
