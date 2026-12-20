@@ -8,7 +8,7 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
 
-El [recuento de pares sobre un ciclo](notes/large.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge1\,000\,000$. En particular, $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge20$.
+El [recuento de pares sobre un ciclo](notes/mixed.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge57\,284$. En particular, $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge16$.
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 

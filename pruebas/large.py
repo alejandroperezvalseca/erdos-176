@@ -1,4 +1,4 @@
-"""Independent finite tests for the large-length argument in notes/large.md."""
+"""Independent finite tests for the counts in notes/large.md and notes/mixed.md."""
 
 from collections import Counter
 from itertools import combinations, product
@@ -22,17 +22,21 @@ def cyclic(p):
         require(len(a) == h and b <= a, p, w)
         twice = {2*d % p for d in b}
         require(twice <= a and len(twice) == len(b), p, w)
-        references.append((w, b))
+        references.append((w, a, b))
     for positive in combinations(range(p), h):
         g = tuple(1 if i in positive else -1 for i in range(p))
         delta = [sum(g[i] != g[(i-d) % p] for i in range(p)) for d in range(p)]
         for d in range(p):
             require(2*delta[d] + delta[2*d % p] <= 2*p, p, g, d)
-        for w, allowed in references:
+        for w, short, allowed in references:
             count = sum(g[i] == w[d] and g[(i-d) % p] != g[i]
                         for d in allowed for i in range(p))
             require(2*count == sum(delta[d] for d in allowed), p, g, w)
             require(6*count <= p*p, p, g, w)
+            first = sum(g[i] == w[d] and g[(i-d) % p] != g[i]
+                        for d in short for i in range(p))
+            require(2*first == sum(delta[d] for d in short), p, g, w)
+            require(4*first + 2*count <= p*p, p, g, w)
             cases += 1
     return cases
 
@@ -56,6 +60,28 @@ def incidence(p):
         require(max(counter.values(), default=0) <= t, p, s, t)
 
 
+def selected(w):
+    """Test all seven injections using the unique wrong sign at each site."""
+    p = len(w)
+    require(p % 3 != 0, p)
+    for late, t in [(False, 1), (True, 1), (False, 2), (True, 2),
+                    (False, 3), (True, 3), (False, 4)]:
+        seen = set()
+        for i in range(3, p-4):
+            for j in range(p-1):
+                if i == j:
+                    continue
+                d = i-j
+                x = (i if late else j)*p+t*d
+                actual = -w[x % p]
+                if t == 2 and w[d] != (w[2*d % p] if late else actual):
+                    continue
+                if t == 4 and not w[d] == w[2*d % p] == actual:
+                    continue
+                require(x not in seen, p, w, late, t, i, j, x)
+                seen.add(x)
+
+
 def shifts(k):
     """Exhaust the one-dimensional local words up to global reversal of all signs."""
     p = k+1
@@ -66,8 +92,9 @@ def shifts(k):
             continue
         if any(abs(sum(x[u:u+k])) != 1 for u in range(6)):
             continue
-        if all(x[t] == x[p+t] for t in range(1, 4)):
-            require(all(x[t] == 1 for t in range(1, 5)), k, x)
+        for length in range(1, 5):
+            if all(x[t] == x[p+t] for t in range(1, length)):
+                require(x[length] == 1, k, x, length)
         count += 1
     return count
 
@@ -87,6 +114,10 @@ def constants():
     require(2*1000 > 960)
     # For k >= 100, (14/3) k² √k / (k-1) + 2(k+1)/(k-1) <= 5 k √k.
     require((100-15)*100*isqrt(100) > 6*(100+1))
+    for k in (3, 104, 1000, 57283, 57284, 1000000):
+        diff = 6*(k-1)*(k*k-76*k-5)-(16*104*103+3*(k-1))*k*k-624*(k+1)
+        require(diff == (3*k-171851)*k*k-198*k-594)
+        require((diff > 0) == (k >= 57284))
 
 
 if __name__ == "__main__":
@@ -97,4 +128,8 @@ if __name__ == "__main__":
     print("Local words checked", sum(shifts(k) for k in range(5, 16, 2)))
     for p in list(range(10, 64, 2)) + [64, 100, 128, 180, 256]:
         incidence(p)
+        if p % 3:
+            for half in product((-1, 1), repeat=min(3 if p > 16 else 8, p//2)):
+                left = (half*(p//2))[:p//2]
+                selected(left + tuple(-x for x in left))
     print("All seven multiplicity checks passed through p = 256 on the stated sample.")

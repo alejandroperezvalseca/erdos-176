@@ -56,11 +56,12 @@ lemma next_one (F : ℕ → ℤ) (hf : Period.Signs F) (t : ℕ)
   rw [abs_le] at hu
   rcases hf t with h|h <;> rcases hf (t+k) with g|g <;> omega
 
-lemma forced_run (safe : Safe (k^2) k f) (hk : 5 ≤ k)
+lemma forced_prefix (safe : Safe (k^2) k f) (hk : 5 ≤ k)
     (hi : deep k i) (hj : j<k) (hn : i≠j)
     (hs : ap k (path k f i j) 1 1 = f (i*(k+1)))
-    (clean : ∀ t, 1 ≤ t → t ≤ 3 → path k f i j t = path k f i j (k+1+t)) :
-    ∀ t, 1 ≤ t → t ≤ 4 → path k f i j t = f (i*(k+1)) := by
+    (L : ℕ) (hl : L ≤ 4)
+    (clean : ∀ t, 1 ≤ t → t < L → path k f i j t = path k f i j (k+1+t)) :
+    ∀ t, 1 ≤ t → t ≤ L → path k f i j t = f (i*(k+1)) := by
   let F := path k f i j
   have hi' : i<k := by unfold deep at hi; omega
   have hf : Period.Signs F := fun _ => safe.sign _
@@ -70,7 +71,7 @@ lemma forced_run (safe : Safe (k^2) k f) (hk : 5 ≤ k)
     · exact pos_middle hi' hj hn (by omega) (by omega)
     · rw [show t+1+(k-1)=k+1+(t-1) by omega]
       exact pos_forward hi hj (by omega)
-  have he (t : ℕ) (ht : 1 ≤ t) (ht' : t ≤ 4) :
+  have he (t : ℕ) (ht : 1 ≤ t) (ht' : t ≤ L) :
       ap k F t 1 = f (i*(k+1)) ∧ F (t+k) = f (i*(k+1)) := by
     induction t with
     | zero => omega
@@ -86,6 +87,13 @@ lemma forced_run (safe : Safe (k^2) k f) (hk : 5 ≤ k)
       exact ⟨hmove.2.trans hh.1,ht1.symm.trans (hmove.1.trans hh.1)⟩
   intro t ht hu
   have hh := he t ht hu
-  exact (next_one F hf t (hh.1.trans hh.2.symm) (hstep t ht hu)).1.trans hh.1
+  exact (next_one F hf t (hh.1.trans hh.2.symm) (hstep t ht (by omega))).1.trans hh.1
+
+lemma forced_run (safe : Safe (k^2) k f) (hk : 5 ≤ k)
+    (hi : deep k i) (hj : j<k) (hn : i≠j)
+    (hs : ap k (path k f i j) 1 1 = f (i*(k+1)))
+    (clean : ∀ t, 1 ≤ t → t ≤ 3 → path k f i j t = path k f i j (k+1+t)) :
+    ∀ t, 1 ≤ t → t ≤ 4 → path k f i j t = f (i*(k+1)) :=
+  forced_prefix safe hk hi hj hn hs 4 (by decide) fun t ht hu => clean t ht (by omega)
 
 end Erdos176.Cycle
