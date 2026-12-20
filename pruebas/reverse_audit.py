@@ -85,7 +85,7 @@ def band(k, j):
     return max(value, base)
 
 
-def polynomial(k, m, height):
+def polynomial(k, m, height, charges=None):
     """Sum over ordered pairs of slots and both orientations, using fractions."""
     p, q, scale = k+1, k-1, 10**6
     w = [R(height*(m+1-j), 100*m*q) for j in range(m+1)]
@@ -98,15 +98,17 @@ def polynomial(k, m, height):
         for i in range(1, m+1):
             a, b = min(i, j), max(i, j)
             c[b] -= 2*w[i]*w[j]*s[a]*(q if a == b else 1)
-            c[b] -= 2*w[i]*w[j]*s[a]*(1+2*a)
-            c[a] -= 4*w[i]*w[j]*s[b]*(ceil(R(k*k, k-a))-k)
+            left, right = ((2*a*s[a], 2*s[b]*(ceil(R(k*k, k-a))-k))
+                           if charges is None else charges[a, b])
+            c[b] -= 2*w[i]*w[j]*(s[a]+left)
+            c[a] -= 2*w[i]*w[j]*right
     for j in range(m, 0, -1):
         c[j-1] += min(c[j], 0)
         c[j] = max(c[j], 0)
     return c, fee
 
 
-def compare(k, bounds=None, height=None, parts=1024):
+def compare(k, bounds=None, height=None, parts=1024, charges=None):
     p, q, t = k+1, k-1, k*(k-1)
     if bounds is None:
         m, height = parameters(k)
@@ -118,8 +120,8 @@ def compare(k, bounds=None, height=None, parts=1024):
     lo = bounds[0]
     if lo > hi:
         return lo-hi
-    c, fee = polynomial(k, m, height)
-    actual, charge, den = projection(k, m, height)
+    c, fee = polynomial(k, m, height, charges)
+    actual, charge, den = projection(k, m, height, charges)
     require(charge == fee*den and all(a == b*den for a, b in zip(actual, c)))
     width = ceil(R(hi-lo+1, parts))
     best = None

@@ -2,10 +2,10 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** The [four-shift argument](notes/quarter.md) and its [integer comparisons](pruebas/quarter.py) give the square bound for every $k\ge242$. Together with the [finite certificates](notes/goss.md) and the [previously known stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
+**Goss's conjecture for all sufficiently large lengths.** The [column averages at the ends](notes/edges.md) and the [integer comparisons](pruebas/edges.py) give the square bound for every $k\ge226$. Together with the [finite certificates](notes/goss.md) and the [previously known stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
 
 ```math
-\boxed{N(k,2)\le k^2\quad(k\ge242),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
+\boxed{N(k,2)\le k^2\quad(k\ge226),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
 ```
 
 **A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
@@ -41,7 +41,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=201$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 207 and 241 that escape the other tests. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=201$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 207 and 225 that escape the other tests. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
 
 ## Earlier bounds
 

@@ -21,11 +21,11 @@ def strip_bound(k, j):
     return min(lower(m) for m in range(1, s+1))
 
 
-def compare(k, bounds, height, parts=8192):
+def compare(k, bounds, height, parts=8192, charges=None):
     """Cover the whole range of W without an upper bound on B."""
     p, q = k+1, k-1
     length = len(bounds)-1
-    c, fee, den = projection(k, length, height)
+    c, fee, den = projection(k, length, height, charges)
     low, high = bounds[0], p*q*q
     require(low <= high and c[0] <= 0 and min(c[1:]) >= 0)
     step = ceiling(high-low+1, parts)

@@ -8,7 +8,7 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
 
-El [argumento de los cuatro desplazamientos](notes/quarter.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge242$. Con los [certificados enteros](notes/goss.md) de los casos pequeños obtenemos $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge2$. La prueba usa [comparaciones enteras](pruebas/reverse.py) por debajo de 1940 y el [teorema formalizado en Lean](formal/Erdos176/Cycle/Bound.lean) desde 1940.
+El [promedio por columnas en los extremos](notes/edges.md) demuestra la cota de Goss $N(k,2)\le k^2$ para todo $k\ge226$. Con los [certificados enteros](notes/goss.md) de los casos pequeños obtenemos $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge2$. La prueba usa [comparaciones enteras](pruebas/reverse.py) por debajo de 1940 y el [teorema formalizado en Lean](formal/Erdos176/Cycle/Bound.lean) desde 1940.
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 

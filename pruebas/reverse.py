@@ -30,7 +30,7 @@ def strip(k, j):
     return max(base, min(first, second))
 
 
-def projection(k, length, a):
+def projection(k, length, a, charges=None):
     """Emit a linear lower bound on ||H||² times an integer denominator."""
     p, q = k+1, k-1
     scale = 10**6
@@ -47,8 +47,10 @@ def projection(k, length, a):
         for i in range(1, j+1):
             si = q-2*i
             mult = (6 if i == j else 12)*scale*w[i]*w[j]
-            c[j] -= mult*si*((q if i == j else 1)+1+2*i)
-            c[i] -= mult*2*sj*ceiling(i*k, k-i)
+            left, right = ((2*i*si, 2*sj*ceiling(i*k, k-i)) if charges is None
+                           else charges[i, j])
+            c[j] -= mult*(si*((q if i == j else 1)+1)+left)
+            c[i] -= mult*right
     for j in range(length, 0, -1):
         if c[j] < 0:
             c[j-1] += c[j]
