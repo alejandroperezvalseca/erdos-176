@@ -1,4 +1,4 @@
-"""Busca un certificado para 344 y 508 mediante matrices semidefinidas y cortes de paridad.
+"""Busca certificados para longitudes primas mediante matrices y cortes de paridad.
 
 La búsqueda es heurística. Solo los verificadores de enteros deciden si sirve el resultado.
 """
@@ -30,8 +30,12 @@ def model(p, n):
 def canonical(n, p):
     # Se penalizan configuraciones casi periódicas de periodo p+1.
     length, steps = {
+        11: (3, (4, 8, 16, 20, 28, 32, 40, 44)),
+        13: (7, (2, 4, 6, 8, 10, 12, 16, 18)),
+        17: (3, (6, 12, 24, 30, 42, 48, 60, 66)),
         19: (5, (4, 8, 12, 16, 24, 28, 32, 36)),
         23: (3, (8, 16, 32, 40, 56, 64, 80, 88)),
+        29: (3, (10, 20, 40, 50, 70, 80, 100, 110, 130, 140)),
     }[p]
     rows = []
     for d in steps:
@@ -42,11 +46,28 @@ def canonical(n, p):
     return csr_matrix(np.array(rows))
 
 
+def gram_pairs(Y, threshold):
+    """Calcula correlaciones por bloques para limitar el uso de memoria."""
+    n = Y.shape[0]
+    if n < 8000:
+        G = (Y @ Y.T).astype(np.float32)
+        i, j = np.where(np.triu(abs(G) > threshold, 1))
+        return G, i, j
+    G = np.empty((n, n), dtype=np.float32)
+    pairs = []
+    for start in range(0, n, 256):
+        block = G[start : start + 256]
+        block[:] = Y[start : start + 256] @ Y.T
+        i, j = np.where(np.triu(abs(block) > threshold, 1 + start))
+        pairs.append((i + start, j))
+    i, j = (np.concatenate(seq) for seq in zip(*pairs))
+    return G, i, j
+
+
 def newcuts(Y, count, threshold, rng):
     # Se buscan ternas firmadas de vectores casi unitarios con suma de norma < 1.
     # Primero se elige una pareja correlacionada y luego el mejor tercer vector.
-    G = (Y @ Y.T).astype(np.float32)
-    i, j = np.where(np.triu(abs(G) > threshold, 1))
+    G, i, j = gram_pairs(Y, threshold)
     if not len(i):
         return
     if len(i) > 128000:
@@ -79,8 +100,12 @@ def newcuts(Y, count, threshold, rng):
 def opt(path, p=19, rounds=None, threshold=64, seed=42):
     n = p * (p - 1) + 2
     rank, limit, default_rounds, cap, tol = {
+        11: (36, 300, 5, 1250, 0.06),
+        13: (44, 340, 7, 1900, 0.05),
+        17: (52, 340, 5, 3100, 0.07),
         19: (56, 410, 15, 3600, 0.045),
         23: (64, 360, 7, 4800, 0.075),
+        29: (72, 350, 10, 6800, 0.12),
     }[p]
     if rounds is None:
         rounds = default_rounds
@@ -219,7 +244,7 @@ def opt(path, p=19, rounds=None, threshold=64, seed=42):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("salida", type=Path)
-    parser.add_argument("--k", type=int, choices=(19, 23), default=19)
+    parser.add_argument("--k", type=int, choices=(11, 13, 17, 19, 23, 29), default=19)
     parser.add_argument("--etapas", type=int)
     parser.add_argument("--semilla", type=int, default=42)
     args = parser.parse_args()

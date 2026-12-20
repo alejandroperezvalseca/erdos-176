@@ -66,3 +66,28 @@ python pruebas/certificado_paridad.py tmp/candidato23.txt
 ```
 
 En este equipo, una segunda ejecución completa desde la semilla 42 reprodujo byte por byte los certificados de 344 y de 508.
+
+## Comprobaciones de los valores conocidos para 11, 13 y 17
+
+Para revisar la fórmula para primos en todo su rango inicial se reprodujeron tres resultados ya publicados o anunciados. Los casos de 11 y 13 constan en [los certificados de Lystad](https://zenodo.org/records/21840279). Para 17 figura 274 en [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). En este proyecto los tres se comprueban con nuevos pesos, independientes de los ficheros de esas fuentes.
+
+| Longitud | Umbral exacto | Formas adicionales | Margen entero tras restar cuadrados |
+|---:|---:|---:|---:|
+| 11 | 112 | 2446 | 676 367 133 506 |
+| 13 | 158 | 9818 | 982 365 696 205 |
+| 17 | 274 | 13 066 | 1 845 512 999 876 |
+
+En [SmallPrimes.lean](../formal/Erdos176/SmallPrimes.lean) se comprueban las tres equivalencias para todo tamaño del intervalo. Los seis cálculos concretos de ejemplos y certificados utilizan `native_decide`. La [construcción común de la cota inferior](../formal/Erdos176/PrimeLower.lean) se comprueba por separado sin depender del compilador.
+
+Los programas de cálculo aceptan cada longitud como parámetro. Desde el entorno descrito antes se puede ejecutar
+
+~~~sh
+for k in 11 13 17; do
+    tmp/entorno/bin/python computo/buscar.py "tmp/base-$k.npz" --k "$k"
+    tmp/entorno/bin/python computo/ajustar.py "tmp/base-$k.npz" "tmp/ajuste-$k.npz"
+    tmp/entorno/bin/python computo/extraer.py "tmp/ajuste-$k.npz" "tmp/cota-$k.txt"
+    cmp "tmp/cota-$k.txt" "resultados/cota${k}paridad.txt"
+done
+~~~
+
+Una segunda búsqueda local con estos parámetros reprodujo los tres certificados byte por byte.

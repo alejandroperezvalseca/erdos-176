@@ -1,3 +1,4 @@
+import Erdos176.SmallPrimes
 import Erdos176.PrimeLower
 import Erdos176.Period.Classification
 import Erdos176.ThirtyOne
