@@ -48,3 +48,5 @@ cmp tmp/cota29.txt resultados/cota29paridad.txt
 ~~~
 
 La segunda ejecución de la búsqueda reprodujo el archivo byte por byte. El [verificador breve en C++](../pruebas/primos.cpp) vuelve a comprobar las dos desigualdades junto con los otros seis casos.
+
+En [Upper29.lean](../formal/Erdos176/Upper29.lean), el cálculo `check814` comprueba con `native_decide` el margen exacto de la descomposición y `upper29` aplica el criterio general. La desigualdad inferior se deduce del argumento para primos sin recurrir a un cálculo nativo.
