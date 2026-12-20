@@ -2,10 +2,10 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** The [periodic projection proof](notes/kernel.md) and its [integer comparisons](pruebas/kernel.py) give the bound below, including **$N(511,2)=261\,121$** and **$N(1023,2)=1\,046\,529$**. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
+**Goss's conjecture for all sufficiently large lengths.** The [two-orientation argument](notes/reverse.md) and its [integer comparisons](pruebas/reverse.py) give the square bound for every $k\ge248$. Together with the [finite certificates](notes/goss.md) and the [periodic construction](RESULTS.md#the-counterexample), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
 
 ```math
-\boxed{N(k,2)\le k^2\quad(k\ge386),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge9).}
+\boxed{N(k,2)\le k^2\quad(k\ge248),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
 ```
 
 **A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
@@ -41,7 +41,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=197$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 199 and 385 that escape the other tests. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=199$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 201 and 247 that escape the other tests. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
 
 ## Earlier bounds
 
@@ -74,7 +74,7 @@ mkdir -p tmp
 g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check-primes
 tmp/check-primes
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 197
+tmp/check-goss 3 199
 ~~~
 
 For the counterexample alone, use Lean 4.28.0 without mathlib or the certificate files.
