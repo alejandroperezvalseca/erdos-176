@@ -2,6 +2,8 @@
 
 Versión de trabajo, 20 de diciembre de 2026. Argumento matemático independiente de las búsquedas SAT. Falta revisión externa y no se reivindica prioridad.
 
+**Antecedente directo.** La [nota del 4 de diciembre de 2026 de 73is37backwards](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) ya contiene el mismo peso, el lema (2) y el segundo momento (3). Su demostración usa intersecciones de rectángulos. La descomposición por intervalos de esta nota permite además controlar las correlaciones por arriba, como se hace en [la prueba con varios desplazamientos](multiescala.md). El antecedente da $2k^2+2k-4$ para el umbral dos con $k$ impar y orden cúbico para la raíz exacta. La [cota cuadrática en Lean de thpvz1437](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy) para una fracción fija de la raíz también es relevante. El límite en el que esa fracción llega a uno exige una estimación adicional.
+
 ## Resultado
 
 Sea $k\ge 2$ y sean $f(1),\ldots,f(N)$ signos. Consideramos progresiones de longitud $k$ y paso entero **positivo**, con todos los términos en $[1,N]$. Sea $N(k,\ell)$ la mínima longitud que obliga a una de esas progresiones a tener una suma de valor absoluto al menos $\ell$ para toda elección de signos.
@@ -105,12 +107,28 @@ $$
 
 Junto con (4), esto obliga a $N<2q+2kq^2/(k-b^2)$, lo cual demuestra (1).
 
-## 4. Orden de magnitud
+## 4. Una posición menos con el peso exacto
+
+Para $q\ge2$ y $N=qR-1$, con $R\ge1$ entero, la suma finita de los polinomios cúbicos $T(qr-1)$ para $1\le r<R$ da exactamente
+
+$$
+6\big(4W-(R-2)T(N)\big)=qR^2(q^2-1)>0.
+$$
+
+Así, si $2kq\le(k-b^2)(R-2)$, se contradice (4). Para $b=1$ y $R=2k+2$ resulta
+
+$$
+N(k,2)\le 2k^2-3\qquad(k\ge3).
+$$
+
+Esta es la cota del teorema `threshold_two` en [Lean](../formal/Erdos176.lean). Para $k$ impar ahorra $2k-1$ posiciones respecto a la nota de diciembre. Las cotas más ajustadas para el caso par y para valores concretos de $k$ siguen siendo relevantes.
+
+## 5. Orden de magnitud
 
 Para primos impares $p$, la construcción de [la nota inicial](../barrido.md) funciona con $p$ en lugar de 19. En $p(p-1)+1$ posiciones, la primera columna módulo $p$ alterna verticalmente y las otras $p-1$ son constantes, con la mitad de cada signo. Un paso menor que $p$ visita cada columna una vez. El único paso $p$ posible visita la primera columna y los pasos mayores no caben. Luego
 
 $$
-p(p-1)+2\le N(p,2)\le 2(p^2-1).
+p(p-1)+2\le N(p,2)\le 2p^2-3.
 $$
 
 Por tanto el orden cuadrático es óptimo en los primos impares. Queda sin establecer la igualdad con la cota inferior para todo primo $p\ge11$.

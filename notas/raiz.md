@@ -1,6 +1,6 @@
 # Una mejora para el umbral raíz de k
 
-Demostración en papel, pendiente de revisión independiente. La parte de segundo momento se apoya en [las cotas ponderadas](cotas.md). El refinamiento de esta nota aún no está formalizado en Lean.
+Demostración en papel, pendiente de revisión independiente. La parte de segundo momento se apoya en [las cotas ponderadas](cotas.md). La sección 3 recoge la variante con constantes enteras que sí está formalizada en Lean.
 
 Para $k\ge 2$ resulta
 
@@ -53,3 +53,25 @@ n-1/n\le\frac{2k^2}{k-1}
 $$
 
 Para el $N$ del enunciado, $n>2k^{5/2}$ y el último sumando del paréntesis es menor que $3\sqrt k/2$. El lado derecho es entonces menor que $N$, mientras que $n-1/n>N$. La contradicción demuestra incluso la existencia de una suma de valor absoluto estrictamente mayor que $\sqrt k$.
+
+## 3. Versión entera verificada en Lean
+
+El [teorema `threshold_root`](../formal/Erdos176.lean) demuestra, para $k\ge6$ y $t=\lfloor\sqrt k\rfloor$,
+
+$$
+N(k,\sqrt k)\le 2k(k+8)(t+1)-1.
+$$
+
+También aquí se obtiene la desigualdad estricta $S^2>k$. Las hipótesis sobre los signos se limitan al intervalo finito.
+
+Para ver el ajuste de constantes, fijemos $R=2(k+8)(t+1)$, $n=kR$, $A=T+2W_k$ y $\Delta=T-((n-k)^3-(n-k))/6$. Si dos ventanas difieren, sus sumas son $v-1$ y $v+1$ para algún $|v|\le t-1$. Entonces $k-1-v^2\ge2|v|$ y $(t+1)(k-1-v^2)\ge2(k-1)$, donde la segunda desigualdad se obtiene de $(t-1)(k-1-v^2)\ge2v^2$. De aquí se deduce $4V\le k(t+1)T$ como en (1).
+
+En el recuento por intervalos, el número de pares $(I,r)$ con $m>0$ es $\Delta$. En efecto, cada uno se cuenta una vez al sumar $m$ y restar $m-1$ parejas contiguas. Los bloques dan $kz^2\le2m^2+2k^3$, de donde
+
+$$
+(k-2)A-2k^3\Delta\le4kV.
+$$
+
+La suma exacta de pesos da $2A>RT$. Además $n\Delta\le3kT$ y $2k^3\le n(t+1)$, por lo que $2k^3\Delta\le3k(t+1)T$. Esto contradice la cota superior para $V$, pues $(k-2)(k+8)-3k\ge k^2$ para $k\ge6$.
+
+La [extensión a varias distancias](multiescala.md) mejora el orden asintótico.
