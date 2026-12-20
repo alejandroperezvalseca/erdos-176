@@ -13,11 +13,10 @@ def verificar(fichero):
         raise ValueError('La suma de los pesos debe ser negativa')
     # Matriz de la forma cuadrática, almacenada por su mitad superior.
     B = [[0]*n for _ in range(n)]
-    escala = n*n
     pos = 0
     for d in range(1,(n-1)//(k-1)+1):
         for a in range(n-(k-1)*d):
-            w = pesos[pos]*escala
+            w = pesos[pos]
             pos += 1
             for i in range(a,a+k*d,d):
                 for j in range(i,a+k*d,d):
@@ -25,7 +24,17 @@ def verificar(fichero):
     if len(pesos) != pos+n:
         raise ValueError('Número de pesos incorrecto')
     for i, w in enumerate(pesos[pos:]):
-        B[i][i] += w*escala
+        B[i][i] += w
+    pivotes = definidos_positivos(B)
+    print(f'k={k}, N={n}, {pos} progresiones, suma de pesos {sum(pesos)}, '
+          f'{len(pivotes)} pivotes positivos, mínimo {min(pivotes)}')
+
+
+def definidos_positivos(B):
+    n = len(B)
+    for i, fila in enumerate(B):
+        for j in range(i,n):
+            fila[j] *= n*n
     # Si el complemento de Schur redondeado hacia abajo es definido positivo,
     # también lo es el real. El ajuste diagonal domina el error de redondeo.
     pivotes = []
@@ -42,8 +51,7 @@ def verificar(fichero):
             for j in range(i,n):
                 nueva[j] -= (u*fila[j])//pivote
             nueva[i] -= m
-    print(f'k={k}, N={n}, {pos} progresiones, suma de pesos {sum(pesos)}, '
-          f'{len(pivotes)} pivotes positivos, mínimo {min(pivotes)}')
+    return pivotes
 
 
 if __name__ == '__main__':
