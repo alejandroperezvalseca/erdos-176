@@ -41,3 +41,9 @@ python pruebas/mersenne.py
 ~~~
 
 El paso 32 aparece por primera vez al añadir la posición 961. La progresión $1,33,\ldots,961$ es entonces monocromática en esta construcción. Esa observación por sí sola no prueba la cota superior para todas las sucesiones.
+
+## Comprobación formal de la refutación
+
+En [Mersenne.lean](../formal/Erdos176/Mersenne.lean), la prueba de cancelación es por inducción en el exponente. Con paso impar se emparejan directamente las dos mitades. Para un paso par se dividen el paso y el tamaño de los bloques por dos y se aplica la hipótesis a cada mitad. El teorema `mersenne_lower` prueba que para $k+1=2\cdot2^m$, $k\ge2$ y $n<k^2$ existe una sucesión que evita el umbral.
+
+El teorema `prime_formula_false` refuta incluso la afirmación más débil de que $p(p-1)+2$ posiciones basten para todos los primos $p\ge11$. Lean comprueba que 31 es primo y que $932<961$. Ningún paso de esta refutación usa `native_decide`, los pesos de un certificado ni una búsqueda exhaustiva.
