@@ -9,6 +9,7 @@ from kernel import gap as kernel_gap
 from reverse import gap as reverse_gap
 from quarter import gap as quarter_gap
 from edges import CASES, gap as edge_gap
+from profile_bound import CASES as LAST, gap as profile_gap
 
 
 def remaining():
@@ -28,6 +29,8 @@ def remaining():
         if k in (243, 247) and quarter_gap(k) > 0:
             continue
         if k in CASES and edge_gap(k) > 0:
+            continue
+        if k in LAST and profile_gap(k) > 0:
             continue
         if not any((k+1) % r == 0 for r in range(3, isqrt(k//100)+1, 2)):
             yield k

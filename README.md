@@ -2,13 +2,15 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** The [column averages at the ends](notes/edges.md) and the [integer comparisons](pruebas/edges.py) give the square bound for every $k\ge226$. Together with the [finite certificates](notes/goss.md) and the [previously known stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
+**The square bound for discrepancy two.** We give a [computer-assisted proof](notes/square.md) of [Matthew J. Goss, Jr.'s conjecture](https://zenodo.org/records/21430486). In any string of $k^2$ signs one can select $k$ equally spaced positions whose sum has absolute value at least two. The [earlier stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) shows that the bound is sharp one below every power of two.
 
 ```math
-\boxed{N(k,2)\le k^2\quad(k\ge226),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
+\boxed{N(k,2)\le k^2\quad(k\ge2),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
 ```
 
-**A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
+[Read the proof](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
+
+**An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
 ```math
 \boxed{N(k,2)\le k^2+\min\{\lfloor k/2\rfloor,\lfloor5\sqrt k\rfloor\}.}
@@ -41,7 +43,9 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=201$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 207 and 225 that escape the other tests. [List the remaining lengths](pruebas/remaining.py) from the recorded pivots.
+For even $k$, [periodicity](formal/Erdos176/Goss/Reduction.lean) gives an immediate contradiction. For odd $k$, an avoiding string would have sum $1$ or $-1$ on every progression. We use this restriction to get incompatible estimates for a sum of squares. The eight closest cases require [counting how many signs of each kind are in every column](notes/profile.md).
+
+The proof uses [integer matrices](notes/goss.md) at 101 lengths and [integer comparisons](pruebas/square.py) at the other 868 odd lengths below 1940. There are two proofs of the infinite range, [one in the same notation](notes/square.md#4-an-analytic-tail) and [one formalized in Lean](formal/Erdos176/Cycle/Bound.lean). Lean also covers all even lengths and [every length through 31](formal/Erdos176/Goss/Initial.lean). The intermediate odd lengths use the written proof with C++ and Python calculations.
 
 ## Earlier bounds
 
@@ -67,14 +71,16 @@ python3 pruebas/grid.py
 python3 pruebas/cap.py
 python3 pruebas/center.py
 python3 pruebas/odd.py
-python3 pruebas/remaining.py
+python3 pruebas/square.py
+python3 pruebas/square_audit.py
+python3 pruebas/profile_audit.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
 mkdir -p tmp
 g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check-primes
 tmp/check-primes
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 201
+python3 pruebas/square.py --matrix tmp/check-goss
 ~~~
 
 For the counterexample alone, use Lean 4.28.0 without mathlib or the certificate files.

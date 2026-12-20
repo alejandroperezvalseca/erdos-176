@@ -4,7 +4,9 @@ Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
-The [column argument](notes/edges.md) gives **$N(k,2)\le k^2$ for every $k\ge226$**. Together with the [integer checks](notes/goss.md) through 127, it gives **$N(2^m-1,2)=(2^m-1)^2$ for every $m\ge2$**, including $N(255,2)=65\,025$, $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$. The written proof uses Python integer comparisons. It uses [column averages](pruebas/edges.py) at 231, 235 and 241, [the four-shift count](pruebas/quarter.py) at 243 and 247, [reversed tests](pruebas/reverse.py) at other odd lengths from 227 to 385, [periodic projection](notes/kernel.md) from 386 to 817 and [two diagonal strings](notes/twin.md) from 818 to 1939. [Lean verifies the earlier bound](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ using the standard mathlib axioms.
+The [proof of Goss's conjecture](notes/square.md) gives **$N(k,2)\le k^2$ for every $k\ge2$**. With the [known stripe construction](#the-counterexample), it gives **$N(2^m-1,2)=(2^m-1)^2$ for every $m\ge2$**, including $N(255,2)=65\,025$, $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$.
+
+The proof below 1940 uses an [integer matrix test](notes/goss.md) at 101 odd lengths, [column scores](notes/profile.md) at eight and a [short comparison](notes/square.md#3-short-comparison) at 860. [Lean proves the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ using the standard mathlib axioms. The [reproduction guide](notes/square.md#5-reproduction) distinguishes recalculating the matrix pivots from reading the saved table.
 
 **Among primes $p\ge11$, the first exception to the prime formula is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 
@@ -90,14 +92,14 @@ The standalone proof depends only on propext and Quot.sound. The general Mersenn
 
 ## Goss's conjecture
 
-The [explicit quadratic test](notes/goss.md) works through $k=201$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
+The [explicit quadratic test](notes/goss.md) works through $k=201$ and at $205$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
 
 In particular, 127 is another prime counterexample. The proposed formula gives 16004. The [direct lower-bound check](pruebas/mersenne.py) tests all 1,024,128 progressions in the length-16128 witness, with 512,064 sums of each sign. The upper bound at 127 uses the integer checker. The Lean proof of the lower construction applies for every exponent.
 
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 201
+python3 pruebas/square.py --matrix tmp/check-goss
 ~~~
 
 For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ with indices from zero. It suffices to show
@@ -107,7 +109,7 @@ For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$
 \ \ge\ \sum_{i=0}^{n-1} \left(\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}\right)x_i^2.
 ```
 
-Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). Proving this matrix inequality uniformly remains open here.
+Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). The [universal proof](notes/square.md) needs this particular matrix inequality only through $183$. It switches weights at $185$ and uses column arguments for the infinite range.
 
 ## A separate formal bound
 
@@ -119,6 +121,6 @@ The [formal proof](formal/Erdos176/Quartic/Bound.lean) uses exact quadrature ove
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.
 
-The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. [AItoBit](https://github.com/AItoBit/erdos176-palomar) gives Lean proofs of two cubic bounds, including $N(k,2)\le50k^3$. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
+The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) holds with $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this is sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. [AItoBit](https://github.com/AItoBit/erdos176-palomar) gives Lean proofs of two cubic bounds, including $N(k,2)\le50k^3$. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
 
 This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts.
