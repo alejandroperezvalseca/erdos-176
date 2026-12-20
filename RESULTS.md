@@ -103,6 +103,8 @@ Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ 
 
 For $k\ge3$ the [quartic weight argument](notes/quartic.md) gives $N(k,2)\le \lceil9(k^2-1)/5\rceil-1$. The argument uses the [weighted second moment](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) with a different weight and a joint positivity lemma for pairs of slots with the same separation. The [algebra check](pruebas/quartic.py) uses the degree bounds and all 588 coefficients of five polynomials in the binomial basis.
 
+The [formal proof](formal/Erdos176/Quartic/Bound.lean) uses exact quadrature over the rationals. The finite-string theorem [threshold_two_quartic](formal/Erdos176.lean) depends only on the standard mathlib axioms.
+
 ## Scope and attribution
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.

@@ -33,7 +33,7 @@ $$
 N(k,2)\le\left\lceil\frac{9(k^2-1)}5\right\rceil-1.
 $$
 
-The proof groups all pairs of slots with the same separation. This lets us put more weight on progressions with large steps and improves the leading coefficient from $39/20$ to $9/5$. The [short Python check](pruebas/quartic.py) verifies the polynomial identities for arbitrary lengths.
+The proof groups all pairs of slots with the same separation. This lets us put more weight on progressions with large steps and improves the leading coefficient from $39/20$ to $9/5$. [Lean checks the full argument](formal/Erdos176/Quartic/Bound.lean) with the standard mathlib axioms. The [short Python check](pruebas/quartic.py) verifies the polynomial inequalities independently.
 
 ## Check the results
 

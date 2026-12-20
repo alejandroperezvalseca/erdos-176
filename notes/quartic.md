@@ -1,6 +1,6 @@
 # A quartic weight for fixed-length arithmetic progressions
 
-Alejandro Perez-Valseca · 20 December 2026 · [Exact algebra checks](../pruebas/quartic.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Lean 4 proof](../formal/Erdos176/Quartic/Bound.lean) · [Exact algebra checks](../pruebas/quartic.py)
 
 **Theorem.** For every integer $k\ge3$,
 
@@ -171,4 +171,12 @@ python3 pruebas/quartic.py
 | $[D^2]P$ | 126 | 99 | 27 |
 | Gap in (4), $t\ge q$ | 84 | 46 | 38 |
 
-The degree bounds make these finite checks valid for arbitrary $k$. The constant in the theorem is $9/5$. [Goss's conjecture](goss.md) asks for $1$.
+The degree bounds make these finite checks valid for arbitrary $k$.
+
+## 6. Formal proof
+
+The [Lean statement for a finite string](../formal/Erdos176.lean) is named **threshold_two_quartic**. Its dependencies are propext, Classical.choice and Quot.sound. It is independent of the Python checker. The [more general formal statement](../formal/Erdos176/Quartic/Bound.lean) uses integer $b$.
+
+The [algebraic proof](../formal/Erdos176/Quartic/Algebra.lean) evaluates the sum by removing its last slot. The [active interval lemma](../formal/Erdos176/Quartic/Active.lean) then accounts for both boundary terms. To prove (3) the [kernel proof](../formal/Erdos176/Quartic/Kernel.lean) splits at the rational cutoffs and uses an exact quadrature rule for cubics on each piece. Its nodes are at fractions $1/6,1/2,5/6$ of the piece, with weights $3/8,1/4,3/8$. Thus all nodes are strictly inside the piece. The [second moment](../formal/Erdos176/Quartic/Moment.lean) and [total weight](../formal/Erdos176/Quartic/Mass.lean) are then computed over the integers.
+
+The constant in the theorem is $9/5$. [Goss's conjecture](goss.md) asks for $1$.

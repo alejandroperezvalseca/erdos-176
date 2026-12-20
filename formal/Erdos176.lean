@@ -1,4 +1,5 @@
 import Erdos176.Goss.Initial
+import Erdos176.Quartic.Bound
 import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
 import Erdos176.Length
@@ -43,6 +44,14 @@ theorem threshold_two_improved (k : ℕ) (hk : 2 ≤ k) (f : ℕ → ℤ)
     simp only [boundTwo,Nat.add_sub_cancel]
     unfold Boost.cutoff at hl
     omega
+  rw [agree _ _ _ _ f hf ha he] at h
+  exact ⟨a,d,ha,hd,he,h⟩
+
+/-- A quartic weight gives the ceiling of 9(k²-1)/5, minus one. -/
+theorem threshold_two_quartic (k : ℕ) (hk : 3 ≤ k) (f : ℕ → ℤ)
+    (hf : ∀ i, 0 < i → i ≤ Quartic.bound k → f i ^ 2 = 1) :
+    ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ Quartic.bound k ∧ 2 ≤ |ap k f a d| := by
+  obtain ⟨a,d,ha,hd,he,h⟩ := Quartic.two k hk _ (signExtend_sq f)
   rw [agree _ _ _ _ f hf ha he] at h
   exact ⟨a,d,ha,hd,he,h⟩
 
@@ -95,5 +104,6 @@ end Erdos176
 #print axioms Erdos176.general
 #print axioms Erdos176.threshold_two
 #print axioms Erdos176.threshold_two_improved
+#print axioms Erdos176.threshold_two_quartic
 #print axioms Erdos176.threshold_root
 #print axioms Erdos176.threshold_multiscale
