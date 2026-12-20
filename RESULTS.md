@@ -4,7 +4,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
-The [large-length theorem](notes/grid.md) gives **$N(k,2)\le k^2$ for every $k\ge12\,348$**. It follows that $N(2^m-1,2)=(2^m-1)^2$ for every $m\ge14$. The grid argument also gives $N(k,2)\le k^2$ for $k\equiv1\pmod4$ from $k=8657$ onwards. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) using the standard mathlib axioms.
+The [large-length theorem](notes/cap.md) gives **$N(k,2)\le k^2$ for every $k\ge5769$**. It follows that $N(2^m-1,2)=(2^m-1)^2$ for every $m\ge13$. The truncated count also gives $N(k,2)\le k^2$ for $k\equiv3\pmod4$ from $k=5597$ onwards. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) using the standard mathlib axioms.
 
 **Among primes $p\ge11$, the first exception to the prime formula is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 

@@ -2,6 +2,8 @@
 
 Alejandro Perez-Valseca · 20 December 2026 · [Lean 4 proof](../formal/Erdos176/Cycle/Bound.lean) · [Independent checks](../pruebas/grid.py)
 
+The [truncated count](cap.md) improves the threshold below to 5769.
+
 **Theorem.** [Goss's bound](https://zenodo.org/records/21430486) $N(k,2)\le k^2$ holds in each of the following ranges.
 
 * All $k\ge12\,348$.

@@ -2,10 +2,10 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/grid.md) for every $k\ge12\,348$. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. Combining the upper bound with the periodic construction gives
+**Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/cap.md) for every $k\ge5769$. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. Combining the upper bound with the periodic construction gives
 
 $$
-\boxed{N(k,2)\le k^2\quad(k\ge12\,348),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge14).}
+\boxed{N(k,2)\le k^2\quad(k\ge5769),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge13).}
 $$
 
 **A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
@@ -39,7 +39,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 129 and 12,347 that escape both the odd-divisor criterion and the bound for $k\equiv1\pmod4$ from $8657$ onwards.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 129 and 5768 that escape both the odd-divisor criterion and the bound for $k\equiv3\pmod4$ from $5597$ onwards.
 
 ## Earlier bounds
 
@@ -62,6 +62,7 @@ python3 pruebas/mersenne.py
 python3 pruebas/stability.py
 python3 pruebas/large.py
 python3 pruebas/grid.py
+python3 pruebas/cap.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
 mkdir -p tmp
