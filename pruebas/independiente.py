@@ -22,10 +22,14 @@ def progresiones(k, n):
 
 
 def inferior(k, n):
-    # La columna inicial alterna, las otras k-1 son constantes y suman cero.
-    media = (k - 1) // 2
-    fila = [1] * media + [-1] * media
-    signos = ([1] + fila + [-1] + fila) * media + [1]
+    if n == k * k:
+        # La mitad alta de cada periodo invierte el signo de la mitad baja.
+        signos = [1 - 2 * ((2 * i // (k + 1)) % 2) for i in range(n - 1)]
+    else:
+        # La columna inicial alterna, las otras k-1 son constantes y suman cero.
+        media = (k - 1) // 2
+        fila = [1] * media + [-1] * media
+        signos = ([1] + fila + [-1] + fila) * media + [1]
     if len(signos) != n - 1:
         raise ValueError("Longitud del ejemplo incorrecta")
     sumas = [sum(signos[x] for x in ap) for ap in progresiones(k, n - 1)]
@@ -37,8 +41,8 @@ def inferior(k, n):
 def matriz(fichero):
     with open(fichero, encoding="ascii") as f:
         k, n = map(int, f.readline().split())
-        if k < 3 or k % 2 != 1 or n != k * (k - 1) + 2:
-            raise ValueError("Se requiere k impar y n igual a k(k-1)+2")
+        if k < 3 or k % 2 != 1 or n not in (k * (k - 1) + 2, k * k):
+            raise ValueError("Se requiere k impar y n igual a k(k-1)+2 o k²")
         inferior(k, n)
         matriz = [[0] * n for _ in range(n)]
         total = 0
@@ -53,7 +57,8 @@ def matriz(fichero):
                     fila[j] += factor * b
 
         lista = list(progresiones(k, n))
-        if len(lista) != sum(n - d * (k - 1) for d in range(1, k + 1)):
+        ultimo_paso = (n - 1) // (k - 1)
+        if len(lista) != sum(n - d * (k - 1) for d in range(1, ultimo_paso + 1)):
             raise ValueError("Recuento de progresiones incorrecto")
         for ap in lista:
             sumar(int(next(f)), [(i, 1) for i in ap])
@@ -108,6 +113,10 @@ def descomponer(matriz, total, orden):
 
 if __name__ == "__main__":
     raiz = Path(__file__).resolve().parents[1] / "resultados"
-    rutas = sys.argv[1:] or [raiz / f"cota{k}paridad.txt" for k in (19, 23)]
+    rutas = sys.argv[1:] or [
+        raiz / "cota19paridad.txt",
+        raiz / "cota23paridad.txt",
+        raiz / "cota31.txt",
+    ]
     for ruta in rutas:
         descomponer(*matriz(ruta))

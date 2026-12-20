@@ -40,7 +40,7 @@ El [programa de comprobación](../pruebas/mersenne.py) enumera todos los inicios
 python pruebas/mersenne.py
 ~~~
 
-El paso 32 aparece por primera vez al añadir la posición 961. La progresión $1,33,\ldots,961$ es entonces monocromática en esta construcción. Esa observación por sí sola no prueba la cota superior para todas las sucesiones.
+El paso 32 aparece por primera vez al añadir la posición 961. La progresión $1,33,\ldots,961$ es entonces monocromática en esta construcción. Para descartar todas las demás sucesiones en 961 se necesita [un argumento adicional](treintayuno.md).
 
 ## Comprobación formal de la refutación
 

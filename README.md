@@ -12,20 +12,23 @@ La [construcción de periodo 32](notas/mersenne.md) evita el umbral en 960 posic
 
 **$N(23,2)=508$.** El mismo método da el siguiente caso primo. Hay un ejemplo en 507 y un [certificado independiente para 508](notas/veintitres.md). La [formalización para 23](formal/Erdos176/TwentyThree.lean) reutiliza el verificador general.
 
-Para verificar las dos igualdades desde la raíz del proyecto basta Python 3, sin dependencias.
+**$N(31,2)=961$.** La [cota superior en 961](notas/treintayuno.md) solo necesita cuadrados de coordenadas y progresiones. La [refutación para los primos](formal/Erdos176/Mersenne.lean) es una demostración simbólica en Lean que no usa el certificado.
+
+Para verificar las tres igualdades desde la raíz del proyecto basta Python 3, sin dependencias.
 
 ```sh
 python pruebas/independiente.py
 ```
 
-Ese programa comprueba las 3097 y 5589 progresiones de los ejemplos inferiores y descompone cada matriz en cuadrados con un error entero acotado. Un segundo programa comprueba las cotas superiores mediante complementos de Schur.
+Ese programa comprueba las 3097, 5589 y 14 880 progresiones de los ejemplos inferiores y descompone cada matriz en cuadrados con un error entero acotado. Un segundo programa comprueba las cotas superiores mediante complementos de Schur.
 
 ```sh
 python pruebas/certificado_paridad.py resultados/cota19paridad.txt
 python pruebas/certificado_paridad.py resultados/cota23paridad.txt
+python pruebas/certificado_entero.py resultados/cota31.txt
 ```
 
-Los dos verificadores leen los mismos archivos de pesos para [19](resultados/cota19paridad.txt) y [23](resultados/cota23paridad.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar los valores exactos no requiere un optimizador ni un solver SAT.
+Los dos verificadores leen los mismos archivos de pesos para [19](resultados/cota19paridad.txt), [23](resultados/cota23paridad.txt) y [31](resultados/cota31.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar los valores exactos no requiere un optimizador ni un solver SAT.
 
 ## Cotas generales
 
