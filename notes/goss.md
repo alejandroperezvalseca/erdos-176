@@ -2,7 +2,7 @@
 
 Alejandro Perez-Valseca · 20 December 2026 · [Verification code](../pruebas/goss.cpp) · [Spanish notes](../notas/goss.md)
 
-[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures that $N(k,2)\le k^2$ for every $k\ge2$. Here we prove the even case directly, reduce all odd lengths $k\ge11$ to one sufficient matrix inequality, and give reproducible finite checks. **A proof of the inequality for all odd lengths is still missing.** The [recorded checks](../resultados/goss.txt) cover all odd lengths through 165. The lower bound for [one less than a power of two](../RESULTS.md#the-counterexample) then gives $N(63,2)=3969$ and $N(127,2)=16129$.
+[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures that $N(k,2)\le k^2$ for every $k\ge2$. Here we prove the even case directly, reduce all odd lengths $k\ge11$ to one sufficient matrix inequality, and give reproducible finite checks. **A proof of the inequality for all odd lengths is still missing.** The [recorded checks](../resultados/goss.txt) cover all odd lengths through 169. The lower bound for [one less than a power of two](../RESULTS.md#the-counterexample) then gives $N(63,2)=3969$ and $N(127,2)=16129$.
 
 The [large-length argument](center.md) proves the conjecture for every $k\ge1940$ using centered tests on nested strips. The [stability argument](stability.md) gives $k^2+\lfloor5\sqrt k\rfloor$ for all lengths and $k^2$ under an arithmetic condition. For every odd $k\ge3$ the [pair-counting proof](four.md) gives $N(k,2)\le k^2+(k-1)/2$. The [earlier block proof](linear.md) and [quartic weight](quartic.md) use different methods.
 
@@ -63,7 +63,7 @@ The [C++ checker](../pruebas/goss.cpp) needs no data files. Run it at a single o
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 165
+tmp/check-goss 3 169
 ~~~
 
 Each line gives $k$ and the two minimum integer pivots defined below. An error is inconclusive. The [Python checker](../pruebas/goss_directo.py) independently enumerates the progressions by endpoints and uses conservative Schur complements on the full matrix. It uses only the standard library and is slower. We also ran this check for all odd lengths through 31 and for $k=63$. At 63 all 3,969 pivots in the full matrix were positive, with minimum 25,112,080,695.
@@ -90,6 +90,20 @@ Multiply each block by the largest positive integer making the absolute value of
 
 The final residual has diagonal at least $R$ and off-diagonal entries of absolute value at most $p/2\le2^{30}$. The inequality $2|uv|\le u^2+v^2$ proves strict positive definiteness. Adding the outer products back preserves it.
 
-The program checks that each factor entry has magnitude below $2^{31}$ and that the accumulated squares in any coordinate are bounded by the initial diagonal. Cauchy-Schwarz bounds every partial sum of products by $2^{62}-1$ in absolute value. The difference from the initial entry fits a signed 64-bit integer. Before rescaling, the input limit $k\le201$ keeps the construction within range even in the four exceptional cases.
+The program checks that each factor entry has magnitude below $2^{31}$ and that the accumulated squares in any coordinate are bounded by the initial diagonal. Cauchy-Schwarz bounds every partial sum of products by $2^{62}-1$ in absolute value. The difference from the initial entry fits a signed 64-bit integer. Before rescaling, the input limit $k\le401$ keeps the construction within range even in the four exceptional cases.
 
 The checker stores only the upper triangle of one reflection block at a time. A block of size $s$ needs $4s(s+1)$ bytes plus row metadata and temporary vectors. It computes up to 64 factors in each panel and applies them to the remaining rows four at a time, keeping the order of the integer updates unchanged.
+
+### Tiled integer verification
+
+The [AVX2 implementation](../pruebas/goss_avx.cpp) and the portable implementation share the [same form](../pruebas/goss_form.hpp). They compute the same integer factors. The tiled program first finds the largest diagonal and checks every entry against that bound while assembling its row. It stops if the bound fails. On success the scale is therefore the same as in the portable program.
+
+The algorithm stores the 32-bit factors and generates the 64-bit matrix in groups of 144 rows. For each group it subtracts products of earlier factors in blocks, solves the diagonal block, and processes disjoint groups of columns in parallel. Each vector instruction multiplies signed 32-bit entries to obtain signed 64-bit products. The same bound on partial sums applies to every order of these products. There is no floating-point arithmetic.
+
+~~~sh
+g++ -O3 -mavx2 -fopenmp -std=c++17 pruebas/goss_avx.cpp -o tmp/check-avx
+OMP_NUM_THREADS=3 tmp/check-avx 3 63 > tmp/tiles.txt
+head -31 resultados/goss.txt | diff -u - tmp/tiles.txt
+~~~
+
+Adding `-DGOSS_AUDIT` rebuilds the two blocks after factorization and checks each entry of the residual using scalar integers. This much slower check was run for all odd lengths from 3 through 63. We also compared the minimum pivots of both implementations at 101.

@@ -4,7 +4,7 @@ Sea $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ para una fila $x$ de $n=k^2$ números. Aqu
 
 Esta nota da una condición suficiente con pesos explícitos y una manera de verificarla para cada tamaño. **La demostración para todos los impares sigue pendiente.** [Lean cubre todos los casos de 2 a 31](../formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El caso par ya se deduce de Spencer. Damos una prueba breve y su formalización.
 
-Los [pivotes comprobados](../resultados/goss.txt) cubren todos los impares de 3 a 165. En particular la [construcción inferior](mersenne.md) y esta cota superior dan **$N(63,2)=3969$** y **$N(127,2)=16129$**.
+Los [pivotes comprobados](../resultados/goss.txt) cubren todos los impares de 3 a 169. En particular la [construcción inferior](mersenne.md) y esta cota superior dan **$N(63,2)=3969$** y **$N(127,2)=16129$**.
 
 ## Caso par
 
@@ -59,7 +59,7 @@ El [programa en C++](../pruebas/goss.cpp) no lee ficheros de pesos. Se compila d
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/goss-check
-tmp/goss-check 3 165
+tmp/goss-check 3 169
 ~~~
 
 Cada línea da $k$ y los dos mínimos de los pivotes enteros descritos abajo. Una salida de error indica un cálculo inconcluso. El [programa en Python](../pruebas/goss_directo.py) construye las progresiones por sus extremos y comprueba la matriz completa mediante [complementos de Schur con redondeo conservador](certificado.md). Esta vía es más lenta y solo necesita la biblioteca estándar.
@@ -88,4 +88,4 @@ Sea $B$ uno de los dos bloques y $s$ su tamaño. Se multiplica por un entero pos
 
 Al final, cada diagonal residual vale al menos $R$ y cada entrada fuera de la diagonal tiene valor absoluto a lo sumo $p/2\le2^{30}$. Por la desigualdad $2|uv|\le u^2+v^2$, la forma residual es definida positiva. Al volver a sumar los cuadrados se mantiene la positividad.
 
-El programa comprueba que las componentes de los vectores tienen módulo menor que $2^{31}$ y que la suma de sus cuadrados en cada coordenada no excede la diagonal inicial. Por Cauchy-Schwarz, cualquier suma parcial de productos entre dos coordenadas tiene módulo a lo sumo $2^{62}-1$. La diferencia con la entrada inicial cabe en un entero con signo de 64 bits. Las actualizaciones se agrupan en paneles para reutilizar la memoria. Antes del reescalado se limita $k$ a 201, de modo que incluso las filas especiales de los cuatro casos pequeños caben holgadamente.
+El programa comprueba que las componentes de los vectores tienen módulo menor que $2^{31}$ y que la suma de sus cuadrados en cada coordenada no excede la diagonal inicial. Por Cauchy-Schwarz, cualquier suma parcial de productos entre dos coordenadas tiene módulo a lo sumo $2^{62}-1$. La diferencia con la entrada inicial cabe en un entero con signo de 64 bits. Las actualizaciones se agrupan en paneles para reutilizar la memoria. Antes del reescalado se limita $k$ a 401, de modo que incluso las filas especiales de los cuatro casos pequeños caben holgadamente.
