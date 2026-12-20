@@ -21,6 +21,10 @@ The programs used for the article are fixed at [revision `c392adf`](https://gith
 
 The [Lean modules](../formal/Erdos176.lean) include alternative proofs for every even length, every length from 2 through 31 and every length from 1940 onwards. The intermediate odd lengths rely on the written arguments and the integer calculations.
 
+### Additional formal verification
+
+After the article was written we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.
+
 ## Build the PDF
 
 Use Python 3.11 or later from the repository root. The following dependencies are for typesetting only.

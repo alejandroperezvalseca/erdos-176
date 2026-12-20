@@ -71,7 +71,24 @@ Set $`c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}`$, $M=\sum_i c_i$ and $P=k
 | 7 | 18 | 13 | 1 | 4 |
 | 9 | 10 | 7 | 1 | 4 |
 
-Use weight $2M$ for the ordinary progressions, $wM$ for the last step, and subtract diagonal $P c_i$. The checker proves strict positive definiteness. Avoidance would give value zero on a nonzero vector. In Lean, one more unit is subtracted at each diagonal before scaling, which gives a strict negative target for the [absolute residual test](../formal/Erdos176/Cert/Check.lean).
+Use weight $2M$ for the ordinary progressions, $wM$ for the last step, and subtract diagonal $P c_i$. The checker proves strict positive definiteness. Avoidance would give value zero on a nonzero vector. In the original Lean computation for the four smallest odd lengths, one more unit is subtracted at each diagonal before scaling, which gives a strict negative target for the [absolute residual test](../formal/Erdos176/Cert/Check.lean).
+
+## A Lean proof of the matrix criterion
+
+The theorem [`Pivots.of_matrix`](../formal/Erdos176/Goss/Diagonal.lean) works at **any odd length $k\ge3$**. Its hypothesis is that both reflection blocks of the specified integer matrix admit factors satisfying [`Accepted`](../formal/Erdos176/Goss/Pivots.lean). Its conclusion is `ForcesTwo (k^2) k`. The proof uses the standard mathlib axioms.
+
+1. [Gram.lean](../formal/Erdos176/Goss/Gram.lean) forms the matrix from the occurrences of a site in each progression and proves that its quadratic form gives precisely the weighted sum of squares minus the diagonal on a signing. [Slots.lean](../formal/Erdos176/Goss/Slots.lean) proves the interval formula for its entries, including nondivisible spacings, the diagonal and the final progression.
+2. [Reflection.lean](../formal/Erdos176/Goss/Reflection.lean) pairs reflected coordinates without fractions. Twice the original form is the sum of the two block forms evaluated on the pairwise sums and differences. The unpaired middle sign gives a nonzero coordinate in the larger block.
+3. [Pivots.lean](../formal/Erdos176/Goss/Pivots.lean) proves the signed rounding error bound with ties towards zero. It also proves that later rows leave previous residual entries unchanged. The resulting lower bound for a block $A$ at positive integer scale $s$ is
+   `s * value n A x ≥ ∑ i ∈ range n, (x i)^2` for every integer vector $x$.
+4. [Criterion.lean](../formal/Erdos176/Goss/Criterion.lean) derives a contradiction even when the diagonal mass exactly equals the total progression weight. [Diagonal.lean](../formal/Erdos176/Goss/Diagonal.lean) verifies the four small choices and the two formulas for all larger odd lengths.
+
+The hypothesis refers to the entire sequence of factors, including the pivot and rounding equations at each step. The two numbers in a row of [the table](../resultados/goss.txt) summarize the run. The computations for the paper reconstruct the factors in C++ and check their integer ranges there. Neither the C++ implementation nor its output is imported as an axiom.
+
+~~~sh
+cd formal
+lake build Erdos176.Goss.Diagonal Erdos176.Goss.Slots
+~~~
 
 ## Reproducible integer verification
 

@@ -122,7 +122,7 @@ python3 pruebas/square_audit.py
 python3 pruebas/profile_audit.py
 ~~~
 
-The first command reads the small-length pivot table and recomputes the two finite comparisons. The other commands reconstruct their bounds with fractions, a separate count of the omitted incidences and a separate enumeration of sign counts. The pivot table alone does not prove positivity. Rebuild the matrices from the [formulas](goss.md) to check those 101 lengths from scratch.
+The first command reads the small-length pivot table and recomputes the two finite comparisons. The other commands reconstruct their bounds with fractions, a separate count of the omitted incidences and a separate enumeration of sign counts. Lean proves the [general matrix criterion](goss.md#a-lean-proof-of-the-matrix-criterion) assuming successful integer factorizations. The pivot table alone does not prove positivity. Rebuild the matrices from the [formulas](goss.md) to check those 101 lengths from scratch.
 
 ~~~sh
 mkdir -p tmp

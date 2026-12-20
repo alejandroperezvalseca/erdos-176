@@ -1,4 +1,6 @@
 import Erdos176.Goss.Variant
+import Erdos176.Goss.Diagonal
+import Erdos176.Goss.Slots
 import Erdos176.Odd.Special
 import Erdos176.Cycle.Bound
 import Erdos176.Quartic.Bound
