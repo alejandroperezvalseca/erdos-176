@@ -2,6 +2,8 @@
 
 Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
+El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
+
 ## 31 es la primera excepción a la fórmula para primos desde 11
 
 La [conjetura del foro](https://www.erdosproblems.com/forum/thread/176#post-8414) predice $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. Para $p=31$ predice 932 y **el valor exacto es 961**.

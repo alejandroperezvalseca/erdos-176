@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuándo es inevitable un trío?</title>
+<style>
+  :root { color-scheme: light dark; --red: #c23e49; --blue: #1c68bb; }
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--foreground, CanvasText); font: 15px/1.45 var(--font-sans, system-ui, sans-serif) }
+  main { max-width: 720px; margin: auto }
+  p { margin: 0 }
+  .bar, .switch { display: flex; align-items: center; gap: 5px }
+  .bar { justify-content: space-between; margin: 13px 0 6px }
+  button { font: inherit; color: inherit; border: 0; background: transparent; padding: 0; cursor: pointer }
+  button:focus-visible { outline: 3px solid var(--ring, Highlight); outline-offset: 3px }
+  .bar button { padding: 6px 12px; font-size: 13px; font-weight: 550; border-radius: var(--radius, 8px) }
+  .switch button { border: 1px solid var(--border, GrayText) }
+  .switch button[aria-pressed=true] { border-color: var(--foreground, CanvasText); color: var(--background, Canvas); background: var(--foreground, CanvasText) }
+  #reset:hover { text-decoration: underline }
+  .field { position: relative; padding-top: 40px }
+  .jump { position: absolute; top: 21px; height: 15px; border: solid currentColor; border-width: 1.5px 1.5px 0; border-radius: 6px 6px 0 0; text-align: center }
+  .jump span { display: inline-block; transform: translateY(-100%); font-size: 13px; font-weight: 600 }
+  #pieces { display: flex; justify-content: space-around }
+  #pieces button { flex: 1; min-width: 0; font: 13px/1.3 var(--font-mono, monospace) }
+  #pieces .chosen { font-weight: 750 }
+  .piece { display: grid; place-items: center; width: min(72%, 46px); aspect-ratio: 1; border-radius: 50%; color: white; margin: 4px auto 10px; font: 650 14px/1 var(--font-sans, system-ui, sans-serif) }
+  .red { background: var(--red) }
+  .blue { background: var(--blue) }
+  .chosen .piece { outline: 2px solid var(--foreground, CanvasText); outline-offset: 3px }
+  #pieces button:hover .piece { filter: brightness(1.15) }
+  .result { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius, 10px); background: var(--secondary, color-mix(in srgb, CanvasText 6%, Canvas)) }
+  #count { font-size: 13px; margin-top: 4px }
+  #next { text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; font-size: 13px }
+  #all { margin-top: 12px; font-size: 14px }
+  @media (max-width: 440px) {
+    .piece { font-size: 12px }
+    .chosen .piece { outline-offset: 2px }
+    .bar button { padding: 6px 9px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p><strong>¿Puedes evitar que salgan tres del mismo color a saltos iguales?</strong></p>
+  <p>Toca las fichas para cambiar su color. R significa roja y A, azul.</p>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Longitud de la fila">
+      <button id="eight" aria-pressed="false">8 fichas</button>
+      <button id="nine" aria-pressed="true">9 fichas</button>
+    </div>
+    <button id="reset">Reiniciar</button>
+  </div>
+  <div class="field">
+    <div id="jumps" aria-hidden="true"></div>
+    <div id="pieces" role="group" aria-label="Fila de fichas"></div>
+  </div>
+  <div class="result">
+    <div aria-live="polite" aria-atomic="true">
+      <strong id="answer"></strong>
+      <p id="count"></p>
+    </div>
+    <button id="next" hidden>Ver otro trío</button>
+  </div>
+  <p id="all"></p>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const start = "RRAARRAAR";
+  let row = [...start], n = 9, current = 0;
+  function triples(length) {
+    const list = [];
+    for (let d = 1; 2 * d < length; d++)
+      for (let a = 0; a + 2 * d < length; a++)
+        list.push([a, a + d, a + 2 * d]);
+    return list;
+  }
+  function avoiding(length) {
+    const list = triples(length);
+    let total = 0;
+    for (let mask = 0; mask < 2 ** length; mask++) {
+      const color = i => (mask >> i) & 1;
+      if (!list.some(([a,b,c]) => color(a) === color(b) && color(b) === color(c))) total++;
+    }
+    return total;
+  }
+  const totals = {8: avoiding(8), 9: avoiding(9)};
+  function draw() {
+    el("eight").setAttribute("aria-pressed", n === 8);
+    el("nine").setAttribute("aria-pressed", n === 9);
+    const list = triples(n);
+    const matches = list.filter(([a,b,c]) => row[a] === row[b] && row[b] === row[c]);
+    const chosen = matches[current] || [];
+    for (let i = 0; i < row.length; i++) {
+      const button = el("pieces").children[i];
+      button.hidden = i >= n;
+      button.classList.toggle("chosen", chosen.includes(i));
+      const red = row[i] === "R";
+      button.setAttribute("aria-label", "Ficha " + (i+1) + (red ? " roja" : " azul") + ". Cambiar color");
+      button.firstChild.textContent = row[i];
+      button.firstChild.className = "piece " + (red ? "red" : "blue");
+    }
+    el("jumps").replaceChildren();
+    if (chosen.length) {
+      const [a,b,c] = chosen, d = b - a;
+      for (const i of [a,b]) {
+        const arc = document.createElement("div");
+        arc.className = "jump";
+        arc.style.left = (i + 0.5) * 100 / n + "%";
+        arc.style.width = d * 100 / n + "%";
+        const label = document.createElement("span");
+        label.textContent = "+" + d;
+        arc.append(label);
+        el("jumps").append(arc);
+      }
+      const color = row[a] === "R" ? "rojas" : "azules";
+      el("answer").textContent = "Las fichas " + (a+1) + ", " + (b+1) + " y " + (c+1) + " son " + color + ".";
+    } else {
+      el("answer").textContent = "¡Lo has conseguido! Ningún trío válido tiene un solo color.";
+    }
+    el("count").textContent = "Hay " + list.length + " tríos a saltos iguales. " +
+      (matches.length === 0 ? "Todos mezclan colores." : matches.length === 1 ?
+        "Solo uno es de un color." : matches.length + " son de un solo color.");
+    el("next").hidden = matches.length < 2;
+    el("next").onclick = () => { current = (current + 1) % matches.length; draw(); };
+    el("all").textContent = "De las " + 2 ** n + " filas posibles con " + n + " fichas, " +
+      (totals[n] ? "solo " + totals[n] + " evitan el trío. Prueba a añadir la novena ficha." :
+        "ninguna evita el trío. Con ocho fichas todavía es posible.");
+  }
+  row.forEach((_, i) => {
+    const button = document.createElement("button");
+    button.append(document.createElement("span"), String(i + 1));
+    button.onclick = () => { row[i] = row[i] === "R" ? "A" : "R"; current = 0; draw(); };
+    el("pieces").append(button);
+  });
+  el("eight").onclick = () => { n = 8; current = 0; draw(); };
+  el("nine").onclick = () => { n = 9; current = 0; draw(); };
+  el("reset").onclick = () => { row = [...start]; current = 0; draw(); };
+  draw();
+</script>
+</body>
+</html>
