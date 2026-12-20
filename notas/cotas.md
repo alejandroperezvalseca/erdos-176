@@ -1,0 +1,122 @@
+# Dos cotas para el problema 176 de Erdős
+
+Versión de trabajo, 20 de diciembre de 2026. Argumento matemático independiente de las búsquedas SAT. Falta revisión externa y no se reivindica prioridad.
+
+## Resultado
+
+Sea $k\ge 2$ y sean $f(1),\ldots,f(N)$ signos. Consideramos progresiones de longitud $k$ y paso entero **positivo**, con todos los términos en $[1,N]$. Sea $N(k,\ell)$ la mínima longitud que obliga a una de esas progresiones a tener una suma de valor absoluto al menos $\ell$ para toda elección de signos.
+
+Pongamos $q=k-1$. Para cualquier entero $b\ge 0$ con $b^2<k$, hay una progresión cuya suma tiene valor absoluto **mayor** que $b$ si
+
+$$
+N\ge 2q+\frac{2kq^2}{k-b^2}. \tag{1}
+$$
+
+En particular,
+
+- si $k$ es impar y $k\ge3$, $N(k,2)\le 2(k^2-1)$, tomando $b=1$,
+- si $k$ es par, $N(k,2)\le 2k(k-1)$, tomando $b=0$ y usando paridad. Aquí ya se conoce el valor exacto por Spencer,
+- $N(k,\sqrt{k})\le 2(k-1)+2k(k-1)^2$, tomando $b=\lceil\sqrt{k}\rceil-1$ y observando que $k-b^2\ge 1$.
+
+Estas cotas implican respuestas afirmativas a las dos preguntas exponenciales con umbral 2 y raíz de k, respectivamente. El argumento no cubre el régimen de umbral proporcional a k.
+
+## 1. Ponderación y suma de pares
+
+Para un inicio $a\ge1$ y un paso $d\ge1$ con $a+qd\le N$, definimos
+
+$$
+S(a,d)=\sum_{j=0}^q f(a+jd),\qquad w(a,d)=a(N+1-a-qd).
+$$
+
+El peso es el producto de las distancias de los extremos de la progresión a $0$ y $N+1$. Sean
+
+$$
+T(t)=t(t+1)(t+2)/6,\quad W=\sum_{a,d}w(a,d)=\sum_{d\ge 1} T((N-qd)_+),
+$$
+
+donde $z_+=\max(z,0)$. Esto usa $\sum_{a=1}^t a(t+1-a)=T(t)$ para enteros $t\ge0$.
+
+**Lema.** Para $0\le i<j\le q$,
+
+$$
+2\sum_{a,d} w(a,d) f(a+id)f(a+jd)\ge -T(N). \tag{2}
+$$
+
+**Demostración.** Sea $r=j-i$. En cada clase de residuos módulo $r$, para $1\le x\le y\le N$ de esa clase, definimos
+
+$$
+K(x,y)=\left(x-\frac{i}{r}(y-x)\right)_+
+\left(N+1-y-\frac{q-j}{r}(y-x)\right)_+.
+$$
+
+Para $x<y$ el paso solo puede ser $d=(y-x)/r$. El primer factor recupera el inicio truncado, y el segundo la distancia truncada del final a $N+1$. Por tanto, si $K(x,y)>0$, el par determina exactamente una progresión válida con $x,y$ en los lugares $i,j$, y entonces $K(x,y)=w(a,d)$. En la diagonal $K(x,x)=x(N+1-x)$. Completamos por simetría y ponemos cero entre clases distintas.
+
+Mostramos que $K$ es semidefinida positiva. Ordenemos una clase como $x_1<\cdots<x_m$ y escribamos $F(u,v)=K(x_u,x_v)$ para $u\le v$. Usamos $F(0,v)=F(u,m+1)=0$. Para $1\le u\le v\le m$ sean
+
+$$
+c_{uv}=F(u,v)-F(u-1,v)-F(u,v+1)+F(u-1,v+1).
+$$
+
+Cada factor de $F$ es una parte positiva de una función afín no decreciente en $u$ y no creciente en $v$, pues los $x_u$ están igualmente espaciados. En las cuatro esquinas de esta diferencia, avanzar $u$ y retroceder $v$ aumentan el argumento afín en cantidades no negativas $h,l$. La convexidad de la parte positiva da
+
+$$
+(t+h+l)_+-(t+h)_+-(t+l)_++t_+\ge0.
+$$
+
+La propiedad se conserva al multiplicar dos factores no negativos con estos incrementos. En efecto, en un cuadrado de índices cada factor se escribe como $A+B s+C t+D st$ para $s,t\in\{0,1\}$ que indican ambos avances, con todos los coeficientes no negativos. Al multiplicar y usar $s^2=s$, $t^2=t$, el coeficiente de $st$ sigue siendo no negativo. Así $c_{uv}\ge0$ en el interior. En los bordes $u=1$ o $v=m$ basta la monotonía y, en la esquina, la no negatividad.
+
+Por telescopado $F(s,t)=\sum_{u\le s,\,v\ge t}c_{uv}$ para $s\le t$. La contribución de la clase a la forma cuadrática de $K$ es
+
+$$
+\sum_{1\le u\le v\le m}c_{uv}\left(\sum_{s=u}^v f(x_s)\right)^2\ge0.
+$$
+
+Sumando las clases, la diagonal aporta $T(N)$ y los términos fuera de la diagonal dan el lado izquierdo de (2). Esto demuestra el lema.
+
+## 2. Segundo momento
+
+Desarrollamos los cuadrados y aplicamos (2) a cada uno de los $kq/2$ pares. Obtenemos
+
+$$
+\sum_{a,d} w(a,d) S(a,d)^2\ge kW-\frac{kq}{2}T(N). \tag{3}
+$$
+
+Si todas las sumas tienen valor absoluto a lo sumo $b$, entonces
+
+$$
+\frac{W}{T(N)}\le\frac{kq}{2(k-b^2)}. \tag{4}
+$$
+
+## 3. Estimación del peso total
+
+La función $s\mapsto T((N-qs)_+)$ es convexa para $s\ge0$, porque $T$ es convexa y creciente en $[0,\infty)$. Integramos en intervalos unitarios, acotando cada integral por el área del trapecio de los extremos.
+
+$$
+W+\tfrac12 T(N)\ge \frac1q\int_0^N T(t)\,dt
+=\frac{N^2(N+2)^2}{24q}.
+$$
+
+Como $N(N+2)/(N+1)>N$ para $N>0$, se sigue que
+
+$$
+\frac W{T(N)}\ge \frac{N(N+2)}{4q(N+1)}-\frac12
+>\frac N{4q}-\frac12.
+$$
+
+Junto con (4), esto obliga a $N<2q+2kq^2/(k-b^2)$, lo cual demuestra (1).
+
+## 4. Orden de magnitud
+
+Para primos impares $p$, la construcción de [la nota inicial](../barrido.md) funciona con $p$ en lugar de 19. En $p(p-1)+1$ posiciones, la primera columna módulo $p$ alterna verticalmente y las otras $p-1$ son constantes, con la mitad de cada signo. Un paso menor que $p$ visita cada columna una vez. El único paso $p$ posible visita la primera columna y los pasos mayores no caben. Luego
+
+$$
+p(p-1)+2\le N(p,2)\le 2(p^2-1).
+$$
+
+Por tanto el orden cuadrático es óptimo en los primos impares. Queda sin establecer la igualdad con la cota inferior para todo primo $p\ge11$.
+
+## Antecedentes consultados
+
+- [Enunciado y referencias de Thomas F. Bloom](https://www.erdosproblems.com/176) y [discusión](https://www.erdosproblems.com/forum/discuss/176).
+- Kenta Kitamura, desarrollos en Lean para [umbral dos](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean) y [umbral raíz de k](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean), con cotas de órdenes cúbico y quíntico. Son referencias para comparar. Esta demostración no presupone esos resultados.
+- La [propuesta para el umbral proporcional](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-176-proportional) se analiza por separado.
