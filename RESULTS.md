@@ -1,6 +1,6 @@
 # A counterexample at 31 and exact thresholds for fixed-length progressions
 
-Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.md)
+Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.md)
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
@@ -80,7 +80,7 @@ The standalone proof depends only on propext and Quot.sound. The general Mersenn
 
 ## Goss's conjecture
 
-The [explicit quadratic test](notas/goss.md) works through $k=63$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
+The [explicit quadratic test](notes/goss.md) works through $k=63$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
 
 ~~~sh
 mkdir -p tmp
@@ -101,6 +101,6 @@ Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ 
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.
 
-The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.md#cotas-generales) are separate from the prime formula. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.md#qué-estaba-resuelto).
+The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
 
 This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts. The results are shared for independent checking. No claim of priority or of a full solution of Erdős problem 176 is made.

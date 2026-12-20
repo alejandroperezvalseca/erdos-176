@@ -1,0 +1,91 @@
+# An explicit quadratic test for Goss's conjecture
+
+Alejandro Perez-Valseca · 20 December 2026 · [Verification code](../pruebas/goss.cpp) · [Spanish notes](../notas/goss.md)
+
+[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures that $N(k,2)\le k^2$ for every $k\ge2$. Here we prove the even case directly, reduce all odd lengths $k\ge11$ to one sufficient matrix inequality, and give reproducible finite checks. **A proof of the inequality for all odd lengths is still missing.** The [recorded checks](../resultados/goss.txt) cover all odd lengths through 63. The lower bound for [one less than a power of two](../RESULTS.md#the-counterexample) then gives $N(63,2)=3969$.
+
+Use positions $0,\ldots,n-1$ where $n=k^2$. For positive $d$ and $0\le a\le n-1-(k-1)d$, put
+
+$$
+S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}.
+$$
+
+## Even lengths
+
+For even $k$, avoidance would make every sum zero by parity. Subtracting consecutive windows of step one gives $x_{i+k}=x_i$ whenever both positions lie in the string. The positions $0,k,\ldots,(k-1)k$ must then all have the same sign, a contradiction. This consequence of Spencer's stronger result also has a [direct Lean proof](../formal/Erdos176/Goss/Reduction.lean).
+
+## One formula for the odd lengths from 11 onwards
+
+Let $h=(k+1)/2$ and $b_i=\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}$. For a real vector $x$, define
+
+$$
+Q_k(x)=2\sum_{d=1}^{k}\sum_{a=0}^{n-1-(k-1)d} S(a,d)^2
++(k-3)S(0,k+1)^2-\sum_{i=0}^{n-1} b_i x_i^2.
+$$
+
+**Lemma.** Nonnegativity of $Q_k$ on all integer vectors implies $N(k,2)\le k^2$.
+
+**Proof.** Steps 1 through $k$ admit $(k^3+k)/2$ progressions. Only the start zero is possible at step $k+1$. The sum of the progression weights is $k^3+2k-3$. Counting the nested intervals in the minimum and the multiples of $h$, including zero, gives
+
+$$
+\sum_i b_i=\sum_{t=0}^{k-2}(k^2-2t)+k(2k-1)=k^3+2k-2.
+$$
+
+On an avoiding string each squared sum would be one, since $k$ is odd. This gives $Q_k(x)=-1$, proving the lemma.
+
+The [Lean reduction](../formal/Erdos176/Goss/Reduction.lean) starts at one, counts the nested intervals directly, and uses the standard mathlib axioms. The [four smaller odd cases](../formal/Erdos176/Goss/Small.lean) use native computation. The hypothesis on all larger odd lengths is explicit in the theorem of_large_odd.
+
+### Why the last step matters
+
+Step $k+1$ first fits at $k^2$. Without it, let $z_i=\exp(2\pi\mathrm{i}i/(k+1))$. Every allowed progression of $k$ unit vectors has sum of norm one, by adding one term and summing a geometric series. A positive semidefinite certificate using only those progression squares and the coordinate squares could not give a contradiction. Evaluate it on the real and imaginary parts and add the two results. At step $k+1$ the same vector is repeated $k$ times, breaking the obstruction.
+
+The extra diagonal weight is placed on that progression and its midpoints. The formula grew out of numerical experiments with unit vectors. Verification uses only explicit integers.
+
+## The four small odd lengths
+
+Set $c_i=\min(i+1+e,B,n-i+e)+C\,\mathbf{1}_{h\mid i}$, $M=\sum_i c_i$ and $P=k^3+k+w$.
+
+| $k$ | $B$ | $C$ | $e$ | $w$ |
+|---:|---:|---:|---:|---:|
+| 3 | 5 | 3 | 0 | 2 |
+| 5 | 10 | 3 | 0 | 2 |
+| 7 | 18 | 13 | 1 | 4 |
+| 9 | 10 | 7 | 1 | 4 |
+
+Use weight $2M$ for the ordinary progressions, $wM$ for the last step, and subtract diagonal $P c_i$. The checker proves strict positive definiteness. Avoidance would give value zero on a nonzero vector. In Lean, one more unit is subtracted at each diagonal before scaling, which gives a strict negative target for the [absolute residual test](../formal/Erdos176/Cert/Check.lean).
+
+## Reproducible integer verification
+
+The [C++ checker](../pruebas/goss.cpp) needs no data files. Run it at a single odd length or on an inclusive range of odd endpoints.
+
+~~~sh
+mkdir -p tmp
+g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
+tmp/check-goss 3 63
+~~~
+
+Each line gives $k$ and the two minimum integer pivots defined below. An error is inconclusive. The [Python checker](../pruebas/goss_directo.py) independently enumerates the progressions by endpoints and uses conservative Schur complements on the full matrix. It uses only the standard library and is slower.
+
+~~~sh
+python3 pruebas/goss_directo.py 3 5 7 9 11 13 15
+~~~
+
+### Matrix construction and reflection
+
+Let $A$ represent the form. Given $d\le k$ and $j=i+rd$, $0\le r\le k-1$, the possible positions of $i$ within a progression containing $i,j$ are exactly the integers in
+
+$$
+\left[\max(0,k-1-\lfloor(n-1-i)/d\rfloor),\;\min(k-1-r,\lfloor i/d\rfloor)\right].
+$$
+
+Count these positions, multiply by the weight and include the case $r=0$. Add the final progression and subtract the diagonal.
+
+Reflection $i\mapsto n-1-i$ preserves $A$. The symmetric and antisymmetric parts of a vector have no cross term. For $m=(n-1)/2$ the two blocks have entries $A_{ij}\pm A_{i,n-1-j}$ for $i,j<m$. The symmetric block also has a final column $2A_{im}$ and last diagonal entry $2A_{mm}$. To see this, give a symmetric vector coordinates $y_i$ in the first half, $2y_m$ at its centre, and the reflected coordinates in the last half. Evaluate the original form and divide by two. The antisymmetric block uses central coordinate zero.
+
+### Integer positivity test
+
+Multiply each block by the largest positive integer making the absolute value of every entry at most $2^{62}-1$. For a block of size $s$, set $R=(s-1)2^{30}+1$. At each stage require that the next diagonal $a$ exceeds $R$. Take $p=\lfloor\sqrt{a-R}\rfloor$. Subtract the outer product of a vector with itself, using zero entries in preceding positions, pivot $p$ and the rest of the column divided by $p$ and rounded to the nearest integer. Later stages leave that row and column unchanged.
+
+The final residual has diagonal at least $R$ and off-diagonal entries of absolute value at most $p/2\le2^{30}$. The inequality $2|uv|\le u^2+v^2$ proves strict positive definiteness. Adding the outer products back preserves it.
+
+The program checks that each factor entry has magnitude below $2^{31}$ and that the accumulated squares in any coordinate are bounded by the initial diagonal. Cauchy-Schwarz bounds every partial sum of products by $2^{62}-1$ in absolute value. The difference from the initial entry fits a signed 64-bit integer. The code groups the updates into panels for cache reuse. Before rescaling, the input limit $k\le201$ keeps the construction within range even in the four exceptional cases.
