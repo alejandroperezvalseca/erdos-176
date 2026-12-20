@@ -21,6 +21,24 @@ The programs used for the article are fixed at [revision `c392adf`](https://gith
 
 At the time of writing, the [Lean modules](../formal/Erdos176.lean) included proofs for every even length, every length from 2 through 31 and every length from 1940 onwards. The intermediate odd lengths rely on the written arguments and the integer calculations.
 
+### Repeating the 101 factorizations
+
+We rebuilt the AVX2 checker from a clean archive of revision `c392adf` and repeated the integer elimination for all 101 lengths in Sections 3 and 4. All 202 minima agreed with the original table. The least pivot in the plus blocks was 44,509,403 at $k=183$. The least in the minus blocks was 89,883,954 at $k=205$. This run repeats the same algorithm. The separate Lean implementation below supplies an independent check on a smaller range.
+
+To compare just the 101 lines used by the paper, run the following from the repository root using the AVX2 executable built in the [reproduction guide](../notes/square.md#5-reproduction).
+
+~~~sh
+set -e
+for k in $(seq 3 2 201) 205; do
+    OMP_NUM_THREADS=3 tmp/check-avx "$k"
+done > tmp/paper-pivots.txt
+awk '$1 <= 201 || $1 == 205' resultados/goss.txt > tmp/expected-pivots.txt
+diff -u tmp/expected-pivots.txt tmp/paper-pivots.txt
+sha256sum tmp/paper-pivots.txt
+~~~
+
+The SHA-256 digest of the 101 output lines with LF endings is `b62aa397bbb1840b134eba74389045984dc6dba182dfdac47218f501374351ce`.
+
 ### Additional formal verification
 
 After the article was written we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.
