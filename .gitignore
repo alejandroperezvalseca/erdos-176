@@ -1,0 +1,11 @@
+.venv/
+.papers/
+.tools/
+__pycache__/
+*.pyc
+*.log
+*.cnf
+*.drat
+*.lrat
+*.proof
+tmp/
