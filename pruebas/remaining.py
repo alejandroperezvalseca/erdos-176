@@ -4,6 +4,7 @@ from math import isqrt
 from pathlib import Path
 
 from odd import covered
+from twin import gap
 
 
 def remaining():
@@ -14,7 +15,7 @@ def remaining():
             k < 3 or k % 2 == 0 or min(a, b) <= 0 for k, a, b in rows):
         raise ValueError("Invalid sequence of recorded pivots")
     for k in range(3, 1940, 2):
-        if k in checked or covered(k):
+        if k in checked or covered(k) or (k >= 31 and gap(k) > 0):
             continue
         if not any((k+1) % r == 0 for r in range(3, isqrt(k//100)+1, 2)):
             yield k
