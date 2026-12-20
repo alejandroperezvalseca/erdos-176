@@ -2,7 +2,7 @@
 
 Alejandro Perez-Valseca · 20 December 2026 · [Verification code](../pruebas/goss.cpp) · [Spanish notes](../notas/goss.md)
 
-[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures that $N(k,2)\le k^2$ for every $k\ge2$. Here we prove the even case directly, reduce all odd lengths $k\ge11$ to one sufficient matrix inequality, and give reproducible finite checks. **A proof of the inequality for all odd lengths is still missing.** The [recorded checks](../resultados/goss.txt) cover all odd lengths through 63. The lower bound for [one less than a power of two](../RESULTS.md#the-counterexample) then gives $N(63,2)=3969$.
+[M. J. Goss, Jr.](https://zenodo.org/records/21430486) conjectures that $N(k,2)\le k^2$ for every $k\ge2$. Here we prove the even case directly, reduce all odd lengths $k\ge11$ to one sufficient matrix inequality, and give reproducible finite checks. **A proof of the inequality for all odd lengths is still missing.** The [recorded checks](../resultados/goss.txt) cover all odd lengths through 127. The lower bound for [one less than a power of two](../RESULTS.md#the-counterexample) then gives $N(63,2)=3969$ and $N(127,2)=16129$.
 
 Use positions $0,\ldots,n-1$ where $n=k^2$. For positive $d$ and $0\le a\le n-1-(k-1)d$, put
 
@@ -61,7 +61,7 @@ The [C++ checker](../pruebas/goss.cpp) needs no data files. Run it at a single o
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 63
+tmp/check-goss 3 127
 ~~~
 
 Each line gives $k$ and the two minimum integer pivots defined below. An error is inconclusive. The [Python checker](../pruebas/goss_directo.py) independently enumerates the progressions by endpoints and uses conservative Schur complements on the full matrix. It uses only the standard library and is slower.

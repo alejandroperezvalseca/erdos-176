@@ -1,4 +1,4 @@
-"""Contrasta directamente el contraejemplo para el primo 31, sin dependencias."""
+"""Check the periodic counterexamples directly with the Python standard library."""
 
 from collections import Counter
 from math import isqrt
@@ -12,7 +12,7 @@ def comprobar(k, n):
     conteo = Counter()
     for d in range(1, (n - 1) // (k - 1) + 1):
         for a in range(n - (k - 1) * d):
-            s = sum(signos[a + j * d] for j in range(k))
+            s = sum(signos[a : a + k * d : d])
             if abs(s) != 1:
                 raise ValueError(f"Suma {s} con inicio {a + 1} y paso {d}")
             conteo[s] += 1
@@ -27,5 +27,5 @@ if __name__ == "__main__":
     comprobar(p, p * (p - 1) + 2)
     if comprobar(p, p * p - 1) != {-1: 7440, 1: 7440}:
         raise ValueError("Recuento inesperado")
-    for k in (3, 7, 15, 63):
+    for k in (3, 7, 15, 63, 127):
         comprobar(k, k * k - 1)
