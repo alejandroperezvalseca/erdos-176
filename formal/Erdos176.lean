@@ -1,4 +1,4 @@
-import Erdos176.Four.Bound
+import Erdos176.Stability.Bound
 import Erdos176.Quartic.Bound
 import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
@@ -59,6 +59,15 @@ theorem threshold_two_quartic (k : ℕ) (hk : 3 ≤ k) (f : ℕ → ℤ)
 theorem threshold_two_linear (k : ℕ) (hk : 2 ≤ k) :
     ForcesTwo (k^2+k/2) k := Four.all_lengths k hk
 
+/-- The general k² + ⌊5√k⌋ bound for discrepancy two. -/
+theorem threshold_two_stability (k : ℕ) (hk : 2 ≤ k) :
+    ForcesTwo (k^2+Nat.sqrt (25*k)) k := Stability.square_all k hk
+
+/-- Goss's conjectured bound under an arithmetic condition on k+1. -/
+theorem goss_odd_divisor (k : ℕ) (hk : 2 ≤ k) (r : ℕ) (hr : 1<r)
+    (hor : r%2=1) (hd : r ∣ k+1) (hbig : 100*r^2 ≤ k) :
+    ForcesTwo (k^2) k := Stability.odd_divisor k hk r hr hor hd hbig
+
 theorem threshold_root (k : ℕ) (hk : 6 ≤ k) (f : ℕ → ℤ)
     (hf : ∀ i, 0 < i → i ≤ 2*k*(k+8)*(Nat.sqrt k+1)-1 → f i ^ 2 = 1) :
     ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ 2*k*(k+8)*(Nat.sqrt k+1)-1 ∧
@@ -110,5 +119,7 @@ end Erdos176
 #print axioms Erdos176.threshold_two_improved
 #print axioms Erdos176.threshold_two_quartic
 #print axioms Erdos176.threshold_two_linear
+#print axioms Erdos176.threshold_two_stability
+#print axioms Erdos176.goss_odd_divisor
 #print axioms Erdos176.threshold_root
 #print axioms Erdos176.threshold_multiscale

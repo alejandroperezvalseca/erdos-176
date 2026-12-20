@@ -8,7 +8,7 @@ Let $N(k,\ell)$ be the least length such that every string of signs of that leng
 
 The [stability theorem](notes/stability.md) gives $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ for every $k\ge2$. It gives $N(k,2)\le k^2$ itself whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$, a condition of natural density one. The leading coefficient is sharp by the construction below.
 
-The [pair count](notes/four.md) gives the complementary bound $N(k,2)\le k^2+\lfloor k/2\rfloor$. Its [formal proof](formal/Erdos176/Four/Bound.lean) covers odd $k\ge33$ by pair counting, the smaller odd lengths by native computation, and every even length by periodicity.
+Lean checks [both finite stability results](formal/Erdos176/Stability/Bound.lean). The [pair count](notes/four.md) gives the complementary bound $N(k,2)\le k^2+\lfloor k/2\rfloor$. Its [formal proof](formal/Erdos176/Four/Bound.lean) covers odd $k\ge33$ by pair counting, the smaller odd lengths by native computation, and every even length by periodicity.
 
 ## The counterexample
 

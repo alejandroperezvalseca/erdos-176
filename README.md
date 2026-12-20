@@ -10,7 +10,7 @@ $$
 
 **Goss's bound holds at density one.** We prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. This covers a set of relative density one even among odd lengths. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
 
-The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. [Lean verifies the bound with error $\lfloor k/2\rfloor$](formal/Erdos176/Four/Bound.lean). The [indexing checks](pruebas/stability.py) accompany the square-root argument.
+The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. Lean verifies the [square-root bound and the odd-divisor criterion](formal/Erdos176/Stability/Bound.lean) and the [pair-counting theorem](formal/Erdos176/Four/Bound.lean).
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
 

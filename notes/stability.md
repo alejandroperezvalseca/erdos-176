@@ -1,6 +1,6 @@
 # A square-root error term and Goss's conjecture at density one
 
-Alejandro Perez-Valseca · 20 December 2026 · [Indexing checks](../pruebas/stability.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Lean 4 proof](../formal/Erdos176/Stability/Bound.lean) · [Indexing checks](../pruebas/stability.py)
 
 **Theorem.** For every integer $k\ge2$,
 
@@ -181,3 +181,9 @@ $$
 since $\sqrt k\ge10r\ge30$. This contradicts (1) and proves the second assertion.
 
 For the density statement, fix a finite set of odd primes. Once $k$ is sufficiently large, a possible exception must have $k+1$ indivisible by every prime in that set. By the Chinese remainder theorem the proportion left is the product of $1-1/r$ over the chosen primes, also when restricted to odd $k$. These products tend to zero by the divergence of the sum of reciprocals of primes.
+
+## 7. Formal verification
+
+The [Lean proof](../formal/Erdos176/Stability/Bound.lean) gives the finite theorems **odd_divisor** and **square_all**. The first uses only propext, Classical.choice and Quot.sound, as does **square_large** for odd lengths at least 101. The theorem for all lengths also uses the native computations through 31. The natural density conclusion follows from the elementary argument above.
+
+The main steps in Lean are the [endpoint identity](../formal/Erdos176/Stability/Endpoints.lean), [change of slots](../formal/Erdos176/Stability/Drift.lean), [sum of squares](../formal/Erdos176/Stability/Energy.lean), [cost of opposite pairs](../formal/Erdos176/Stability/Loss.lean), [interlaced columns](../formal/Erdos176/Stability/Blocks.lean) and [majority count](../formal/Erdos176/Stability/Votes.lean). The [parameter choice](../formal/Erdos176/Stability/Parameter.lean) avoids real arithmetic by working with an integer upper bound for $5\sqrt k$.
