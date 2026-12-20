@@ -1,6 +1,6 @@
 # Goss's conjecture for all sufficiently large lengths
 
-Alejandro Perez-Valseca · 20 December 2026 · [Finite checks of the counting argument](../pruebas/large.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Lean 4 proof](../formal/Erdos176/Cycle/Bound.lean) · [Finite checks](../pruebas/large.py)
 
 **Theorem.** For every integer $k\ge1\,000\,000$,
 
@@ -130,3 +130,9 @@ $$
 $$
 
 Thus $p\le960\sqrt p+42$, impossible for $\sqrt p\ge1000$. This proves the theorem.
+
+## 6. Formal verification
+
+The [Lean theorems](../formal/Erdos176/Cycle/Bound.lean) **goss_large** and **exact_mersenne_large** depend only on propext, Classical.choice and Quot.sound. In the formal argument we use $200D\le k^2$ for $k\ge1\,000\,000$ and allow up to $6k$ discarded orientations. The result still follows from the same count.
+
+The components are the [approximation bound](../formal/Erdos176/Cycle/Distance.lean), [forced run](../formal/Erdos176/Cycle/Run.lean), [multiplicity bound](../formal/Erdos176/Cycle/Errors.lean), [cyclic count](../formal/Erdos176/Cycle/Hits.lean), [orientation of opposite pairs](../formal/Erdos176/Cycle/Cover.lean) and [final contradiction](../formal/Erdos176/Cycle/Count.lean).

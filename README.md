@@ -2,7 +2,7 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/large.md) for every $k\ge1\,000\,000$. Combined with the periodic construction below, this gives
+**Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/large.md) for every $k\ge1\,000\,000$. [Lean verifies both statements](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. Combining the upper bound with the periodic construction gives
 
 $$
 \boxed{N(k,2)\le k^2\quad(k\ge1\,000\,000),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge20).}
