@@ -1,10 +1,6 @@
-import Erdos176.SmallPrimes
-import Erdos176.PrimeLower
-import Erdos176.Period.Classification
-import Erdos176.ThirtyOne
+import Erdos176.Initial
+import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
-import Erdos176.TwentyThree
-import Erdos176.Nineteen
 import Erdos176.Length
 import Mathlib.Data.Nat.Sqrt
 

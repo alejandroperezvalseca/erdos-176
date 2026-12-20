@@ -2,35 +2,69 @@
 
 Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
-## La fórmula para primos falla en 31
+## 31 es la primera excepción a la fórmula para primos desde 11
 
-La [construcción de periodo 32](notas/mersenne.md) evita el umbral en 960 posiciones. Así $N(31,2)\ge961$, por encima del valor conjeturado 932. En general, si $k=2^m-1$ con $m\ge2$, se obtiene $N(k,2)\ge k^2$ por emparejamiento de términos.
+La [conjetura del foro](https://www.erdosproblems.com/forum/thread/176#post-8414) predice $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. Para $p=31$ predice 932 y **el valor exacto es 961**.
 
-La [clasificación de periodos cortos](notas/periodos.md) demuestra que, para $k\ge7$ impar y $N=k(k-1)+2$, un contraejemplo de periodo $T\le2k$ existe si y solo si $k+1$ es potencia de dos. En ese caso $T=k+1$ y la segunda mitad del patrón es la primera con signo invertido. Para los demás $k$ impares, la clasificación deja abiertas las sucesiones de periodo mayor.
+La refutación cabe en un párrafo. Repetimos treinta veces un bloque de 16 signos positivos y 16 negativos. En las 960 posiciones solo caben progresiones de 31 términos con paso $1\le d\le31$. Al añadirles un término auxiliar en la sucesión periódica infinita, sus 32 términos recorren ciclos completos módulo 32. Cada ciclo contiene, con la misma multiplicidad, cada residuo que visita y su opuesto a distancia 16, pues $\gcd(d,32)$ divide a 16. Los signos se cancelan. Al retirar el término auxiliar la suma es $1$ o $-1$. Esto ya prueba que 932 posiciones no bastan.
 
-## Valores exactos
+La [demostración general](notas/mersenne.md) y su [formalización simbólica en Lean](formal/Erdos176/Mersenne.lean) dan $N(k,2)\ge k^2$ para todo $k=2^m-1$ con $m\ge2$. Por tanto la fórmula falla en cada primo de Mersenne del rango. Para 31, el [certificado de la cota superior](notas/treintayuno.md) demuestra además que una posición más basta siempre.
 
-**$N(19,2)=344$.** Existe un ejemplo en 343 y en 344 una combinación de cuadrados enteros descarta cualquier ejemplo. La [prueba con el certificado](notas/certificado.md) explica ambos lados y los antecedentes. El [teorema de Lean](formal/Erdos176/Nineteen.lean) establece la equivalencia para todo tamaño del intervalo.
+## Alcance de los resultados generales
 
-**$N(23,2)=508$.** El mismo método da el siguiente caso primo. Hay un ejemplo en 507 y un [certificado independiente para 508](notas/veintitres.md). La [formalización para 23](formal/Erdos176/TwentyThree.lean) reutiliza el verificador general.
+- La [cota inferior conocida](notas/cotas.md) $N(p,2)\ge p(p-1)+2$ vale para todos los primos impares. Su [prueba en Lean](formal/Erdos176/PrimeLower.lean) usa la primalidad para demostrar que todo paso menor que $p$ visita cada columna exactamente una vez.
+- La [clasificación de periodos cortos](notas/periodos.md) demuestra que, para $k\ge7$ impar y $N=k(k-1)+2$, un contraejemplo de periodo $T\le2k$ existe si y solo si $k+1$ es potencia de dos. En ese caso $T=k+1$ y la segunda mitad del patrón es la primera con signo invertido. Esta [equivalencia](formal/Erdos176/Period/Classification.lean) está formalizada también [para intervalos finitos](formal/Erdos176/Period/Finite.lean).
+- Queda abierta en este trabajo la posibilidad de contraejemplos de periodo mayor para primos que no sean de Mersenne. La construcción por sí sola tampoco determina el valor exacto para todos los primos de Mersenne.
 
-**$N(31,2)=961$.** La [cota superior en 961](notas/treintayuno.md) solo necesita cuadrados de coordenadas y progresiones. El [teorema exacto](formal/Erdos176/ThirtyOne.lean) combina ambas desigualdades. La [refutación para los primos](formal/Erdos176/Mersenne.lean) es una demostración simbólica en Lean que no usa el certificado.
+## Valores exactos y minimalidad
 
-Para verificar las tres igualdades desde la raíz del proyecto basta Python 3, sin dependencias.
+En cada fila se comprueba un ejemplo en $N-1$ posiciones y la imposibilidad en $N$. El recuento incluye todas las progresiones de paso positivo del intervalo correspondiente. El primer valor que contradice la fórmula en el rango propuesto es 31.
 
-```sh
+| $p$ | Predicción | $N(p,2)$ | Progresiones en $N-1$ y $N$ | Pesos enteros | Lean |
+|---:|---:|---:|---:|:---|:---|
+| 11 | 112 | 112 | 561 y 572 | [112](resultados/cota11paridad.txt) | [exact11](formal/Erdos176/SmallPrimes.lean) |
+| 13 | 158 | 158 | 949 y 962 | [158](resultados/cota13paridad.txt) | [exact13](formal/Erdos176/SmallPrimes.lean) |
+| 17 | 274 | 274 | 2193 y 2210 | [274](resultados/cota17paridad.txt) | [exact17](formal/Erdos176/SmallPrimes.lean) |
+| 19 | 344 | [344](notas/certificado.md) | 3097 y 3116 | [344](resultados/cota19paridad.txt) | [exact19](formal/Erdos176/Nineteen.lean) |
+| 23 | 508 | [508](notas/veintitres.md) | 5589 y 5612 | [508](resultados/cota23paridad.txt) | [exact23](formal/Erdos176/TwentyThree.lean) |
+| 29 | 814 | [814](notas/veintinueve.md) | 11 397 y 11 426 | [814](resultados/cota29paridad.txt) | [exact29](formal/Erdos176/Initial.lean) |
+| **31** | **932** | **[961](notas/treintayuno.md)** | 14 880 y 14 912 | [961](resultados/cota31.txt) | [exact31](formal/Erdos176/ThirtyOne.lean) |
+
+El [teorema de minimalidad](formal/Erdos176/Initial.lean) considera el conjunto de primos $p\ge11$ en los que falla la fórmula. El resultado depende de las cotas superiores de los seis primos anteriores y de la construcción en 960. El valor exacto de 31 se demuestra aparte.
+
+## Cómo revisarlo
+
+La [refutación autónoma](pruebas/Contraejemplo31.lean) se comprueba copiando solo ese archivo y usando Lean 4.28.0. No necesita mathlib ni archivos de pesos. Su informe de axiomas contiene solo `propext` y `Quot.sound`.
+
+~~~sh
+lean pruebas/Contraejemplo31.lean
+~~~
+
+Otra opción es enumerar las progresiones del contraejemplo con Python 3.10 o posterior.
+
+~~~sh
+python pruebas/mersenne.py
+~~~
+
+El [verificador rápido](pruebas/primos.cpp) enumera los primos y las progresiones, comprueba los ejemplos inferiores y reconstruye los certificados de cuadrados enteros. Usa enteros de 64 bits con detección de desbordamiento en los cálculos de la prueba. Desde la raíz, con GCC o Clang, se ejecuta
+
+~~~sh
+mkdir -p tmp
+g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/primos176
+tmp/primos176
+~~~
+
+También se puede hacer toda la comprobación con la biblioteca estándar de Python. El [primer programa](pruebas/independiente.py) reconstruye las dos desigualdades con enteros de precisión arbitraria. El bucle y el último comando comprueban de nuevo las cotas superiores mediante complementos de Schur.
+
+~~~sh
 python pruebas/independiente.py
-```
-
-Ese programa comprueba las 3097, 5589 y 14 880 progresiones de los ejemplos inferiores y descompone cada matriz en cuadrados con un error entero acotado. Un segundo programa comprueba las cotas superiores mediante complementos de Schur.
-
-```sh
-python pruebas/certificado_paridad.py resultados/cota19paridad.txt
-python pruebas/certificado_paridad.py resultados/cota23paridad.txt
+for k in 11 13 17 19 23 29; do
+    python pruebas/certificado_paridad.py "resultados/cota${k}paridad.txt"
+done
 python pruebas/certificado_entero.py resultados/cota31.txt
-```
+~~~
 
-Los dos verificadores leen los mismos archivos de pesos para [19](resultados/cota19paridad.txt), [23](resultados/cota23paridad.txt) y [31](resultados/cota31.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar los valores exactos no requiere un optimizador ni un solver SAT.
+Los verificadores leen los mismos pesos y no necesitan el optimizador. La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte.
 
 ## Cotas generales
 
@@ -44,7 +78,7 @@ Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](
 
 La [nota de Gram del 4 de diciembre de 2026](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) es el antecedente directo del [segundo momento ponderado](notas/cotas.md). Da orden cúbico en la raíz exacta y cuadrático por debajo de una fracción fija de la raíz. El [proyecto de Yotam Manor](https://github.com/yotammanor/erdos-176-n19) documenta la dificultad de cerrar la cota superior para 19 por SAT.
 
-La prioridad de las mejoras y de los cálculos exactos requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
+Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records/21840279) y [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). Aquí se han vuelto a certificar para comprobar la minimalidad. La prioridad de las mejoras y de los demás cálculos exactos requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
 
 ## Verificación formal
 
@@ -62,7 +96,7 @@ $$
 N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
 $$
 
-La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. Los cálculos concretos de los certificados para 19, 23 y 31 emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
+La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. La refutación para 31 y la clasificación periódica también se comprueban solo con esos axiomas. Los valores exactos y la minimalidad emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
 
 Para repetir los controles del argumento escrito con la biblioteca estándar, ejecutar desde la raíz
 
