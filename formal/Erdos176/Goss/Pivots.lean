@@ -1,3 +1,4 @@
+import GramArithmetic.Base
 import Erdos176.Kernel
 import Mathlib.Data.Nat.Sqrt
 
@@ -11,15 +12,8 @@ namespace Erdos176.Goss.Pivots
 open Finset
 set_option maxHeartbeats 550000
 
-abbrev Block := ℕ → ℕ → ℤ
-
 def value (n : ℕ) (A : Block) (x : ℕ → ℤ) : ℤ :=
   ∑ i ∈ range n, ∑ j ∈ range n, A i j * x i * x j
-
-/-- Signed division with the same tie rule as the C++ implementation. -/
-def nearest (x d : ℤ) : ℤ :=
-  x.tdiv d + (if 2 * x.tmod d > d then 1 else 0)
-    - (if 2 * x.tmod d < -d then 1 else 0)
 
 lemma error (x d : ℤ) (hd : 0 < d) :
     2 * |x - d * nearest x d| ≤ d := by

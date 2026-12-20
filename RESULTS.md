@@ -94,6 +94,8 @@ The standalone proof depends only on propext and Quot.sound. The general Mersenn
 
 The [explicit quadratic test](notes/goss.md) works through $k=201$ and at $205$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** and **$N(127,2)=16129$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
 
+At 63, [a separate Lean theorem](formal/Erdos176/Goss/SixtyThree.lean) proves `ForcesTwo n 63 ↔ 3969 ≤ n` for all $n$, using the [native replay](notes/goss.md#running-the-proof-in-lean) for the upper bound. An [independent Python calculation](pruebas/goss_directo.py) checks all 3,969 pivots without using reflection.
+
 In particular, 127 is another prime counterexample. The proposed formula gives 16004. The [direct lower-bound check](pruebas/mersenne.py) tests all 1,024,128 progressions in the length-16128 witness, with 512,064 sums of each sign. The upper bound at 127 uses the integer checker. The Lean proof of the lower construction applies for every exponent.
 
 ~~~sh
@@ -109,7 +111,7 @@ For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$
 \ \ge\ \sum_{i=0}^{n-1} \left(\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}\right)x_i^2.
 ```
 
-Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). The [universal proof](notes/square.md) needs this particular matrix inequality only through $183$. It switches weights at $185$ and uses column arguments for the infinite range.
+Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). The [executable matrix proof](notes/goss.md#running-the-proof-in-lean) extends this range to [39](formal/Erdos176/Goss/Extended.lean). The [universal proof](notes/square.md) needs this particular matrix inequality only through $183$. It switches weights at $185$ and uses column arguments for the infinite range.
 
 ## A separate formal bound
 

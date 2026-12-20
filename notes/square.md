@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Full paper (PDF)](../output/pdf/
 
 This is the [conjecture of M. J. Goss, Jr.](https://zenodo.org/records/21430486) about the discrepancy-two part of [Erdős problem 176](https://www.erdosproblems.com/176). The [stripe construction of 12 December 2026](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) gives $N(k,2)\ge k^2$ for $k=2^m-1$, $m\ge2$. Hence equality holds at each of these lengths.
 
-This guide gives a single route through the proof. The linked sections contain the derivations of the inequalities. The proof uses written arguments, finite integer calculations in C++ and Python, and an independently formalized large-length theorem. The Lean results include every even length, every $2\le k\le31$ and every $k\ge1940$.
+This guide gives a single route through the proof. The linked sections contain the derivations of the inequalities. The proof uses written arguments, finite integer calculations in C++ and Python, and an independently formalized large-length theorem. The Lean results include every even length, every $2\le k\le39$, the [exact value at 63](../formal/Erdos176/Goss/SixtyThree.lean) and every $k\ge1940$.
 
 ## 1. Division into cases
 
@@ -137,4 +137,4 @@ g++ -O3 -mavx2 -fopenmp -std=c++17 pruebas/goss_avx.cpp -o tmp/check-avx
 OMP_NUM_THREADS=3 python3 pruebas/square.py --matrix tmp/check-avx
 ~~~
 
-For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The finite theorem through 31 uses native computation. The large-length theorem uses the standard mathlib axioms.
+For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The [finite theorem through 39](../formal/Erdos176/Goss/Extended.lean) uses native computation. The [Lean matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The large-length theorem uses the standard mathlib axioms.

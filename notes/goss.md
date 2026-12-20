@@ -90,6 +90,24 @@ cd formal
 lake build Erdos176.Goss.Diagonal Erdos176.Goss.Slots
 ~~~
 
+## Running the proof in Lean
+
+[`Pivots.replay_sound`](../formal/Erdos176/Goss/Replay.lean) proves that a successful execution of `replay k` implies the square bound at any odd $k\ge3$. The [shared formulas](../formal/GramArithmetic/Base.lean) define both reflection blocks and the tie rule for signed quotients. The [arithmetic loops](../formal/GramArithmetic.lean) use unbounded integers. In the inner product they accumulate the positive and negative contributions as natural numbers and subtract once.
+
+The verifier first produces a candidate triangular factor for each block. It then checks all the pivot and rounding equations against the original entries. The soundness proof works with **any** candidate, so it does not depend on the method used to generate the factor. The [range lemmas](../formal/Erdos176/Goss/Bounded.lean) also show how the square budgets bound the signed factors and every partial dot product in the integer algorithm, regardless of accumulation order.
+
+The general soundness theorem uses just `propext`, `Classical.choice` and `Quot.sound`. The [batch calculation](../formal/Erdos176/Goss/Extended.lean) at 33, 35, 37 and 39 uses `native_decide` and therefore also trusts Lean's compiler. Together with [the first cases](../formal/Erdos176/Goss/Initial.lean) it gives `Goss.through39`. These theorems use no files of numerical results.
+
+~~~sh
+cd formal
+lake build Erdos176.Goss.Replay Erdos176.Goss.Bounded
+lake build Erdos176.Goss.Extended
+~~~
+
+The [optional proof at 63](../formal/Erdos176/Goss/SixtyThree.lean) combines the replay with [the lower bound](../formal/Erdos176/Mersenne.lean). It gives `Erdos176.exact63`, namely `ForcesTwo n 63 ↔ 3969 ≤ n` for all $n$. This larger check can take several minutes. From the formal directory run `lake build Erdos176.Goss.SixtyThree`.
+
+For a diagnostic comparison, [`CheckPivots.lean`](../formal/CheckPivots.lean) computes the two minimum pivots for each odd length from 3 through 33, then compares them to the published table. From the same directory run `lake lean CheckPivots.lean`.
+
 ## Reproducible integer verification
 
 The [C++ checker](../pruebas/goss.cpp) needs no data files. Run it at a single odd length or on an inclusive range of odd endpoints.

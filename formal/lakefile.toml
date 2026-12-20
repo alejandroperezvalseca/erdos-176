@@ -5,6 +5,10 @@ defaultTargets = ["Erdos176"]
 [[lean_lib]]
 name = "Erdos176"
 
+[[lean_lib]]
+name = "GramArithmetic"
+precompileModules = true
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

@@ -1,6 +1,6 @@
 import Erdos176.Goss.Variant
-import Erdos176.Goss.Diagonal
-import Erdos176.Goss.Slots
+import Erdos176.Goss.Bounded
+import Erdos176.Goss.Extended
 import Erdos176.Odd.Special
 import Erdos176.Cycle.Bound
 import Erdos176.Quartic.Bound
@@ -126,6 +126,8 @@ end Erdos176
 #print axioms Erdos176.threshold_two_stability
 #print axioms Erdos176.goss_odd_divisor
 #print axioms Erdos176.Goss.of_variant
+#print axioms Erdos176.Goss.Pivots.replay_sound
+#print axioms Erdos176.Goss.through39
 #print axioms Erdos176.Odd.sufficient
 #print axioms Erdos176.goss_large
 #print axioms Erdos176.exact_mersenne_large

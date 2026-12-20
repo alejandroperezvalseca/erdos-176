@@ -19,11 +19,13 @@ The article proves $N(k,2)\le k^2$ for all $k\ge2$ and derives equality at $k=2^
 
 The programs used for the article are fixed at [revision `c392adf`](https://github.com/alejandroperezvalseca/erdos-176/tree/c392adf0a5fd9b73457bb6b19280173718902420). The [reproduction guide](../notes/square.md#5-reproduction) gives both the portable and the AVX2 commands. Only the run with `--matrix` rebuilds the two matrices at every required length. The shorter default run checks the format and coverage of the pivot table and recomputes the 868 comparisons.
 
-The [Lean modules](../formal/Erdos176.lean) include alternative proofs for every even length, every length from 2 through 31 and every length from 1940 onwards. The intermediate odd lengths rely on the written arguments and the integer calculations.
+At the time of writing, the [Lean modules](../formal/Erdos176.lean) included proofs for every even length, every length from 2 through 31 and every length from 1940 onwards. The intermediate odd lengths rely on the written arguments and the integer calculations.
 
 ### Additional formal verification
 
 After the article was written we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.
+
+The [executable Lean proof](../notes/goss.md#running-the-proof-in-lean) independently reconstructs the factors. It extends the consecutive range in Lean [through 39](../formal/Erdos176/Goss/Extended.lean). A [separate computation at 63](../formal/Erdos176/Goss/SixtyThree.lean) yields the exact threshold 3969. The [integer bounds](../formal/Erdos176/Goss/Bounded.lean) apply in any order of accumulation.
 
 ## Build the PDF
 

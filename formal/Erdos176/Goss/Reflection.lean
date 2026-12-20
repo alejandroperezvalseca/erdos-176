@@ -8,15 +8,8 @@ namespace Erdos176.Goss.Pivots
 open Finset
 set_option maxHeartbeats 650000
 
-def flip (z i : ℕ) := 2*z-i
-
 def Centrosymmetric (z : ℕ) (G : Block) : Prop :=
   ∀ i ≤ 2*z, ∀ j ≤ 2*z, G (flip z i) (flip z j) = G i j
-
-def plus (z : ℕ) (G : Block) : Block := fun i j =>
-  if i = z ∨ j = z then 2 * G i j else G i j + G i (flip z j)
-
-def minus (z : ℕ) (G : Block) : Block := fun i j => G i j - G i (flip z j)
 
 def evenPart (z : ℕ) (x : ℕ → ℤ) (i : ℕ) :=
   if i = z then x z else x i + x (flip z i)
