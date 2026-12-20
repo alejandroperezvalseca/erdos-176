@@ -18,6 +18,8 @@ Thus [Goss's conjecture](https://zenodo.org/records/21430486) holds for a set of
 
 Here $N(k,2)$ is the least length forcing a sum of absolute value at least two on some $k$-term arithmetic progression of positive step, for every string of signs. We use indices starting at zero. The [previous bound](four.md) supplies the small lengths in the first assertion and [periodicity](goss.md#even-lengths) handles all even lengths.
 
+The [large-length theorem](large.md) uses the stability estimate below to prove the conjecture for every $k\ge1\,000\,000$, including the family $k=2^m-1$.
+
 ## 1. Stability on the first square
 
 Fix odd $k\ge3$. Put $n=k^2$, $q=k-1$ and $p=k+1$. Suppose $f$ is a string of $n$ signs with

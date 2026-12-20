@@ -4,7 +4,9 @@ Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
-**The first exception in this range is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
+The [large-length theorem](notes/large.md) gives **$N(k,2)\le k^2$ for every $k\ge1\,000\,000$**. It follows that $N(2^m-1,2)=(2^m-1)^2$ for every $m\ge20$. The proof compares three cyclic shifts of a periodic approximation to an avoiding word.
+
+**Among primes $p\ge11$, the first exception to the prime formula is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
 
 The [stability theorem](notes/stability.md) gives $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ for every $k\ge2$. It gives $N(k,2)\le k^2$ itself whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$, a condition of natural density one. The leading coefficient is sharp by the construction below.
 

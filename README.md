@@ -2,13 +2,19 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**A square-root error term.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
+**Goss's conjecture for all sufficiently large lengths.** We prove [the conjectured bound](notes/large.md) for every $k\ge1\,000\,000$. Combined with the periodic construction below, this gives
+
+$$
+\boxed{N(k,2)\le k^2\quad(k\ge1\,000\,000),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge20).}
+$$
+
+**A square-root error term for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
 $$
 \boxed{N(k,2)\le k^2+\min\{\lfloor k/2\rfloor,\lfloor5\sqrt k\rfloor\}.}
 $$
 
-**Goss's bound holds at density one.** We prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. This covers a set of relative density one even among odd lengths. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
+**An arithmetic criterion.** We also prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
 
 The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. Lean verifies the [square-root bound and the odd-divisor criterion](formal/Erdos176/Stability/Bound.lean) and the [pair-counting theorem](formal/Erdos176/Four/Bound.lean).
 
@@ -33,7 +39,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [quadratic test](notes/goss.md) gives a sufficient condition for all odd lengths from 11 onwards. The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$. Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The general odd case remains open here.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 129 and 999,999 that escape the odd-divisor criterion.
 
 ## Earlier bounds
 
@@ -54,6 +60,7 @@ The following commands run from the root of the repository. The Python example n
 ~~~sh
 python3 pruebas/mersenne.py
 python3 pruebas/stability.py
+python3 pruebas/large.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
 mkdir -p tmp
