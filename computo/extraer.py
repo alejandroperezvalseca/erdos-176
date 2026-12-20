@@ -1,6 +1,7 @@
 """Convierte una propuesta numérica simetrizada en un certificado entero independiente."""
 
 import os
+from math import isqrt
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import argparse
@@ -38,8 +39,12 @@ def reflejar(B, w, k):
     return P, vstack([E, E[:, ::-1]], format="csr"), w2
 
 
-def extraer(ruta, destino, k=19, ajuste=6):
+def extraer(ruta, destino, k=None, ajuste=6):
     B, w = cargar(ruta)
+    if k is None:
+        k = (isqrt(4 * B.shape[1] - 7) + 1) // 2
+    if k * (k - 1) + 2 != B.shape[1]:
+        raise ValueError("La longitud y k no corresponden")
     P, E, w = reflejar(B, w, k)
     n, m = P.shape[1], P.shape[0]
     E.sort_indices()
@@ -81,7 +86,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("entrada", type=Path)
     p.add_argument("salida", type=Path)
-    p.add_argument("--k", type=int, default=19)
+    p.add_argument("--k", type=int)
     p.add_argument("--ajuste", type=int, default=6)
     args = p.parse_args()
     extraer(args.entrada, args.salida, args.k, args.ajuste)

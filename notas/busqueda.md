@@ -52,3 +52,17 @@ python pruebas/certificado_paridad.py tmp/candidato.txt
 ```
 
 La aritmética de coma flotante puede cambiar la selección de cortes entre equipos. El archivo versionado basta para revisar la prueba en cualquier instalación de Python compatible, aunque una nueva optimización no converja o produzca otros pesos.
+
+## Extensión al caso de 23
+
+Los programas admiten también [el valor exacto para 23](veintitres.md). Ahora la matriz inicial tiene 508 vectores coordenados y 5612 progresiones, con $c=6120+6\cdot508=9168$. Para penalizar configuraciones próximas al periodo 24 se usan formas de tres términos de pasos $8,16,32,40,56,64,80,88$. La búsqueda comienza en dimensión 64, añade hasta 4800 ternas por etapa y usa siete etapas. Con el mismo entorno se ejecuta
+
+```sh
+tmp/entorno/bin/python computo/buscar.py tmp/origen23.npz --k 23
+tmp/entorno/bin/python computo/ajustar.py tmp/origen23.npz tmp/ajustado23.npz
+tmp/entorno/bin/python computo/extraer.py tmp/ajustado23.npz tmp/candidato23.txt
+python pruebas/independiente.py tmp/candidato23.txt
+python pruebas/certificado_paridad.py tmp/candidato23.txt
+```
+
+En este equipo, una segunda ejecución completa desde la semilla 42 reprodujo byte por byte los certificados de 344 y de 508.

@@ -1,4 +1,4 @@
-"""Busca un certificado para 344 mediante matrices semidefinidas y cortes de paridad.
+"""Busca un certificado para 344 y 508 mediante matrices semidefinidas y cortes de paridad.
 
 La búsqueda es heurística. Solo los verificadores de enteros deciden si sirve el resultado.
 """
@@ -27,13 +27,17 @@ def model(p, n):
     return B
 
 
-def canonical(n):
-    # Formas impares de cinco términos que penalizan patrones casi periódicos de periodo 20.
+def canonical(n, p):
+    # Se penalizan configuraciones casi periódicas de periodo p+1.
+    length, steps = {
+        19: (5, (4, 8, 12, 16, 24, 28, 32, 36)),
+        23: (3, (8, 16, 32, 40, 56, 64, 80, 88)),
+    }[p]
     rows = []
-    for d in (4, 8, 12, 16, 24, 28, 32, 36):
-        for i in range(n - 4 * d):
+    for d in steps:
+        for i in range(n - (length - 1) * d):
             row = np.zeros(n)
-            row[i : i + 5 * d : d] = 1
+            row[i : i + length * d : d] = 1
             rows.append(row)
     return csr_matrix(np.array(rows))
 
@@ -72,12 +76,20 @@ def newcuts(Y, count, threshold, rng):
         yield val, key
 
 
-def opt(path, n=344, rank=56, limit=410, rounds=15, cap=3600, threshold=64, seed=42):
-    p = 19
+def opt(path, p=19, rounds=None, threshold=64, seed=42):
+    n = p * (p - 1) + 2
+    rank, limit, default_rounds, cap, tol = {
+        19: (56, 410, 15, 3600, 0.045),
+        23: (64, 360, 7, 4800, 0.075),
+    }[p]
+    if rounds is None:
+        rounds = default_rounds
+    if rounds < 1:
+        raise ValueError("Se necesita al menos una etapa")
     path.parent.mkdir(parents=True, exist_ok=True)
     P = vstack([eye(n), model(p, n)], format="csr")
     L = P.shape[0]
-    E = canonical(n)
+    E = canonical(n, p)
     B0 = vstack([P, E], format="csr")
     K = B0.shape[0]
     B0t = B0.T.tocsr()
@@ -177,7 +189,7 @@ def opt(path, n=344, rank=56, limit=410, rounds=15, cap=3600, threshold=64, seed
             and it % 5 == 2
         ):
             X = np.column_stack([X, V[:, :8] * 0.004])
-        if r.fun > 0.045 and it > 0:
+        if r.fun > tol and it > 0:
             limit = min(limit * 3, 6500)
             continue
         scores = newcuts(Y[:L, :], cap, threshold / 100.0, rng)
@@ -207,7 +219,8 @@ def opt(path, n=344, rank=56, limit=410, rounds=15, cap=3600, threshold=64, seed
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("salida", type=Path)
-    parser.add_argument("--etapas", type=int, default=15)
+    parser.add_argument("--k", type=int, choices=(19, 23), default=19)
+    parser.add_argument("--etapas", type=int)
     parser.add_argument("--semilla", type=int, default=42)
     args = parser.parse_args()
-    opt(args.salida, rounds=args.etapas, seed=args.semilla)
+    opt(args.salida, p=args.k, rounds=args.etapas, seed=args.semilla)

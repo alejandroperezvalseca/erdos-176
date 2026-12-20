@@ -1,6 +1,7 @@
 """Reajusta los multiplicadores para obtener margen en ambos subespacios de reflexión."""
 
 import os
+from math import isqrt
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import sys
@@ -17,7 +18,10 @@ def ajustar(file, out, mi=320):
     n = D["X"].shape[0]
     w = D["ra"].copy()
     B = csr_matrix((D["Bd"], D["Bi"], D["Bp"]), shape=(len(w), n))
-    L = n + model(19, n).shape[0]
+    p = (isqrt(4 * n - 7) + 1) // 2
+    if p * (p - 1) + 2 != n:
+        raise ValueError("Longitud incorrecta")
+    L = n + model(p, n).shape[0]
     Bt = B.T.tocsr()
     M = (B[:L].T @ B[:L]).toarray() + 6 * np.eye(n)
     c = L + 6 * n

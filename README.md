@@ -2,23 +2,26 @@
 
 Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
-## Resultado exacto
+## Valores exactos
 
 **$N(19,2)=344$.** Existe un ejemplo en 343 y en 344 una combinación de cuadrados enteros descarta cualquier ejemplo. La [prueba con el certificado](notas/certificado.md) explica ambos lados y los antecedentes. El [teorema de Lean](formal/Erdos176/Nineteen.lean) establece la equivalencia para todo tamaño del intervalo.
 
-Para verificar la igualdad desde la raíz del proyecto basta Python 3, sin dependencias.
+**$N(23,2)=508$.** El mismo método da el siguiente caso primo. Hay un ejemplo en 507 y un [certificado independiente para 508](notas/veintitres.md). La [formalización para 23](formal/Erdos176/TwentyThree.lean) reutiliza el verificador general.
+
+Para verificar las dos igualdades desde la raíz del proyecto basta Python 3, sin dependencias.
 
 ```sh
 python pruebas/independiente.py
 ```
 
-Ese programa comprueba las 3097 progresiones del ejemplo inferior y descompone la matriz superior en cuadrados con un error entero acotado. Un segundo programa comprueba la cota superior mediante complementos de Schur.
+Ese programa comprueba las 3097 y 5589 progresiones de los ejemplos inferiores y descompone cada matriz en cuadrados con un error entero acotado. Un segundo programa comprueba las cotas superiores mediante complementos de Schur.
 
 ```sh
-python pruebas/certificado_paridad.py
+python pruebas/certificado_paridad.py resultados/cota19paridad.txt
+python pruebas/certificado_paridad.py resultados/cota23paridad.txt
 ```
 
-Ambos leen el [mismo archivo de pesos](resultados/cota19paridad.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar el valor exacto no requiere un optimizador ni un solver SAT.
+Los dos verificadores leen los mismos archivos de pesos para [19](resultados/cota19paridad.txt) y [23](resultados/cota23paridad.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar los valores exactos no requiere un optimizador ni un solver SAT.
 
 ## Cotas generales
 
@@ -32,7 +35,7 @@ Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](
 
 La [nota de Gram del 4 de diciembre de 2026](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) es el antecedente directo del [segundo momento ponderado](notas/cotas.md). Da orden cúbico en la raíz exacta y cuadrático por debajo de una fracción fija de la raíz. El [proyecto de Yotam Manor](https://github.com/yotammanor/erdos-176-n19) documenta la dificultad de cerrar la cota superior para 19 por SAT.
 
-La prioridad de las mejoras y del cálculo exacto requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
+La prioridad de las mejoras y de los cálculos exactos requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
 
 ## Verificación formal
 
@@ -50,7 +53,7 @@ $$
 N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
 $$
 
-La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. El cálculo concreto para 19 emplea además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
+La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. Los cálculos concretos para 19 y 23 emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
 
 Para repetir los controles del argumento escrito con la biblioteca estándar, ejecutar desde la raíz
 
