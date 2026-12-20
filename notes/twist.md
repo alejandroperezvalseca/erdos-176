@@ -6,6 +6,8 @@ Alejandro Perez-Valseca · [Lean proof](../formal/Erdos176/Interior/Threshold.le
 
 The [full computer-assisted proof](square.md) already gives the same bound at every length. Here we extend its formalized range with a single diagonal, using the alternating sum to choose between two grid estimates. The choice is fixed for all strips.
 
+The [projection after subtracting the end average](residual.md) uses the estimates below to reduce the Lean threshold to 542.
+
 ## 1. Flipping the odd positions
 
 Use the notation of the [interior rows](interior.md). Suppose $f$ avoids the conclusion and set $p=k+1=2h$, with $h$ odd. Write $w$ for the reference word, $w_{x+h}=-w_x$. Complete the $k$ diagonal signs $f(pi)$ to a cyclic word $G$ of length $p$ with one arbitrary sign. Define
