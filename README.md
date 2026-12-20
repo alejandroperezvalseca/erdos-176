@@ -39,7 +39,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 129 and 5768 that escape both the odd-divisor criterion and the bound for $k\equiv3\pmod4$ from $5597$ onwards.
+Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=157$ using the [quadratic test](notes/goss.md). Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The remaining cases here are odd lengths between 159 and 5768 that escape both the odd-divisor criterion and the bound for $k\equiv3\pmod4$ from $5597$ onwards.
 
 ## Earlier bounds
 
@@ -69,7 +69,7 @@ mkdir -p tmp
 g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check-primes
 tmp/check-primes
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
-tmp/check-goss 3 127
+tmp/check-goss 3 157
 ~~~
 
 For the counterexample alone, use Lean 4.28.0 without mathlib or the certificate files.

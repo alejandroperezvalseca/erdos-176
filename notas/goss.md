@@ -4,7 +4,7 @@ Sea $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ para una fila $x$ de $n=k^2$ números. Aqu
 
 Esta nota da una condición suficiente con pesos explícitos y una manera de verificarla para cada tamaño. **La demostración para todos los impares sigue pendiente.** [Lean cubre todos los casos de 2 a 31](../formal/Erdos176/Goss/Initial.lean) con cálculo nativo. El caso par ya se deduce de Spencer. Damos una prueba breve y su formalización.
 
-Los [pivotes comprobados](../resultados/goss.txt) cubren todos los impares de 3 a 127. En particular la [construcción inferior](mersenne.md) y esta cota superior dan **$N(63,2)=3969$** y **$N(127,2)=16129$**.
+Los [pivotes comprobados](../resultados/goss.txt) cubren todos los impares de 3 a 157. En particular la [construcción inferior](mersenne.md) y esta cota superior dan **$N(63,2)=3969$** y **$N(127,2)=16129$**.
 
 ## Caso par
 
@@ -59,7 +59,7 @@ El [programa en C++](../pruebas/goss.cpp) no lee ficheros de pesos. Se compila d
 ~~~sh
 mkdir -p tmp
 g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/goss-check
-tmp/goss-check 3 127
+tmp/goss-check 3 157
 ~~~
 
 Cada línea da $k$ y los dos mínimos de los pivotes enteros descritos abajo. Una salida de error indica un cálculo inconcluso. El [programa en Python](../pruebas/goss_directo.py) construye las progresiones por sus extremos y comprueba la matriz completa mediante [complementos de Schur con redondeo conservador](certificado.md). Esta vía es más lenta y solo necesita la biblioteca estándar.
