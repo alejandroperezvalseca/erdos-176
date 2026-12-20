@@ -1,0 +1,43 @@
+# Un contraejemplo a la fórmula para primos en el problema 176
+
+El [mensaje 8414 del foro de Erdős Problems](https://www.erdosproblems.com/forum/thread/176#post-8414) sugiere que $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. **El primo 31 refuta esa fórmula.** La predicción da 932, pero hay una sucesión de 960 signos que evita el umbral. Esta es una conjetura sobre valores exactos, más específica que las preguntas originales de [Erdős y Graham](https://www.erdosproblems.com/176).
+
+## Demostración
+
+Para $m\ge2$ pongamos $q=2^m$ y $k=q-1$. Entonces
+
+$$
+\boxed{N(k,2)\ge k^2.}
+$$
+
+Definimos una sucesión de periodo $q$ mediante un bloque de $q/2$ signos positivos y otro de $q/2$ negativos. Usamos sus primeros $k^2-1=(k-1)q$ términos. En cualquier progresión de $k$ posiciones dentro de ese intervalo el paso $d$ cumple
+
+$$
+1+(k-1)d\le(k-1)q,\qquad 1\le d<q.
+$$
+
+Basta mostrar que en la sucesión periódica infinita la suma de **$q$ términos** de paso $d$ siempre es cero. Escribamos $d=2^s u$ con $u$ impar y $s<m$. Dividimos los $q$ términos en $2^s$ bloques de $2^{m-s}$ términos. En cada bloque emparejamos su primera mitad con la segunda. Las posiciones emparejadas difieren en
+
+$$
+2^{m-s-1}d=2^{m-1}u\equiv q/2\pmod q,
+$$
+
+por lo que llevan signos opuestos. La suma de los primeros $q-1$ términos es el opuesto del término restante, luego vale $1$ o $-1$. El término auxiliar puede caer fuera del intervalo porque la sucesión periódica está definida en todos los enteros positivos.
+
+En el caso $q=32$ basta repetir treinta veces 16 signos positivos y 16 negativos. El número 31 es primo, pues ninguno de 2, 3 y 5 lo divide. Así
+
+$$
+N(31,2)\ge 961>932=31\cdot30+2.
+$$
+
+La construcción funciona para toda longitud $2^m-1$, sea prima o compuesta. En particular, explica también la obstrucción en $3$ y $7$ y se aplica a cualquier primo de Mersenne $p\ge11$. No hace falta suponer que existan infinitos primos de Mersenne.
+
+## Control directo
+
+El [programa de comprobación](../pruebas/mersenne.py) enumera todos los inicios y todos los pasos positivos. En 960 posiciones cuenta 14 880 progresiones de longitud 31, con 7440 sumas de cada signo. Puede ejecutarse desde la raíz con Python 3.10 o posterior.
+
+~~~sh
+python pruebas/mersenne.py
+~~~
+
+El paso 32 aparece por primera vez al añadir la posición 961. La progresión $1,33,\ldots,961$ es entonces monocromática en esta construcción. Esa observación por sí sola no prueba la cota superior para todas las sucesiones.

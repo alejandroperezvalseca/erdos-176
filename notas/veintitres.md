@@ -35,4 +35,4 @@ lake build Erdos176.TwentyThree
 
 El [teorema `Erdos176.exact23`](../formal/Erdos176/TwentyThree.lean) establece que el umbral se fuerza si y solo si el intervalo tiene al menos 508 términos. Los dos cálculos concretos utilizan `native_decide`, con las mismas dependencias del compilador que en el caso de 19.
 
-El SHA-256 del archivo verificado es `69be12257ca33d9a9eb7e0ecc8ce3ea9d4f0c04aae720663f8ab96f7e56b4689`. La [búsqueda numérica](busqueda.md) se repitió localmente con idéntico resultado. Las dos igualdades son compatibles con la fórmula conjeturada $N(p,2)=p(p-1)+2$ para primos $p\ge11$. No demuestran esa fórmula para todos los primos.
+El SHA-256 del archivo verificado es `69be12257ca33d9a9eb7e0ecc8ce3ea9d4f0c04aae720663f8ab96f7e56b4689`. La [búsqueda numérica](busqueda.md) se repitió localmente con idéntico resultado. Las dos igualdades son compatibles con la fórmula conjeturada $N(p,2)=p(p-1)+2$ para primos $p\ge11$. El [contraejemplo en 31](mersenne.md) refuta esa fórmula general.
