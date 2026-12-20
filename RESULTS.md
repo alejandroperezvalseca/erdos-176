@@ -16,6 +16,8 @@ Lean checks [both finite stability results](formal/Erdos176/Stability/Bound.lean
 
 ## The counterexample
 
+The [stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean) and its [lower bound for every Mersenne length](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) are due to [*Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy*, v1.0.0, 12 December 2026](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0). The Lean theorems there are `stripe_balance`, `mersenne_witness` and `mersenne_lower`. The same work proves $N(k,2)\le18k^2$. We use its lower bound to disprove the [prime formula](https://www.erdosproblems.com/forum/thread/176#post-8414) at 31 and combine it with the upper bounds here to get equality on the entire family.
+
 Put $q=2^m$ and $k=q-1$, with $m\ge2$. Repeat a block of $q/2$ plus signs followed by $q/2$ minus signs. Take its first $k^2-1=(k-1)q$ positions. Every $k$-term progression in this interval has step $d$ with $1\le d<q$.
 
 Extend the progression by one term in the infinite periodic string. Write $d=2^s u$ with $u$ odd. Partition its $q$ terms into $2^s$ consecutive groups of $2^{m-s}$ terms. In each group the two halves cancel term by term, since corresponding positions differ by
@@ -117,6 +119,6 @@ The [formal proof](formal/Erdos176/Quartic/Bound.lean) uses exact quadrature ove
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.
 
-The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
+The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. [AItoBit](https://github.com/AItoBit/erdos176-palomar) gives Lean proofs of two cubic bounds, including $N(k,2)\le50k^3$. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
 
 This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts.

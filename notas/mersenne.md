@@ -2,6 +2,8 @@
 
 El [mensaje 8414 del foro de Erdős Problems](https://www.erdosproblems.com/forum/thread/176#post-8414) sugiere que $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. **El primo 31 refuta esa fórmula.** La predicción da 932, pero hay una sucesión de 960 signos que evita el umbral. Esta es una conjetura sobre valores exactos, más específica que las preguntas originales de [Erdős y Graham](https://www.erdosproblems.com/176).
 
+La [construcción por bloques](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean) y la [cota inferior para toda la familia](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) aparecen en [*Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy*, v1.0.0](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0), publicado el 12 de diciembre de 2026. Allí se formalizan en Lean como `stripe_balance`, `mersenne_witness` y `mersenne_lower`. Usamos ese resultado para refutar la fórmula del foro en 31.
+
 ## Demostración
 
 Para $m\ge2$ pongamos $q=2^m$ y $k=q-1$. Entonces
@@ -34,7 +36,7 @@ La construcción funciona para toda longitud $2^m-1$, sea prima o compuesta. En 
 
 ## Antecedentes y alcance
 
-En los [datos de T. Alexander Lystad](https://zenodo.org/records/21840279), los archivos de ejemplos para $(k,N)=(3,8),(7,48),(15,224)$ ya presentan el patrón de dos mitades opuestas, salvo un cambio global de signo. Se comprobó directamente en `code/witnesses/` del paquete ligero v1.3. La prueba anterior explica por qué ese patrón funciona para toda la familia y por qué impide la igualdad conjeturada en el foro.
+En los [datos de T. Alexander Lystad](https://zenodo.org/records/21840279), los archivos de ejemplos para $(k,N)=(3,8),(7,48),(15,224)$ ya presentan el patrón de dos mitades opuestas, salvo un cambio global de signo. Se comprobó directamente en `code/witnesses/` del paquete ligero v1.3. La cota general permite aplicar el patrón a todos los primos de Mersenne de la conjetura del foro.
 
 La [conjetura cuadrática de M. J. Goss, Jr.](https://zenodo.org/records/21430486) propone $N(k,2)\le k^2$ para todo $k\ge2$. Es compatible con lo demostrado aquí. De ser cierta, sería exacta en cada longitud $2^m-1$. El certificado independiente para 961 confirma esta igualdad en 31.
 

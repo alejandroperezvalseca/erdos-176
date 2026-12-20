@@ -20,7 +20,7 @@ La [conjetura del foro](https://www.erdosproblems.com/forum/thread/176#post-8414
 
 La refutación cabe en un párrafo. Repetimos treinta veces un bloque de 16 signos positivos y 16 negativos. En las 960 posiciones solo caben progresiones de 31 términos con paso $1\le d\le31$. Al añadirles un término auxiliar en la sucesión periódica infinita, sus 32 términos recorren ciclos completos módulo 32. Cada ciclo contiene, con la misma multiplicidad, cada residuo que visita y su opuesto a distancia 16, pues $\gcd(d,32)$ divide a 16. Los signos se cancelan. Al retirar el término auxiliar la suma es $1$ o $-1$. Esto ya prueba que 932 posiciones no bastan.
 
-La [demostración general](notas/mersenne.md) y su [formalización simbólica en Lean](formal/Erdos176/Mersenne.lean) dan $N(k,2)\ge k^2$ para todo $k=2^m-1$ con $m\ge2$. Por tanto la fórmula falla en cada primo de Mersenne del rango. Para 31, el [certificado de la cota superior](notas/treintayuno.md) demuestra además que una posición más basta siempre.
+La [construcción por bloques](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean) y la [cota inferior para toda la familia](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) ya figuraban en [*Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy*, v1.0.0](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0) el 12 de diciembre de 2026. Aquí [aplicamos a la fórmula del foro](notas/mersenne.md) el resultado [formalizado también en este repositorio](formal/Erdos176/Mersenne.lean) de que $N(k,2)\ge k^2$ para todo $k=2^m-1$ con $m\ge2$. Por tanto la fórmula falla en cada primo de Mersenne del rango. Para 31, el [certificado de la cota superior](notas/treintayuno.md) demuestra además que una posición más basta siempre.
 
 ## Alcance de los resultados generales
 
@@ -94,9 +94,11 @@ Los verificadores leen los mismos pesos y no necesitan el optimizador. La [búsq
 
 Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](https://www.erdosproblems.com/176) ya contaban con respuestas propuestas. Kenta Kitamura formalizó cotas polinómicas en Lean para [dos](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean) y [raíz de k](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean). Para una proporción fija, [la colección de Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/) presenta un argumento escrito que excluye toda cota exponencial.
 
+[AItoBit](https://github.com/AItoBit/erdos176-palomar) formalizó cotas cúbicas para discrepancia dos y para una fracción fija de la raíz cuadrada. [*Quadratic Bounds*](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0) demostró $N(k,2)\le18k^2$ en Lean.
+
 La [nota de Gram del 4 de diciembre de 2026](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) es el antecedente directo del [segundo momento ponderado](notas/cotas.md). Da orden cúbico en la raíz exacta y cuadrático por debajo de una fracción fija de la raíz. El [proyecto de Yotam Manor](https://github.com/yotammanor/erdos-176-n19) documenta la dificultad de cerrar la cota superior para 19 por SAT.
 
-Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records/21840279) y [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). Aquí se han vuelto a certificar para comprobar la minimalidad. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
+Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records/21840279) y [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). Aquí se han vuelto a certificar para comprobar la minimalidad. Sigue sin establecerse una fórmula para todos los primos impares grandes para los que $p+1$ no es potencia de dos.
 
 ## Verificación formal
 

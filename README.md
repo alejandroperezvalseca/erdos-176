@@ -2,7 +2,7 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**Goss's conjecture for all sufficiently large lengths.** The [two-orientation argument](notes/reverse.md) and its [integer comparisons](pruebas/reverse.py) give the square bound for every $k\ge248$. Together with the [finite certificates](notes/goss.md) and the [periodic construction](RESULTS.md#the-counterexample), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
+**Goss's conjecture for all sufficiently large lengths.** The [two-orientation argument](notes/reverse.md) and its [integer comparisons](pruebas/reverse.py) give the square bound for every $k\ge248$. Together with the [finite certificates](notes/goss.md) and the [previously known stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean), this determines the exact answer one below every power of two. [Lean verifies the large-length theorem](formal/Erdos176/Cycle/Bound.lean) from $k\ge1940$ with the standard mathlib axioms.
 
 ```math
 \boxed{N(k,2)\le k^2\quad(k\ge248),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
@@ -28,7 +28,7 @@ Here $N(k,ℓ)$ denotes the least $n$ such that every string of $n$ signs contai
 
 Repeat a block of sixteen plus signs and sixteen minus signs thirty times. A 31-term progression in these 960 positions has step at most 31. Append one more term in the infinite repetition. In 32 terms each visited residue modulo 32 occurs just as often as its partner 16 positions away, since the greatest common divisor of the step and 32 divides 16. The sum is zero. Removing the extra term leaves a sum of $1$ or $-1$.
 
-The [same proof](RESULTS.md#the-counterexample) gives $N(k,2)\ge k^2$ whenever $k=2^m-1$ with $m\ge2$. The [formal classification](formal/Erdos176/Period/Finite.lean) identifies exactly when a counterexample of period at most $2k$ can occur at length $k(k-1)+2$ for odd $k\ge7$.
+The [construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Stripes.lean) and [general lower bound](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) appeared in [*Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy*, v1.0.0](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0) on 12 December 2026. We [apply the bound](RESULTS.md#the-counterexample) to the proposed prime formula. It gives $N(k,2)\ge k^2$ whenever $k=2^m-1$ with $m\ge2$. The [formal classification](formal/Erdos176/Period/Finite.lean) identifies exactly when a counterexample of period at most $2k$ can occur at length $k(k-1)+2$ for odd $k\ge7$.
 
 ## Exact results and certificates
 
@@ -96,5 +96,7 @@ The [verification notes](RESULTS.md#reproduce-the-checks) describe the checks in
 ## Scope and credits
 
 The original questions have been studied by [Kenta Kitamura for discrepancy two](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean), [Kitamura for the square-root threshold](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean) and [Cinna Davis's collection for proportional discrepancy](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/). The last source describes its own proof as awaiting independent review. The [weighted second moment of 73is37backwards](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) is a direct antecedent of our [general bounds](formal/Erdos176.lean).
+
+[AItoBit](https://github.com/AItoBit/erdos176-palomar) formalized cubic bounds for discrepancy two and for a fixed fraction of the square-root threshold. [*Quadratic Bounds*](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0) proved $N(k,2)\le18k^2$ in Lean and showed that the leading coefficient cannot be less than one.
 
 This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, formalizations and drafts. The [Spanish research notes](README.es.md) contain the original derivations and search records.
