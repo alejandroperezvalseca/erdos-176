@@ -1,4 +1,4 @@
-import Erdos176.Root
+import Erdos176.Length
 import Mathlib.Data.Nat.Sqrt
 
 /-! Final statements. Only the values of f in the indicated initial interval matter. -/
@@ -38,7 +38,43 @@ theorem threshold_root (k : ℕ) (hk : 6 ≤ k) (f : ℕ → ℤ)
   rw [agree _ _ _ _ f hf ha he'] at h
   exact ⟨a,d,ha,hd,he',h⟩
 
+/-- Explicit ceiling for the dyadic bound. -/
+def repetitions (k L : ℕ) := (32*k*(Nat.sqrt k+2)+L-1)/L
+
+lemma enough_repetitions (k L : ℕ) (hL : 0 < L) :
+    32*k*(Nat.sqrt k+2) ≤ L*repetitions k L := by
+  let m := 32*k*(Nat.sqrt k+2)+L-1
+  have h1 := Nat.mod_lt m hL
+  have h2 := Nat.div_add_mod m L
+  change _ ≤ L*(m/L)
+  unfold m at *
+  omega
+
+/-- Each admissible number L of dyadic scales supplies a finite bound.
+Taking the largest such L saves a factor of order log k. -/
+theorem threshold_multiscale (k L : ℕ) (hL : 0 < L) (hh : 3*2^L ≤ Nat.sqrt k)
+    (f : ℕ → ℤ)
+    (hf : ∀ i, 0 < i → i ≤ (k+2^L)*repetitions k L-1 → f i ^ 2 = 1) :
+    ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ (k+2^L)*repetitions k L-1 ∧
+        (k:ℤ) < ap k f a d ^ 2 := by
+  have h0 : 0 < 2^L := by positivity
+  have ht := Nat.sqrt_le' k
+  have ht' := Nat.sqrt_lt'.mp (Nat.lt_succ_self (Nat.sqrt k))
+  have hl := enough_repetitions k L hL
+  have hk : 0 < k := by nlinarith
+  have hr : 0 < repetitions k L := by
+    by_contra hb
+    rw [show repetitions k L = 0 by omega, Nat.mul_zero] at hl
+    exact (not_lt_of_ge hl) (by positivity)
+  obtain ⟨hb,hR⟩ := Many.long_enough k (Nat.sqrt k) L (repetitions k L) hh ht' hl
+  obtain ⟨a,d,ha,hd,he,h⟩ := Many.many_shifts k (Nat.sqrt k) L (repetitions k L)
+    hL hr ht ht' hh hb hR _ (signExtend_sq f)
+  have he' : a+(k-1)*d ≤ (k+2^L)*repetitions k L-1 := by omega
+  rw [agree _ _ _ _ f hf ha he'] at h
+  exact ⟨a,d,ha,hd,he',h⟩
+
 end Erdos176
 #print axioms Erdos176.general
 #print axioms Erdos176.threshold_two
 #print axioms Erdos176.threshold_root
+#print axioms Erdos176.threshold_multiscale

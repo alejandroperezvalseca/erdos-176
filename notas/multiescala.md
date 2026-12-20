@@ -1,6 +1,6 @@
 # Una mejora logarítmica al comparar varios desplazamientos
 
-**Borrador matemático.** Este refinamiento va más allá de la parte formalizada. Se apoya en la identidad de cuadrados del [segundo momento](cotas.md). No se afirma que la mejora sea inédita.
+**Dos versiones.** La primera usa todas las distancias cortas y da la constante asintótica 8 en papel. La segunda utiliza potencias de dos y da una cota entera [verificada en Lean](../formal/Erdos176.lean). Ambas se apoyan en la identidad de cuadrados del [segundo momento](cotas.md). Falta revisión externa y no se afirma prioridad.
 
 Para $k\to\infty$ se obtiene
 
@@ -96,3 +96,48 @@ $$
 $$
 
 Por (1) y (3), $\mathcal E\ge(C/4-o(1)) k^{3/2}T$. Comparar con (4) da $C\le8+o(1)$. Fijando cualquier $C>8$ obtenemos una contradicción para todo $k$ suficientemente grande, como se quería.
+
+## 4. Cota finita con potencias de dos
+
+El teorema `threshold_multiscale` prueba lo siguiente. Para $t=\lfloor\sqrt k\rfloor$ y un entero $L\ge1$ tal que $3\cdot2^L\le t$, ponemos
+
+$$
+H=2^L,\quad q=k+H,\quad B=\left\lceil\frac{32 k(t+2)}L\right\rceil,
+\quad n=qB.
+$$
+
+En $[1,n-1]$ toda elección de signos tiene una progresión de $k$ términos con $S^2>k$. Aquí usamos $q=k+H$, una unidad más que en la primera demostración, y $H$ se elige de otra forma. Con el máximo $L$ admisible, $L=\log k/(2\log 2)+O(1)$. Así se deduce
+
+$$
+N(k,\sqrt k)\le(64\log 2+o(1))\,k^{5/2}/\log k.
+$$
+
+Lean verifica la desigualdad finita para todos los parámetros admisibles. La traducción a notación asintótica y la constante más pequeña de los apartados 1 a 3 son argumentos escritos.
+
+### Esquema de la comprobación
+
+Sea $A=T+2W_q$ y sea $G_{ij}=T+2B_{ij}$, con $G_{ii}=A$ y extensión simétrica. La [descomposición por intervalos](../formal/Erdos176/GeneralPairs.lean) produce para $i\ne j$
+
+$$
+0\le kG_{ij}\le P:=2A+2k^3\Delta,
+\qquad \Delta=T-((n-q)^3-(n-q))/6.
+$$
+
+La suma exacta da $2A>BT$ y además $B\Delta\le3T$. De $8H\le k$ y $48Hk^2\le B^2$ se deduce $2hP\le kA$ para $1\le h\le H$. La segunda condición se sigue de $L^2\le2H$ y $LB\ge96kH$. Al [expandir la variación](../formal/Erdos176/Jump.lean) $E_h=\sum w_qD_h^2$, se obtiene $k E_h\ge hkA-h^2P$. En particular $2E_h\ge h A$.
+
+Para una función $g$ de la distancia definimos
+
+$$
+\mathcal D g=\sum_{j=0}^{L-1}2^{L-1-j} g(2^j).
+$$
+
+La [suma diádica](../formal/Erdos176/Dyadic.lean) cumple $2\mathcal D(h)=LH$ para la identidad $h\mapsto h$. Para $r\ge0$, se tiene $\mathcal D(\min(4h^2,r^2))\le4Hr$. En efecto, por inducción en $L$ se obtienen simultáneamente la cota $2H^2$ y, para $r\le H$, la cota $4Hr-r^2$. Esta vez usamos $r=t-|S|$, de modo que $tr\le k-S^2$.
+
+[Asignando cada término](../formal/Erdos176/Charge.lean) a sus dos ventanas y [sumando por escalas](../formal/Erdos176/Scale.lean) obtenemos
+
+$$
+4\mathcal D E\ge L H A,\qquad
+t\mathcal D E\le4Hk(k-1)T.
+$$
+
+En consecuencia $LtA\le16k(k-1)T$, en contradicción con $2A>BT$ y $LtB\ge32k(k-1)$. La [comprobación de las longitudes](../formal/Erdos176/Length.lean) usa solo aritmética entera. Para valores modestos de $k$ suele convenir la [cota sin logaritmo](raiz.md), que tiene una constante menor.
