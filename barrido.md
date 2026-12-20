@@ -2,6 +2,8 @@
 
 20 de diciembre de 2026
 
+> Nota histórica. El [resumen de resultados](README.md) y la [prueba para 19](notas/certificado.md) actualizan las conclusiones de este primer barrido.
+
 Crucé 1.065 enunciados distintos de [Erdős Problems](https://www.erdosproblems.com/tags) con los [estados recopilados por Terence Tao y colaboradores](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). De ellos, 508 llevaban la etiqueta literal «open». El filtro automático dio prioridad a preguntas con un caso pequeño explícito o un ejemplo verificable. Revisé manualmente una selección. Hay retrasos entre los anuncios y las etiquetas.
 
 1. **[176, progresiones aritméticas](https://www.erdosproblems.com/176)**. Recomiendo determinar un valor exacto, N(19,2). Hay una predicción, se puede verificar un ejemplo en segundos y cada restricción que se demuestre reduce la búsqueda. La pregunta general sobre cotas tiene un alcance mucho mayor.

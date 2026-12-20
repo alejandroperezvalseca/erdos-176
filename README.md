@@ -1,14 +1,64 @@
-# Erdős 176
+# Erdős 176 · Discrepancia de progresiones de longitud fija
 
-Investigación sobre la [discrepancia de progresiones aritméticas de longitud fija](https://www.erdosproblems.com/176). El objetivo es determinar cotas para N(k,ℓ), la menor longitud que obliga a una progresión de k términos cuya suma de signos tenga valor absoluto al menos ℓ.
+Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
-- [Selección inicial y primer descarte para 19](barrido.md). Es una nota histórica de partida.
-- [Comprobador de la construcción de longitud 343 y del descarte con hasta cuatro columnas variables](verificar176.py).
+## Resultado exacto
 
-Para repetir la comprobación inicial, ejecutar desde la raíz con Python sin optimización de aserciones.
+**$N(19,2)=344$.** Existe un ejemplo en 343 y en 344 una combinación de cuadrados enteros descarta cualquier ejemplo. La [prueba con el certificado](notas/certificado.md) explica ambos lados y los antecedentes. El [teorema de Lean](formal/Erdos176/Nineteen.lean) establece la equivalencia para todo tamaño del intervalo.
+
+Para verificar la igualdad desde la raíz del proyecto basta Python 3, sin dependencias.
 
 ```sh
-uv run --with python-sat==1.9.dev27 python verificar176.py
+python pruebas/independiente.py
 ```
 
-Las descargas y los resultados voluminosos generados localmente se excluyen del control de versiones. El trabajo es exploratorio y cada resultado indica su alcance.
+Ese programa comprueba las 3097 progresiones del ejemplo inferior y descompone la matriz superior en cuadrados con un error entero acotado. Un segundo programa comprueba la cota superior mediante complementos de Schur.
+
+```sh
+python pruebas/certificado_paridad.py
+```
+
+Ambos leen el [mismo archivo de pesos](resultados/cota19paridad.txt). La [búsqueda numérica](notas/busqueda.md) y el [descarte parcial por SAT](notas/seis.md) se documentan aparte. Verificar el valor exacto no requiere un optimizador ni un solver SAT.
+
+## Cotas generales
+
+- **Umbral raíz exacta.** [Ventanas a varias distancias](notas/multiescala.md) da $N(k,\sqrt{k})=O(k^{5/2}/\log k)$. La versión escrita con todas las distancias da la constante asintótica 8. Lean comprueba una fórmula finita con potencias de dos que implica el mismo orden y constante asintótica $64\log 2$. Para $k$ moderado también se puede usar [la cota sin logaritmo](notas/raiz.md).
+- **Umbral dos.** En Lean se demuestra $N(k,2)\le2k^2-3$ para $k\ge3$. La [segunda aplicación del método de cuadrados](notas/constante.md) da en papel $N(k,2)\le\lceil39(k-1)^2/20\rceil+6(k-1)+1$.
+- **Umbral proporcional.** La [nota sobre escalas emparejadas](notas/proporcional.md) adapta una construcción anterior para explicar la respuesta negativa y las consecuencias para umbrales variables.
+
+## Qué estaba resuelto
+
+Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](https://www.erdosproblems.com/176) ya contaban con respuestas propuestas. Kenta Kitamura formalizó cotas polinómicas en Lean para [dos](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean) y [raíz de k](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean). Para una proporción fija, [la colección de Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/) presenta un argumento escrito que excluye toda cota exponencial.
+
+La [nota de Gram del 4 de diciembre de 2026](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) es el antecedente directo del [segundo momento ponderado](notas/cotas.md). Da orden cúbico en la raíz exacta y cuadrático por debajo de una fracción fija de la raíz. El [proyecto de Yotam Manor](https://github.com/yotammanor/erdos-176-n19) documenta la dificultad de cerrar la cota superior para 19 por SAT.
+
+La prioridad de las mejoras y del cálculo exacto requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
+
+## Verificación formal
+
+Se usa Lean 4.28.0 y mathlib fijado en [el manifiesto](formal/lake-manifest.json). Con Lean y Lake disponibles, desde la raíz de una copia limpia se ejecuta
+
+```sh
+cd formal
+lake exe cache get
+lake build
+```
+
+Los [enunciados generales](formal/Erdos176.lean) se refieren a signos de un intervalo finito. El resultado para la raíz garantiza $S^2>k$, incluso cuando $k$ es un cuadrado. Para la versión con varias escalas, cualquier entero $L\ge1$ con $3\cdot2^L\le\lfloor\sqrt{k}\rfloor$ permite usar
+
+$$
+N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
+$$
+
+La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. El cálculo concreto para 19 emplea además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
+
+Para repetir los controles del argumento escrito con la biblioteca estándar, ejecutar desde la raíz
+
+```sh
+python pruebas/comprobar_cotas.py
+python pruebas/constante.py
+```
+
+## Organización
+
+El [barrido inicial](barrido.md) es histórico. Los ficheros de `formal/` son las pruebas en Lean, `notas/` reúne las demostraciones escritas, `resultados/` los datos que permiten comprobarlas y `computo/` los programas de búsqueda. Las descargas locales, entornos, resultados temporales y herramientas, incluido [COPS](https://github.com/1337isnot1337/cops), quedan fuera de Git.
