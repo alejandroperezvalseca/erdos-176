@@ -1,3 +1,4 @@
+import Erdos176.Boost.Aggregate
 import Erdos176.TwentyThree
 import Erdos176.Nineteen
 import Erdos176.Length
@@ -27,6 +28,21 @@ theorem threshold_two (k : ℕ) (hk : 3 ≤ k) (f : ℕ → ℤ)
     (hf : ∀ i, 0 < i → i ≤ 2*k^2-3 → f i ^ 2 = 1) :
     ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ 2*k^2-3 ∧ 2 ≤ |ap k f a d| := by
   obtain ⟨a,d,ha,hd,he,h⟩ := two k hk _ (signExtend_sq f)
+  rw [agree _ _ _ _ f hf ha he] at h
+  exact ⟨a,d,ha,hd,he,h⟩
+
+/-- The first term is the ceiling of 39 (k-1)² / 20. -/
+def boundTwo (k : ℕ) := (39*(k-1)^2+19)/20+6*(k-1)+1
+
+theorem threshold_two_improved (k : ℕ) (hk : 2 ≤ k) (f : ℕ → ℤ)
+    (hf : ∀ i, 0 < i → i ≤ boundTwo k → f i ^ 2 = 1) :
+    ∃ a d : ℕ, 0 < a ∧ 0 < d ∧ a+(k-1)*d ≤ boundTwo k ∧ 2 ≤ |ap k f a d| := by
+  obtain ⟨q,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
+  obtain ⟨a,d,ha,hd,hl,h⟩ := Boost.improved q (by omega) _ (signExtend_sq f)
+  have he : a+(q+1-1)*d ≤ boundTwo (q+1) := by
+    simp only [boundTwo,Nat.add_sub_cancel]
+    unfold Boost.cutoff at hl
+    omega
   rw [agree _ _ _ _ f hf ha he] at h
   exact ⟨a,d,ha,hd,he,h⟩
 
@@ -78,5 +94,6 @@ theorem threshold_multiscale (k L : ℕ) (hL : 0 < L) (hh : 3*2^L ≤ Nat.sqrt k
 end Erdos176
 #print axioms Erdos176.general
 #print axioms Erdos176.threshold_two
+#print axioms Erdos176.threshold_two_improved
 #print axioms Erdos176.threshold_root
 #print axioms Erdos176.threshold_multiscale
