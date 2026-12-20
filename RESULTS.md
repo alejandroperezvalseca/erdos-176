@@ -1,0 +1,87 @@
+# A counterexample at 31 and exact thresholds for fixed-length progressions
+
+Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.md)
+
+Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
+
+**The first exception in this range is 31. The formula predicts 932 and the exact answer is 961.** The counterexample takes only a few lines to check. The upper bound and the minimality claim use additional integer certificates.
+
+## The counterexample
+
+Put $q=2^m$ and $k=q-1$, with $m\ge2$. Repeat a block of $q/2$ plus signs followed by $q/2$ minus signs. Take its first $k^2-1=(k-1)q$ positions. Every $k$-term progression in this interval has step $d$ with $1\le d<q$.
+
+Extend the progression by one term in the infinite periodic string. Write $d=2^s u$ with $u$ odd. Partition its $q$ terms into $2^s$ consecutive groups of $2^{m-s}$ terms. In each group the two halves cancel term by term, since corresponding positions differ by
+
+$$
+2^{m-s-1}d=2^{m-1}u\equiv q/2\pmod q.
+$$
+
+Removing the auxiliary term leaves a sum of $1$ or $-1$. Thus **$N(2^m-1,2)\ge (2^m-1)^2$**. In particular $31$ is prime and $961>932$. The same obstruction applies to every Mersenne prime in the stated range, with no assumption that there are infinitely many such primes.
+
+The [standalone Lean file](pruebas/Contraejemplo31.lean) checks the refutation using only Lean 4.28.0 and its standard library. The [general proof](formal/Erdos176/Mersenne.lean) uses mathlib. Earlier examples of the two opposite halves for $k=3,7,15$ appear in [Lystad's data](https://zenodo.org/records/21840279).
+
+## Exact thresholds
+
+| Prime | Prediction | Exact threshold | Upper certificate | Lean theorem |
+|---:|---:|---:|---|---|
+| 11 | 112 | 112 | [weights](resultados/cota11paridad.txt) | [exact11](formal/Erdos176/SmallPrimes.lean) |
+| 13 | 158 | 158 | [weights](resultados/cota13paridad.txt) | [exact13](formal/Erdos176/SmallPrimes.lean) |
+| 17 | 274 | 274 | [weights](resultados/cota17paridad.txt) | [exact17](formal/Erdos176/SmallPrimes.lean) |
+| 19 | 344 | 344 | [weights](resultados/cota19paridad.txt) | [exact19](formal/Erdos176/Nineteen.lean) |
+| 23 | 508 | 508 | [weights](resultados/cota23paridad.txt) | [exact23](formal/Erdos176/TwentyThree.lean) |
+| 29 | 814 | 814 | [weights](resultados/cota29paridad.txt) | [exact29](formal/Erdos176/Initial.lean) |
+| 31 | 932 | 961 | [weights](resultados/cota31.txt) | [exact31](formal/Erdos176/ThirtyOne.lean) |
+
+For the first six rows the [known prime lower bound](formal/Erdos176/PrimeLower.lean) gives a colouring on $p(p-1)+1$ points. In the $p$ columns modulo $p$, alternate signs in the unique column of length $p$ and assign equal numbers of constant plus and constant minus columns to the rest. A step smaller than $p$ visits every column. Step $p$ fits only in the long column. Larger steps do not fit. For 31 use the construction above. The theorem [first_counterexample](formal/Erdos176/Initial.lean) combines the six earlier thresholds with the counterexample at 31.
+
+The values for 11, 13 and 17 were already reported by [T. Alexander Lystad](https://zenodo.org/records/21840279) and [Leo Y. Zhang](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). The lower witness for 19 and an earlier SAT approach are documented in [Yotam Manor's project](https://github.com/yotammanor/erdos-176-n19). See also [OEIS A398541](https://oeis.org/A398541).
+
+### How the upper certificates work
+
+Assume a sign vector $x$ avoids discrepancy two. Every progression has odd length in the table, so its indicator $v$ satisfies $(v^t x)^2=1$. The same holds for each coordinate vector. Any additional integer vector with odd coordinate sum satisfies $(v^t x)^2\ge1$. Give these additional vectors negative weights. The first two families may have weights of either sign. Then
+
+$$
+Q=\sum_v w_v vv^t,\qquad x^tQx\le \sum_v w_v.
+$$
+
+The checker subtracts integer outer products to produce $Q=LL^t+E$. Necessarily $x^tQx\ge-\sum_{i,j}|E_{ij}|$. Each certificate contradicts this inequality. For 31 the sum of weights is $-42\,914\,536\,388\,245$, while the residual sum of absolute values is $364\,291\,483\,448$. No extra odd vectors are needed for this case. [Details and file format](notas/certificado.md) · [Lean proof of sufficiency](formal/Erdos176/Cert/Forms.lean)
+
+## Reproduce the checks
+
+Run from the root of a fresh checkout. The C++ checker uses checked integer arithmetic. The Python checkers use arbitrary-precision integers. Neither needs the numerical optimizer.
+
+~~~sh
+python3 pruebas/mersenne.py
+mkdir -p tmp
+g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check
+tmp/check
+python3 pruebas/independiente.py
+~~~
+
+For a second upper-bound check with conservative rounding of Schur complements, run
+
+~~~sh
+for k in 11 13 17 19 23 29; do
+  python3 pruebas/certificado_paridad.py "resultados/cota${k}paridad.txt"
+done
+python3 pruebas/certificado_entero.py resultados/cota31.txt
+~~~
+
+With Lean 4.28.0 and Lake installed, the first command below is sufficient for the counterexample. The remaining commands build the entire project with pinned dependencies.
+
+~~~sh
+lean pruebas/Contraejemplo31.lean
+cd formal
+lake exe cache get
+lake build
+~~~
+
+The standalone proof depends only on propext and Quot.sound. The general Mersenne proof and the [classification of finite words with short periods](formal/Erdos176/Period/Finite.lean) use standard mathlib axioms. The exact thresholds and minimality additionally rely on native_decide and hence on the Lean compiler. The build reports the axioms. The numerical search proposes weights only.
+
+## Scope and attribution
+
+The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.
+
+The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.md#cotas-generales) are separate from the prime formula. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.md#qué-estaba-resuelto).
+
+This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts. The results are shared for independent checking. No claim of priority or of a full solution of Erdős problem 176 is made.

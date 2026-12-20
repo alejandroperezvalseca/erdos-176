@@ -1,5 +1,9 @@
 # Erdős 176 · Discrepancia de progresiones de longitud fija
 
+**[English summary, proofs and verification](RESULTS.md)** · [Enunciado de Erdős y Graham](https://www.erdosproblems.com/176) · [Refutación autónoma en Lean](pruebas/Contraejemplo31.lean)
+
+Investigación de Alejandro Perez-Valseca con OpenAI Codex. Codex desarrolló las demostraciones, el código, las formalizaciones y el texto bajo la dirección del autor. Los resultados se ofrecen para comprobación externa. No se reivindica prioridad ni una solución completa del problema 176.
+
 Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
