@@ -44,7 +44,7 @@ Partimos el intervalo de cada clase en bloques de $k$ términos y un posible res
 Como $T/W_q=O(q/n)$ por (1), resulta
 
 ```math
-\max_{i<j}|B_{ij}|/W_q=O((\log k)^2/k).
+\max_{i < j}|B_{ij}|/W_q=O((\log k)^2/k).
 \qquad (2)
 ```
 

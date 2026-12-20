@@ -33,7 +33,7 @@ whenever $d\ge1$ and $a+qd<n$. In fact, for the stability estimate we need only 
 Work on the finite set of $(k+1)$-term progressions
 
 ```math
-\Omega=\{(a,d):1\le d\le q,\quad 0\le a<n-kd\},
+\Omega=\{(a,d):1\le d\le q,\quad 0\le a < n-kd\},
 \qquad M=|\Omega|=\frac{k^2q}{2}.
 ```
 
@@ -121,7 +121,7 @@ U=\sum_{i=0}^{L-1}(X_i+X_{k-i}).
 The previous estimate gives $\langle Z,U\rangle\ge LB-2nL(L-1)$. For the norm, expand
 
 ```math
-\|U\|^2=\sum_{0\le i,j<L}(T_{ij}+T_{i,k-j}).
+\|U\|^2=\sum_{0\le i,j < L}(T_{ij}+T_{i,k-j}).
 ```
 
 The $L$ diagonal terms $T_{ii}$ equal $2M$ each. Every other term is at most $2kq\min(i,j)$ by (4), symmetry and reflection. In particular $i<k-j$ for this choice of $L$. Since $\sum_{i,j<L}\min(i,j)=\sum_{s=1}^{L-1}s^2\le L^2(L-1)/3$,

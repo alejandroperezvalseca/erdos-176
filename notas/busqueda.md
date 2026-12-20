@@ -17,14 +17,14 @@ Con $B$ formada por $P$ y las filas adicionales, minimizamos
 
 [El programa de búsqueda](../computo/buscar.py) usa L-BFGS-B, un cambio lineal de variables y 56 coordenadas inicialmente. Tras una ronda busca ternas firmadas con norma pequeña. Para dos filas con correlación de valor absoluto alto, se eligen sus signos para que la suma $y$ sea corta. La tercera fila se elige maximizando el producto escalar absoluto con $y$, con signo que reduzca la norma. Se añaden hasta 3600 restricciones por ronda. Se conservan las que están cerca de activarse y se pueden añadir coordenadas a $X$.
 
-Para proponer los multiplicadores $w$, se usa $`\|vX\|^2-1`$ en las filas de $P$ y su parte no positiva en las restantes. El gradiente respecto de $X$ es $4 B^t\operatorname{diag}(w)BX$. El valor de la función objetivo o la convergencia numérica por sí solos no deciden la existencia de una coloración.
+Para proponer los multiplicadores $w$, se usa $`\|vX\|^2-1`$ en las filas de $P$ y su parte no positiva en las restantes. El gradiente respecto de $X$ es $4 B^t\mathrm{diag}(w)BX$. El valor de la función objetivo o la convergencia numérica por sí solos no deciden la existencia de una coloración.
 
 ## Corregir y redondear
 
 El [reajuste](../computo/ajustar.py) usa la reflexión $J$ del intervalo. La matriz
 
 ```math
-H=\tfrac12\left(B^t\operatorname{diag}(w)B+J^tB^t\operatorname{diag}(w)BJ\right)
+H=\tfrac12\left(B^t\mathrm{diag}(w)B+J^tB^t\mathrm{diag}(w)BJ\right)
 ```
 
 tiene la misma cota superior $s=\sum w$ sobre una coloración válida. Escribamos $M=P^tP+6I$, $c=3460+6\cdot344=5524$. Se tendría $x^tMx=c$. La matriz $H$ se puede modificar a $H-\alpha M$, con cota superior $s-\alpha c$. Basta hallar

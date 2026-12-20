@@ -25,7 +25,7 @@ By the [even case](goss.md#even-lengths) we may assume that $k$ is odd. Write $p
 Let $B$ be the sum of the squares of all $p$-term progression sums. By [stability](stability.md#4-a-sum-of-squares) and the [choice of opposite signs](large.md#1-opposite-halves), there is a sign function $w$ on the residues modulo $p$ with $w_{b+h}=-w_b$ such that
 
 ```math
-D=\#\{0\le x<pq:f(x)\ne w_x\},\qquad qD\le B+2p,
+D=\#\{0\le x < pq:f(x)\ne w_x\},\qquad qD\le B+2p,
 \qquad B\le k^2\left(\frac{16}3(L-1)+\frac qL\right). \qquad (1)
 ```
 

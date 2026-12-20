@@ -21,7 +21,7 @@ donde los pares son enteros positivos con $a+qd<n$. Para $0\le i<j\le q$, sean
 
 ```math
 G_{ij}=T(n)+2\sum_{a,d}w_q(a,d)f(a+id)f(a+jd),\qquad
-S=\sum_{i<j}G_{ij}.
+S=\sum_{i < j}G_{ij}.
 ```
 
 Por el [lema de pares](cotas.md) cada $G_{ij}$ es no negativo. Si se evita el umbral, cada suma de $k$ términos tiene cuadrado a lo sumo uno. Desarrollando y usando la cota por trapecios $4qW_q\ge(n-1/n-2q)T(n)$ se obtiene

@@ -143,7 +143,7 @@ With $z=(t-q)_+$ we have
 
 For $t<q$ this follows from $U(t)\ge0$ and $F(t)\le5tU(t)$. For $t\ge q$ the inequality is strict. After substituting $`t=z+q,\ n=t+A,\ q=2+R`$, the difference is a polynomial of degree at most six in $A,z,R$ with nonnegative coefficients in the binomial basis and positive constant term. This is the last check below.
 
-Sum (4) along $n,(n-q)_+,(n-2q)_+,\ldots$ down to zero. The first step is strict because $n\ge q$. The right side telescopes to $F(n)=5nU(n)$. Division by 30 proves (2).
+Sum (4) along $`n,(n-q)_+,(n-2q)_+,\ldots`$ down to zero. The first step is strict because $n\ge q$. The right side telescopes to $F(n)=5nU(n)$. Division by 30 proves (2).
 
 ## 5. Checking the algebra with integers
 

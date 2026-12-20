@@ -18,7 +18,7 @@ In the grid heuristic following his conjecture, Goss arranges the signs into a s
 Assume $k$ is odd. As before put $p=k+1=2h$, $q=k-1$. Suppose $f(0),\ldots,f(pq)$ are signs and every $k$-term progression has sum $\pm1$. Write
 
 ```math
-F_{ij}=f(ki+j),\qquad g_i=F_{ii}=f(pi),\qquad 0\le i,j<k.
+F_{ij}=f(ki+j),\qquad g_i=F_{ii}=f(pi),\qquad 0\le i,j < k.
 ```
 
 For $i\ne j$ put $d=i-j$ and $x_t=f(pj+td)$. Signed steps are allowed by reversal. Then

@@ -102,10 +102,10 @@ Use $4|T|=T^2+4-(|T|-2)^2$. At least $s$ window sums are odd. For $s\ge4$ there 
 Put $t=k-d$. For a fixed $d$ between 1 and $k$, the starts in (1) run from 0 to $4k-1+(k-1)t$. For each start $a$ the slots
 
 ```math
-I(a,d)=\{0\le i<k:0\le a-ti<4k\}
+I(a,d)=\{0\le i < k:0\le a-ti<4k\}
 ```
 
-form a nonempty interval of integers. Apply (4) to the string $z=(f(a+id))_{i\in I(a,d)}$. Its contribution to (1) is $S(a,d)X\le|X|$. Write $R_g$ for the sum of the $C_g$ over all these strings and $D_*$ for the sum of $D$. The total length is $4k^3$ by the original indexing. The number of strings is
+form a nonempty interval of integers. Apply (4) to the string $`z=(f(a+id))_{i\in I(a,d)}`$. Its contribution to (1) is $S(a,d)X\le|X|$. Write $R_g$ for the sum of the $C_g$ over all these strings and $`D_*`$ for the sum of $D$. The total length is $4k^3$ by the original indexing. The number of strings is
 
 ```math
 P=\sum_{d=1}^k\big(4k+(k-1)(k-d)\big)=4k^2+\frac{k(k-1)^2}{2}.

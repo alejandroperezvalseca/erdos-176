@@ -13,7 +13,7 @@ Para $m\ge2$ pongamos $q=2^m$ y $k=q-1$. Entonces
 Definimos una sucesión de periodo $q$ mediante un bloque de $q/2$ signos positivos y otro de $q/2$ negativos. Usamos sus primeros $k^2-1=(k-1)q$ términos. En cualquier progresión de $k$ posiciones dentro de ese intervalo el paso $d$ cumple
 
 ```math
-1+(k-1)d\le(k-1)q,\qquad 1\le d<q.
+1+(k-1)d\le(k-1)q,\qquad 1\le d < q.
 ```
 
 Basta mostrar que en la sucesión periódica infinita la suma de **$q$ términos** de paso $d$ siempre es cero. Escribamos $d=2^s u$ con $u$ impar y $s<m$. Dividimos los $q$ términos en $2^s$ bloques de $2^{m-s}$ términos. En cada bloque emparejamos su primera mitad con la segunda. Las posiciones emparejadas difieren en
