@@ -12,7 +12,7 @@ $$
 s c+2m_s-6\le1.
 $$
 
-Basta prohibir cada conjunto de $\lfloor(7-sc)/2\rfloor+1$ posiciones de signo $s$, eliminando cláusulas duplicadas. El [generador](../computo/certificar.py) usa esta codificación. Glucose produjo pruebas DRAT de insatisfacibilidad y drat-trim aceptó las 4816. Por tanto **una coloración válida de longitud 344 tendría que variar en al menos siete columnas**. Las restantes familias no entran en este cálculo.
+Basta prohibir cada conjunto de $\lfloor(7-sc)/2\rfloor+1$ posiciones de signo $s$, eliminando cláusulas duplicadas. El [generador](../computo/certificar.py) usa esta codificación. Glucose produjo pruebas DRAT de insatisfacibilidad y drat-trim aceptó las 4816. Por tanto **una coloración válida de longitud 344 tendría que variar en al menos siete columnas**. Este cálculo parcial precede al [certificado para 344](certificado.md), que cubre todas las coloraciones sin limitar el número de columnas variables.
 
 ## Reproducción
 

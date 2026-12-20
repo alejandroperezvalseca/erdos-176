@@ -69,7 +69,7 @@ cd formal
 lake build Erdos176.Nineteen
 ```
 
-El cálculo de las sumas del ejemplo y la comprobación del margen concreto se hacen con `native_decide`. La salida de `#print axioms` registra `Lean.ofReduceBool` y `Lean.trustCompiler` además de los tres axiomas habituales. La prueba general de suficiencia usa solo `propext`, `Classical.choice` y `Quot.sound`. Para forzar que se vuelva a leer el archivo tras modificarlo, se puede actualizar la fecha del módulo con `touch Erdos176/Nineteen.lean` y volver a compilar desde un directorio de compilación limpio.
+El cálculo de las sumas del ejemplo y la comprobación del margen concreto se hacen con `native_decide`. La salida de `#print axioms` registra `Lean.ofReduceBool` y `Lean.trustCompiler` además de los tres axiomas habituales. La prueba general de suficiencia usa solo `propext`, `Classical.choice` y `Quot.sound`. Si se modifica el archivo de pesos, se recomienda comprobarlo desde una copia limpia del proyecto. Así el compilador vuelve a leer los datos y se descarta la reutilización de resultados anteriores.
 
 ### Segunda prueba de la cota superior
 

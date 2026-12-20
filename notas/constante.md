@@ -1,6 +1,6 @@
 # Una constante inferior a dos para el umbral 2
 
-**Demostración escrita, pendiente de revisión independiente.** Ponemos $C=39/20$. Para todo entero $k\ge 2$, con $q=k-1$, se obtiene
+**Resultado verificado en Lean, pendiente de revisión externa.** Ponemos $C=39/20$. Para todo entero $k\ge 2$, con $q=k-1$, se obtiene
 
 $$
 \boxed{N(k,2)\le \lceil C q^2\rceil+6q+1.}
@@ -153,7 +153,7 @@ $$
 
 La parte positiva está justificada por la no negatividad original de cada $S_d$.
 
-## 4. Contradicción con el primer momento ponderado de los cuadrados
+## 4. Comparación de las dos cotas
 
 $F$ es decreciente en $[0,2/3]$ y $F(0)=C$. Para $y$ de ese intervalo y $t=\lfloor qy\rfloor/q$,
 
@@ -177,3 +177,41 @@ $$
 $$
 
 Son incompatibles, pues $22081/157950>177957/1280000$ y $28\cdot177957/1280000>2$. Esto prueba la cota anunciada.
+
+## 5. Versión entera de la demostración en Lean
+
+El [teorema final](../formal/Erdos176.lean) se llama `threshold_two_improved`. Sus únicas hipótesis sobre los signos se refieren a los índices de $1$ a $\lceil 39q^2/20\rceil+6q+1$. La formalización reemplaza las dos integraciones por sumas de polinomios. No requiere evaluar certificados por ordenador.
+
+La [cota superior](../formal/Erdos176/Boost/Budget.lean) usa $4qW_q\ge(n-1-2q)T(n)$ y da
+
+$$
+80 S\le(q^2-40q-20)T(n).
+$$
+
+Esto excluye inmediatamente $q<40$. Para $q\ge40$ se usa $20n\le q(39q+156)$ para obtener
+
+$$
+3\,840\,000\,S\le q(q-40)\big(q(39q+156)\big)^3.
+$$
+
+En la otra dirección, la [suma de un prefijo de coeficientes](../formal/Erdos176/Boost/Prefix.lean) prueba el [lema de cobertura](../formal/Erdos176/Boost/Cover.lean). La [reordenación de las sumas](../formal/Erdos176/Boost/Reindex.lean) garantiza que no se cuenta dos veces un mismo término. El [segundo momento con peso triangular](../formal/Erdos176/Boost/Triangles.lean) y la [suma exacta del peso](../formal/Erdos176/Boost/Total.lean) permiten sustituir (5) por la [desigualdad entera](../formal/Erdos176/Boost/Estimate.lean)
+
+$$
+7020 S_d\ge q^3 d\, P(q,d),\qquad
+P(q,d)=1521q^3-2301q^2d-285qd^2+468d^3-2340q^2.
+$$
+
+Aquí $P(q,d)/(780q^3)=F(d/q)-(d/q)^2/780-3/q$. Esta pequeña pérdida permite trabajar directamente con los redondeos. La [suma final](../formal/Erdos176/Boost/Aggregate.lean) telescopa los términos $60dP(q,d)$ y distingue los tres residuos de $q$ módulo 3 para evaluar el extremo $\lfloor 2q/3\rfloor$. Resulta
+
+$$
+14\,040\, S \ge q^3(217q^5-4000q^4).
+$$
+
+Al eliminar $S$ entre ambas desigualdades, la cota inferior excede la superior. Tras multiplicar en cruz, la diferencia es
+
+$$
+q^4\big(441240q^4+7959485280q^3+359786344320q^2+
+1545748738560q+2132067225600\big)>0.
+$$
+
+Así se obtiene la misma contradicción para todo $k\ge2$.

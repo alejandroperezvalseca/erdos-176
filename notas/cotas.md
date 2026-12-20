@@ -131,7 +131,7 @@ $$
 p(p-1)+2\le N(p,2)\le 2p^2-3.
 $$
 
-Por tanto el orden cuadrático es óptimo en los primos impares. La [prueba para 19](certificado.md) alcanza la cota inferior en ese caso. La [versión con un segundo momento adicional](constante.md) mejora el coeficiente principal para $k$ grande. Queda sin establecer la igualdad con la cota inferior para todos los primos $p\ge11$.
+Por tanto el orden cuadrático es óptimo en los primos impares. Las pruebas para [19](certificado.md) y [23](veintitres.md) alcanzan la cota inferior en esos dos casos. La [versión con un segundo momento adicional](constante.md) mejora el coeficiente principal para $k$ grande. Queda sin establecer la igualdad con la cota inferior para todos los primos $p\ge11$.
 
 ## Antecedentes consultados
 
