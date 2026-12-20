@@ -78,6 +78,25 @@ lake build
 
 The standalone proof depends only on propext and Quot.sound. The general Mersenne proof and the [classification of finite words with short periods](formal/Erdos176/Period/Finite.lean) use standard mathlib axioms. The exact thresholds and minimality additionally rely on native_decide and hence on the Lean compiler. The build reports the axioms. The numerical search proposes weights only.
 
+## Goss's conjecture
+
+The [explicit quadratic test](notas/goss.md) works through $k=63$ by [integer verification](pruebas/goss.cpp), giving **$N(63,2)=3969$** together with the lower construction. Run the program on the odd lengths and compare its output with the [recorded pivots](resultados/goss.txt).
+
+~~~sh
+mkdir -p tmp
+g++ -O3 -march=native -std=c++17 pruebas/goss.cpp -o tmp/check-goss
+tmp/check-goss 3 63
+~~~
+
+For odd $k\ge11$, set $n=k^2$, $h=(k+1)/2$ and $S(a,d)=\sum_{j=0}^{k-1}x_{a+jd}$ with indices from zero. It suffices to show
+
+$$
+2\sum_{d=1}^{k}\sum_{a=0}^{n-1-(k-1)d} S(a,d)^2 + (k-3) S(0,k+1)^2
+\ \ge\ \sum_{i=0}^{n-1} \left(\min(i+1,k-1,n-i)+k\,\mathbf{1}_{h\mid i}\right)x_i^2.
+$$
+
+Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Proving this matrix inequality uniformly remains open here.
+
 ## Scope and attribution
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.

@@ -38,6 +38,10 @@ En cada fila se comprueba un ejemplo en $N-1$ posiciones y la imposibilidad en $
 
 El [teorema de minimalidad](formal/Erdos176/Initial.lean) considera el conjunto de primos $p\ge11$ en los que falla la fórmula. El resultado depende de las cotas superiores de los seis primos anteriores y de la construcción en 960. El valor exacto de 31 se demuestra aparte.
 
+## Conjetura de Goss
+
+La [cota propuesta por Goss](https://zenodo.org/records/21430486) es $N(k,2)\le k^2$ para todo $k\ge2$. La [reducción a una desigualdad explícita](notas/goss.md) incluye el caso par y una misma fórmula de pesos para todos los impares desde 11. El [verificador entero](pruebas/goss.cpp) da una [comprobación finita](resultados/goss.txt) hasta $k=63$. Junto con la construcción de Mersenne se obtiene **$N(63,2)=3969$**. Queda por demostrar la desigualdad para todos los impares desde 11.
+
 ## Cómo revisarlo
 
 La [refutación autónoma](pruebas/Contraejemplo31.lean) se comprueba copiando solo ese archivo y usando Lean 4.28.0. No necesita mathlib ni archivos de pesos. Su informe de axiomas contiene solo `propext` y `Quot.sound`.
