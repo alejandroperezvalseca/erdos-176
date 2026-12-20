@@ -46,3 +46,5 @@ tmp/entorno/bin/python computo/ajustar.py tmp/base29.npz tmp/ajuste29.npz
 tmp/entorno/bin/python computo/extraer.py tmp/ajuste29.npz tmp/cota29.txt
 cmp tmp/cota29.txt resultados/cota29paridad.txt
 ~~~
+
+La segunda ejecución de la búsqueda reprodujo el archivo byte por byte. El [verificador breve en C++](../pruebas/primos.cpp) vuelve a comprobar las dos desigualdades junto con los otros seis casos.
