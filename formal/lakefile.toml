@@ -7,6 +7,7 @@ name = "Erdos176"
 
 [[lean_lib]]
 name = "GramArithmetic"
+globs = ["GramArithmetic", "GramArithmetic.Steps"]
 precompileModules = true
 
 [[require]]
