@@ -27,7 +27,7 @@ After the article was written we formalized the [matrix criterion in Sections 3 
 
 The [executable Lean proof](../notes/goss.md#running-the-proof-in-lean) independently reconstructs the factors. It extends the consecutive range in Lean [through 39](../formal/Erdos176/Goss/Extended.lean). A [separate computation at 63](../formal/Erdos176/Goss/SixtyThree.lean) yields the exact threshold 3969. The [integer bounds](../formal/Erdos176/Goss/Bounded.lean) apply in any order of accumulation.
 
-A [second projection in Lean](../notes/interior.md) now covers all $k\ge1389$ and all $k\equiv3\pmod4$ from 894. It proves $N(1023,2)=1\,046\,529$ with the standard mathlib axioms. The finite inputs for the article are unchanged.
+The [alternating sum](../notes/twist.md) and the [interior projection](../notes/interior.md) now cover all $k\ge1006$ and all $k\equiv3\pmod4$ from 894 in Lean. Lean proves $N(1023,2)=1\,046\,529$ with the standard mathlib axioms. The finite inputs for the article are unchanged.
 
 ## Build the PDF
 

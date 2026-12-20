@@ -8,7 +8,7 @@ Alejandro Perez-Valseca · [Lean proof](../formal/Erdos176/Interior/Cutoff.lean)
 N(2^m-1,2)=(2^m-1)^2\quad(m\ge10),\qquad N(1023,2)=1\,046\,529 .
 ```
 
-The [computer-assisted proof](square.md) already gives the same conclusions at every length. This argument extends the range proved in Lean using only `propext`, `Classical.choice` and `Quot.sound`. It uses one diagonal and a projection onto the sum of the [centered tests](center.md). We improve the variance estimate by repeating the [first grid test](grid.md#2-selecting-the-positions-to-check) on the rows retained in each strip.
+The [computer-assisted proof](square.md) already gives the same conclusions at every length. The [alternating sum calculation](twist.md) further reduces the cutoff for $k\equiv1\pmod4$ to 1006. This argument extends the range proved in Lean using only `propext`, `Classical.choice` and `Quot.sound`. It uses one diagonal and a projection onto the sum of the [centered tests](center.md). We improve the variance estimate by repeating the [first grid test](grid.md#2-selecting-the-positions-to-check) on the rows retained in each strip.
 
 ## 1. Restricting the grid
 

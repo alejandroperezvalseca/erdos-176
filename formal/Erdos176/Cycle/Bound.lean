@@ -1,4 +1,4 @@
-import Erdos176.Interior.Cutoff
+import Erdos176.Interior.Threshold
 import Erdos176.Cap.Bound
 import Erdos176.Stability.Bound
 import Erdos176.Mersenne
@@ -6,13 +6,13 @@ import Erdos176.Mersenne
 /-! Goss's conjecture for all sufficiently large lengths. -/
 namespace Erdos176
 
-theorem goss_one_mod_four (k : ℕ) (hk : 1389 ≤ k) (hm : k%4=1) : ForcesTwo (k^2) k :=
-  Stability.from_impossible (fun _ safe => Interior.one safe hk hm)
+theorem goss_one_mod_four (k : ℕ) (hk : 1006 ≤ k) (hm : k%4=1) : ForcesTwo (k^2) k :=
+  Stability.from_impossible (fun _ safe => Interior.one_improved safe hk hm)
 
 theorem goss_three_mod_four (k : ℕ) (hk : 894 ≤ k) (hm : k%4=3) : ForcesTwo (k^2) k :=
   Stability.from_impossible (fun _ safe => Interior.three safe hk hm)
 
-theorem goss_large (k : ℕ) (hk : 1389 ≤ k) : ForcesTwo (k^2) k := by
+theorem goss_large (k : ℕ) (hk : 1006 ≤ k) : ForcesTwo (k^2) k := by
   by_cases he : k%2=0
   · exact Goss.even_case k (by omega) he
   by_cases hm : k%4=1

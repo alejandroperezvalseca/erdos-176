@@ -58,14 +58,14 @@ def coefficients(f, K):
     return A, B, C
 
 
-def projection(K, a, b, d, z, M, L):
+def projection(K, a, b, d, z, M, L, r=1):
     require(4*(2*(M-1)+2) <= K+1 and 2*L <= K+1)
     for j in range(M):
         require(9*K+6*z-168*j >= 0)
         coefficients(lambda k: 128*(k+1)*(k-1-2*j)-(11*k+8+z-12*j)**2, K)
 
     def difference(k):
-        lower = sum((9*k+6*z-168*j)*(k-a-b*j) for j in range(M))
+        lower = sum((9*k+6*z-168*j)*(r*k-a-b*j) for j in range(M))
         return 3*L*lower-128*d*k*(16*L*(L-1)+3*(k-1))
 
     return coefficients(difference, K)

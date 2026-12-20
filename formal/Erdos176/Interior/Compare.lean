@@ -9,7 +9,7 @@ open Finset Four Stability Cycle Grid Cap Center
 variable {k h j : ℕ} {f : ℕ → ℤ} {w : ZMod (k+1) → ℤ}
 set_option maxHeartbeats 650000
 
-variable {M L : ℕ} {a b d z : ℤ}
+variable {M L : ℕ} {r a b d z : ℤ}
 
 lemma floor_sum (safe : Safe (k^2) k f) (hk : 1 ≤ k) (hm : 2*M ≤ k+1)
     (w : ℕ → ℤ)
@@ -49,17 +49,17 @@ lemma slot_bounds (hm : 2*M ≤ k+1)
     (show (0:ℤ) ≤ 8*k+24*(8+z)-256-144*j by omega)
   linarith only [ht,hz]
 
-def polynomial (k M : ℕ) (a b z : ℤ) :=
-  (M:ℤ)*(9*k+6*z)*(k-a) -
-  ((9*k+6*z)*b+168*(k-a))*(∑ j ∈ range M, (j:ℤ)) +
+def polynomial (k M : ℕ) (r a b z : ℤ) :=
+  (M:ℤ)*(9*k+6*z)*(r*k-a) -
+  ((9*k+6*z)*b+168*(r*k-a))*(∑ j ∈ range M, (j:ℤ)) +
   168*b*(∑ j ∈ range M, (j:ℤ)^2)
 
-lemma expand (k M : ℕ) (a b z : ℤ) :
-    (∑ j ∈ range M, (6*(3*(k:ℤ)+z-28*j)-9*k)*(((k:ℤ)-a-b*j)*k^2)) =
-    polynomial k M a b z * k^2 := by
+lemma expand (k M : ℕ) (r a b z : ℤ) :
+    (∑ j ∈ range M, (6*(3*(k:ℤ)+z-28*j)-9*k)*((r*(k:ℤ)-a-b*j)*k^2)) =
+    polynomial k M r a b z * k^2 := by
   have he (j : ℕ) :
-      (6*(3*(k:ℤ)+z-28*j)-9*k)*(((k:ℤ)-a-b*j)*k^2) =
-      ((9*k+6*z)*(k-a)-((9*k+6*z)*b+168*(k-a))*j+168*b*(j:ℤ)^2)*k^2 := by ring
+      (6*(3*(k:ℤ)+z-28*j)-9*k)*((r*(k:ℤ)-a-b*j)*k^2) =
+      ((9*k+6*z)*(r*k-a)-((9*k+6*z)*b+168*(r*k-a))*j+168*b*(j:ℤ)^2)*k^2 := by ring
   simp_rw [he]
   rw [← sum_mul,sum_add_distrib,sum_sub_distrib,sum_const,card_range,nsmul_eq_mul,
     ← mul_sum,← mul_sum,polynomial]
@@ -70,8 +70,8 @@ theorem impossible (safe : Safe (k^2) k f) (hk : 1 ≤ k) (hm : 2*M ≤ k+1)
     (hz : 22*(k:ℤ)*(8+z)+(8+z)^2+128 ≤ 7*(k:ℤ)^2)
     (hx : 144*(M:ℤ)+256 ≤ 8*k+24*(8+z))
     (hf : 168*(M:ℤ) ≤ 9*k+6*z)
-    (hv : ∀ j<M, ((k:ℤ)-a-b*j)*k^2 ≤ d*variance k j f)
-    (hc : 128*d*k*(16*L*(L-1:ℤ)+3*(k-1:ℤ)) < 3*L*polynomial k M a b z) : False := by
+    (hv : ∀ j<M, (r*(k:ℤ)-a-b*j)*k^2 ≤ d*variance k j f)
+    (hc : 128*d*k*(16*L*(L-1:ℤ)+3*(k-1:ℤ)) < 3*L*polynomial k M r a b z) : False := by
   let w (j : ℕ) := 3*(k:ℤ)+z-28*j
   have hp := variable_projection safe hk hm w (slot_bounds hm hz hx)
   have hq := sum_le_sum (s:=range M) (fun j hj =>
