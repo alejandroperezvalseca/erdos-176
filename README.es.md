@@ -8,6 +8,8 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
 
+El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss $N(k,2)\le k^2$ cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
+
 ## 31 es la primera excepción a la fórmula para primos desde 11
 
 La [conjetura del foro](https://www.erdosproblems.com/forum/thread/176#post-8414) predice $N(p,2)=p(p-1)+2$ para todo primo $p\ge11$. Para $p=31$ predice 932 y **el valor exacto es 961**.

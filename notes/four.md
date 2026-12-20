@@ -17,6 +17,8 @@ $$
 \lim_{\substack{p\to\infty\\p\ {\rm prime}}}\frac{N(p,2)}{p^2}=1.
 $$
 
+The [subsequent stability theorem](stability.md) reduces the error term to $O(\sqrt k)$ and removes it for a set of odd lengths of relative density one.
+
 ## 1. The four signs
 
 Write $k=2m+1\ge33$, $h=m+1$, $p=k+1=2h$, $q=k-1$ and $N=k^2+m$. Suppose $f(0),\ldots,f(N-1)$ are signs and every valid $k$-term progression with positive step has sum of absolute value at most one.

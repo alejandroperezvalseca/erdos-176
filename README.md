@@ -2,13 +2,15 @@
 
 Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs](formal/Erdos176.lean) · [Español](README.es.md)
 
-**An asymptotically sharp bound, verified in Lean.** For every $k\ge2$ the [pair-counting argument](notes/four.md) gives
+**A square-root error term.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
 $$
-\boxed{N(k,2)\le k^2+\lfloor k/2\rfloor.}
+\boxed{N(k,2)\le k^2+\min\{\lfloor k/2\rfloor,\lfloor5\sqrt k\rfloor\}.}
 $$
 
-The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. [Lean checks the full theorem](formal/Erdos176/Four/Bound.lean). The argument for odd $k\ge33$ uses just four signs at a time and three partitions into residue classes.
+**Goss's bound holds at density one.** We prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. This covers a set of relative density one even among odd lengths. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
+
+The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. [Lean verifies the bound with error $\lfloor k/2\rfloor$](formal/Erdos176/Four/Bound.lean). The [indexing checks](pruebas/stability.py) accompany the square-root argument.
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
 
@@ -51,6 +53,7 @@ The following commands run from the root of the repository. The Python example n
 
 ~~~sh
 python3 pruebas/mersenne.py
+python3 pruebas/stability.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
 mkdir -p tmp
