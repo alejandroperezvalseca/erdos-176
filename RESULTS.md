@@ -1,6 +1,6 @@
 # Discrepancy on fixed-length progressions, sharp leading term and exact thresholds
 
-Alejandro Perez-Valseca · 20 December 2026 · [Versión en español](README.es.md)
+Alejandro Perez-Valseca · 20 December 2026 · [Paper (PDF)](output/pdf/goss-square-bound.pdf) · [Source and section guide](paper/README.md) · [Versión en español](README.es.md)
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
@@ -44,7 +44,7 @@ The [standalone Lean file](pruebas/Contraejemplo31.lean) checks the refutation u
 | 29 | 814 | 814 | [weights](resultados/cota29paridad.txt) | [exact29](formal/Erdos176/Initial.lean) |
 | 31 | 932 | 961 | [weights](resultados/cota31.txt) | [exact31](formal/Erdos176/ThirtyOne.lean) |
 
-For the first six rows the [known prime lower bound](formal/Erdos176/PrimeLower.lean) gives a colouring on $p(p-1)+1$ points. In the $p$ columns modulo $p$, alternate signs in the unique column of length $p$ and assign equal numbers of constant plus and constant minus columns to the rest. A step smaller than $p$ visits every column. Step $p$ fits only in the long column. Larger steps do not fit. For 31 use the construction above. The theorem [first_counterexample](formal/Erdos176/Initial.lean) combines the six earlier thresholds with the counterexample at 31.
+For the first six rows the [known prime lower bound](formal/Erdos176/PrimeLower.lean) gives a colouring on $p(p-1)+1$ points. In the $p$ columns modulo $p$, alternate signs in the unique column of length $p$ and assign equal numbers of constant plus and constant minus columns to the rest. A step smaller than $p$ visits every column. Step $p$ fits only in the long column. Larger steps do not fit. Consequently $p(p-1)+2\le N(p,2)\le p^2$ for all odd primes, so $N(p,2)/p^2$ tends to one along the primes. For 31 use the construction above. The theorem [first_counterexample](formal/Erdos176/Initial.lean) combines the six earlier thresholds with the counterexample at 31.
 
 The values for 11, 13 and 17 were already reported by [T. Alexander Lystad](https://zenodo.org/records/21840279) and [Leo Y. Zhang](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). The lower witness for 19 and an earlier SAT approach are documented in [Yotam Manor's project](https://github.com/yotammanor/erdos-176-n19). See also [OEIS A398541](https://oeis.org/A398541).
 

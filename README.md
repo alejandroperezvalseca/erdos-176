@@ -8,7 +8,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 \boxed{N(k,2)\le k^2\quad(k\ge2),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
 ```
 
-[Read the proof](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
+[Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
 
 **An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 

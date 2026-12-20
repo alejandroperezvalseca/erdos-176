@@ -1,6 +1,6 @@
 # Erdős 176 · Discrepancia de progresiones de longitud fija
 
-**[English summary, proofs and verification](RESULTS.md)** · [Enunciado de Erdős y Graham](https://www.erdosproblems.com/176) · [Refutación autónoma en Lean](pruebas/Contraejemplo31.lean)
+**[Artículo completo en inglés (PDF)](output/pdf/goss-square-bound.pdf)** · [English summary and proofs](RESULTS.md) · [Enunciado de Erdős y Graham](https://www.erdosproblems.com/176) · [Refutación autónoma en Lean](pruebas/Contraejemplo31.lean)
 
 Investigación de Alejandro Perez-Valseca con OpenAI Codex. Codex desarrolló las demostraciones, el código, las formalizaciones y el texto bajo la dirección del autor.
 

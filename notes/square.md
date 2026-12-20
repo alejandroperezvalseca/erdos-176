@@ -1,6 +1,6 @@
 # The square bound for discrepancy two
 
-Alejandro Perez-Valseca · 20 December 2026 · [Finite proof program](../pruebas/square.py) · [Second calculation](../pruebas/square_audit.py)
+Alejandro Perez-Valseca · 20 December 2026 · [Full paper (PDF)](../output/pdf/goss-square-bound.pdf) · [Finite proof program](../pruebas/square.py) · [Second calculation](../pruebas/square_audit.py)
 
 **Theorem (Goss's conjecture).** For every integer $k\ge2$ and every choice of $k^2$ signs, some arithmetic progression of $k$ terms with positive common difference has absolute sum at least two. Equivalently,
 

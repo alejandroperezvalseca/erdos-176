@@ -1,0 +1,34 @@
+# The square bound for fixed-length progression discrepancy
+
+Alejandro Perez-Valseca · 20 December 2026 · [Read the paper](../output/pdf/goss-square-bound.pdf) · [Typesetting source](square.typ)
+
+The article proves $N(k,2)\le k^2$ for all $k\ge2$ and derives equality at $k=2^m-1$ from the earlier stripe construction. It includes the mathematical estimates, the finite inequalities and the instructions to rerun them. Each section starts on its numbered page. The bookmarks follow the same numbering.
+
+| Sections | Argument |
+|---|---|
+| 1–2 | Statement, consequences, relation to earlier work and the even case |
+| 3–4 | Positive definiteness of the two reflection blocks at 101 odd lengths |
+| 5–11 | Lower bounds on the number of opposite signs in columns |
+| 12–17 | An upper estimate using complementary steps and four slots |
+| 18–23 | A lower estimate from the two orientations of each progression |
+| 24 | Uniform estimates for the infinite range |
+| 25–27 | Integer comparisons for 860 lengths and the remaining eight |
+| 28–29 | Reproduction, scope of formal verification and references |
+
+## Check the theorem
+
+The programs used for the article are fixed at [revision `c392adf`](https://github.com/alejandroperezvalseca/erdos-176/tree/c392adf0a5fd9b73457bb6b19280173718902420). The [reproduction guide](../notes/square.md#5-reproduction) gives both the portable and the AVX2 commands. Only the run with `--matrix` rebuilds the two matrices at every required length. The shorter default run checks the format and coverage of the pivot table and recomputes the 868 comparisons.
+
+The [Lean modules](../formal/Erdos176.lean) include alternative proofs for every even length, every length from 2 through 31 and every length from 1940 onwards. The intermediate odd lengths rely on the written arguments and the integer calculations.
+
+## Build the PDF
+
+Use Python 3.11 or later from the repository root. The following dependencies are for typesetting only.
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r paper/requirements.txt
+.venv/bin/python paper/build.py
+~~~
+
+[The build script](build.py) compiles the article with the embedded Typst fonts, verifies the section breaks, adds running heads and page numbers, and retains the outline and source links. It writes `output/pdf/goss-square-bound.pdf`. The optional `--body` flag writes the typeset body to `tmp/pdfs/body.pdf` for inspection.
