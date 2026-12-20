@@ -2,7 +2,7 @@
 
 **Resultado.** En toda sucesión de 344 signos hay una progresión aritmética de 19 términos y paso positivo cuya suma tiene valor absoluto al menos tres. Existe una sucesión de 343 signos en la que todas las sumas correspondientes tienen valor absoluto uno. La paridad hace equivalentes los umbrales dos y tres para esta longitud impar.
 
-Esta nota demuestra un valor concreto del [problema 176](https://www.erdosproblems.com/176). El ejemplo inferior se basa en una construcción conocida para primos. La parte que exige un certificado nuevo en esta investigación es la imposibilidad en 344. Queda por comprobar la prioridad y obtener revisión externa.
+Esta nota demuestra un valor concreto del [problema 176](https://www.erdosproblems.com/176). El ejemplo inferior se basa en una construcción conocida para primos. La parte que exige un certificado nuevo en esta investigación es la imposibilidad en 344.
 
 ## 1. Ejemplo en 343
 

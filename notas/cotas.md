@@ -1,6 +1,6 @@
 # Dos cotas para el problema 176 de Erdős
 
-Versión de trabajo, 20 de diciembre de 2026. Argumento matemático independiente de las búsquedas SAT. Falta revisión externa y no se reivindica prioridad.
+Versión de trabajo, 20 de diciembre de 2026. Argumento matemático independiente de las búsquedas SAT.
 
 **Antecedente directo.** La [nota del 4 de diciembre de 2026 de 73is37backwards](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) ya contiene el mismo peso, el lema (2) y el segundo momento (3). Su demostración usa intersecciones de rectángulos. La descomposición por intervalos de esta nota permite además controlar las correlaciones por arriba, como se hace en [la prueba con varios desplazamientos](multiescala.md). El antecedente da $2k^2+2k-4$ para el umbral dos con $k$ impar y orden cúbico para la raíz exacta. La [cota cuadrática en Lean de thpvz1437](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy) para una fracción fija de la raíz también es relevante. El límite en el que esa fracción llega a uno exige una estimación adicional.
 

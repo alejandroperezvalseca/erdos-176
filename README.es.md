@@ -2,7 +2,7 @@
 
 **[English summary, proofs and verification](RESULTS.md)** · [Enunciado de Erdős y Graham](https://www.erdosproblems.com/176) · [Refutación autónoma en Lean](pruebas/Contraejemplo31.lean)
 
-Investigación de Alejandro Perez-Valseca con OpenAI Codex. Codex desarrolló las demostraciones, el código, las formalizaciones y el texto bajo la dirección del autor. Los resultados se ofrecen para comprobación externa. No se reivindica prioridad ni una solución completa del problema 176.
+Investigación de Alejandro Perez-Valseca con OpenAI Codex. Codex desarrolló las demostraciones, el código, las formalizaciones y el texto bajo la dirección del autor.
 
 Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a contener una progresión aritmética de $k$ posiciones y paso entero positivo cuya suma tiene valor absoluto al menos $\ell$.
 
@@ -88,7 +88,7 @@ Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](
 
 La [nota de Gram del 4 de diciembre de 2026](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) es el antecedente directo del [segundo momento ponderado](notas/cotas.md). Da orden cúbico en la raíz exacta y cuadrático por debajo de una fracción fija de la raíz. El [proyecto de Yotam Manor](https://github.com/yotammanor/erdos-176-n19) documenta la dificultad de cerrar la cota superior para 19 por SAT.
 
-Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records/21840279) y [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). Aquí se han vuelto a certificar para comprobar la minimalidad. La prioridad de las mejoras y de los demás cálculos exactos requiere contraste externo. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
+Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records/21840279) y [DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords). Aquí se han vuelto a certificar para comprobar la minimalidad. Sigue sin establecerse una fórmula para todos los primos impares grandes ni la constante óptima de las cotas generales.
 
 ## Verificación formal
 

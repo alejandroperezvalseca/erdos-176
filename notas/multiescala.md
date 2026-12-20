@@ -1,6 +1,6 @@
 # Una mejora logarítmica al comparar varios desplazamientos
 
-**Dos versiones.** La primera usa todas las distancias cortas y da la constante asintótica 8 en papel. La segunda utiliza potencias de dos y da una cota entera [verificada en Lean](../formal/Erdos176.lean). Ambas se apoyan en la identidad de cuadrados del [segundo momento](cotas.md). Falta revisión externa y no se afirma prioridad.
+**Dos versiones.** La primera usa todas las distancias cortas y da la constante asintótica 8 en papel. La segunda utiliza potencias de dos y da una cota entera [verificada en Lean](../formal/Erdos176.lean). Ambas se apoyan en la identidad de cuadrados del [segundo momento](cotas.md).
 
 Para $k\to\infty$ se obtiene
 

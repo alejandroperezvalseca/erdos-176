@@ -36,7 +36,7 @@ La construcción funciona para toda longitud $2^m-1$, sea prima o compuesta. En 
 
 En los [datos de T. Alexander Lystad](https://zenodo.org/records/21840279), los archivos de ejemplos para $(k,N)=(3,8),(7,48),(15,224)$ ya presentan el patrón de dos mitades opuestas, salvo un cambio global de signo. Se comprobó directamente en `code/witnesses/` del paquete ligero v1.3. La prueba anterior explica por qué ese patrón funciona para toda la familia y por qué impide la igualdad conjeturada en el foro.
 
-La [conjetura cuadrática de M. J. Goss, Jr.](https://zenodo.org/records/21430486) propone $N(k,2)\le k^2$ para todo $k\ge2$. Es compatible con lo demostrado aquí. De ser cierta, sería exacta en cada longitud $2^m-1$. El certificado independiente para 961 confirma esta igualdad en 31. Los antecedentes revisados no bastan para asegurar prioridad.
+La [conjetura cuadrática de M. J. Goss, Jr.](https://zenodo.org/records/21430486) propone $N(k,2)\le k^2$ para todo $k\ge2$. Es compatible con lo demostrado aquí. De ser cierta, sería exacta en cada longitud $2^m-1$. El certificado independiente para 961 confirma esta igualdad en 31.
 
 ## Control directo
 

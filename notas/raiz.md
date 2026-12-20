@@ -1,6 +1,6 @@
 # Una mejora para el umbral raíz de k
 
-Demostración en papel, pendiente de revisión independiente. La parte de segundo momento se apoya en [las cotas ponderadas](cotas.md). La sección 3 recoge la variante con constantes enteras que sí está formalizada en Lean.
+La parte de segundo momento se apoya en [las cotas ponderadas](cotas.md). La sección 3 recoge la variante con constantes enteras que sí está formalizada en Lean.
 
 Para $k\ge 2$ resulta
 

@@ -1,6 +1,6 @@
 # Una constante inferior a dos para el umbral 2
 
-**Resultado verificado en Lean, pendiente de revisión externa.** Ponemos $C=39/20$. Para todo entero $k\ge 2$, con $q=k-1$, se obtiene
+**Resultado verificado en Lean.** Ponemos $C=39/20$. Para todo entero $k\ge 2$, con $q=k-1$, se obtiene
 
 $$
 \boxed{N(k,2)\le \lceil C q^2\rceil+6q+1.}

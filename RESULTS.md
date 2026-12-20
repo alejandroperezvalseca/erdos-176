@@ -105,4 +105,4 @@ The [short-period theorem](notas/periodos.md) classifies avoiding words at lengt
 
 The [quadratic upper bound conjectured by M. J. Goss, Jr.](https://zenodo.org/records/21430486) would give $N(k,2)\le k^2$ for every $k\ge2$. The lower bound above shows this would be sharp infinitely often. The [general bounds in this project](README.es.md#cotas-generales) are separate from the prime formula. The original questions on exponential bounds, earlier work and their verification status are discussed [here](README.es.md#qué-estaba-resuelto).
 
-This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts. The results are shared for independent checking. No claim of priority or of a full solution of Erdős problem 176 is made.
+This research was developed under the direction of Alejandro Perez-Valseca. OpenAI Codex developed the mathematical arguments, computations, Lean proofs and drafts.
