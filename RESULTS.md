@@ -99,6 +99,10 @@ $$
 
 Indeed, if a signing avoided discrepancy two, the left side would be $k^3+2k-3$ and the right side $k^3+2k-2$. This gives a gap of exactly one. [Lean checks the implication and handles every even length](formal/Erdos176/Goss/Reduction.lean). It also [handles 3, 5, 7 and 9](formal/Erdos176/Goss/Small.lean). Combining those cases with the prime results and four more native computations gives [a Lean proof through 31](formal/Erdos176/Goss/Initial.lean). Proving this matrix inequality uniformly remains open here.
 
+## An upper bound for all lengths
+
+For $k\ge3$ the [quartic weight argument](notes/quartic.md) gives $N(k,2)\le \lceil9(k^2-1)/5\rceil-1$. The argument uses the [weighted second moment](https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0176/gram_carry_rank.md) with a different weight and a joint positivity lemma for pairs of slots with the same separation. The [algebra check](pruebas/quartic.py) uses the degree bounds and all 588 coefficients of five polynomials in the binomial basis.
+
 ## Scope and attribution
 
 The [short-period theorem](notas/periodos.md) classifies avoiding words at length $k(k-1)+2$ with odd $k\ge7$ and period $T\le2k$. Such a word exists exactly when $k+1$ is a power of two. Then $T=k+1$ and the two halves of the period are opposite. Longer periods require other arguments.

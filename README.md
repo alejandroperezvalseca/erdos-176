@@ -25,12 +25,23 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 Does $N(k,2)\le k^2$ hold for every $k\ge2$? The [quadratic test](notes/goss.md) gives a sufficient condition for all odd lengths from 11 onwards. The [integer checker](pruebas/goss.cpp) verifies the conjecture through $k=127$. Combined with the lower bound above this gives **$N(63,2)=3969$** and **$N(127,2)=16129$**. The case of every even length is [proved in Lean](formal/Erdos176/Goss/Reduction.lean). The [formal finite theorem](formal/Erdos176/Goss/Initial.lean) covers every $2\le k\le31$ and uses native computation. The general odd case remains open here.
 
+## A bound for every length
+
+The [quartic weight argument](notes/quartic.md) gives, for every $k\ge3$,
+
+$$
+N(k,2)\le\left\lceil\frac{9(k^2-1)}5\right\rceil-1.
+$$
+
+The proof groups all pairs of slots with the same separation. This lets us put more weight on progressions with large steps and improves the leading coefficient from $39/20$ to $9/5$. The [short Python check](pruebas/quartic.py) verifies the polynomial identities for arbitrary lengths.
+
 ## Check the results
 
 The following commands run from the root of the repository. The Python example needs Python 3.10 or later. Each C++ checker is self-contained and works with GCC or Clang.
 
 ~~~sh
 python3 pruebas/mersenne.py
+python3 pruebas/quartic.py
 mkdir -p tmp
 g++ -O2 -std=c++17 pruebas/primos.cpp -o tmp/check-primes
 tmp/check-primes

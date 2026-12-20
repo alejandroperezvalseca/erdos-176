@@ -79,7 +79,7 @@ Los verificadores leen los mismos pesos y no necesitan el optimizador. La [búsq
 ## Cotas generales
 
 - **Umbral raíz exacta.** [Ventanas a varias distancias](notas/multiescala.md) da $N(k,\sqrt{k})=O(k^{5/2}/\log k)$. La versión escrita con todas las distancias da la constante asintótica 8. Lean comprueba una fórmula finita con potencias de dos que implica el mismo orden y constante asintótica $64\log 2$. Para $k$ moderado también se puede usar [la cota sin logaritmo](notas/raiz.md).
-- **Umbral dos.** La [segunda aplicación del método de cuadrados](notas/constante.md) da $N(k,2)\le\lceil39(k-1)^2/20\rceil+6(k-1)+1$ para $k\ge2$. Lean comprueba esta fórmula y [la cota complementaria](notas/cotas.md) $2k^2-3$ para $k\ge3$. Conviene tomar el mínimo cuando ambas son aplicables.
+- **Umbral dos.** El [peso de cuarto grado](notes/quartic.md) da $N(k,2)\le\lceil9(k^2-1)/5\rceil-1$ para $k\ge3$. La [comprobación algebraica](pruebas/quartic.py) usa aritmética entera. Lean verifica también las cotas anteriores de [coeficiente 39/20](notas/constante.md) y [coeficiente dos](notas/cotas.md).
 - **Umbral proporcional.** La [nota sobre escalas emparejadas](notas/proporcional.md) adapta una construcción anterior para explicar la respuesta negativa y las consecuencias para umbrales variables.
 
 ## Qué estaba resuelto
