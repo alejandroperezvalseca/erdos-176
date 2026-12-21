@@ -2,7 +2,7 @@
 
 Alejandro Perez-Valseca · 21 December 2026 · [Lean theorem](../formal/Erdos176/Smooth/Expansion.lean) · [Integer and rational checks](../pruebas/smooth_audit.py) · [Proof guide](square.md)
 
-We give a finite version of the [periodic projection](kernel.md). Two changes are useful. A reversal one step beyond the end of the progression cancels the middle terms on the interior. On the boundary we combine two sources of error **before** squaring. This keeps the upper bound affine in a single unknown variance. The [Lean proof](../formal/Erdos176/Smooth/Expansion.lean) of this upper bound uses the standard mathlib axioms.
+We give a finite version of the [periodic projection](kernel.md). Two changes are useful. A reversal one step beyond the end of the progression cancels the middle terms on the interior. On the boundary we combine two sources of error **before** squaring. This keeps the upper bound affine in a single unknown variance. The [companion projection](projection.md) eliminates this variance and gives the square bound from 278. The [Lean proof](../formal/Erdos176/Smooth/Expansion.lean) of this upper bound uses the standard mathlib axioms.
 
 ## 1. Two finite sums
 
