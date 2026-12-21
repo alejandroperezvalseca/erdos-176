@@ -27,6 +27,10 @@ lake lean CheckUniversal.lean
 
 Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction from 148 onward, run `lake build Erdos176.Sectors.Bound` from the same directory.
 
+**Reproduction of the paper.** On 21 December 2026 we rebuilt [the revision cited in the PDF](https://github.com/alejandroperezvalseca/erdos-176/tree/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4/formal) with Lean 4.28.0 on Linux x86-64, using one Lean thread. We extracted only `formal/` with `git archive`, reused the pinned external packages and started with no `.lake/build` directory or `resultados/` files. The universal and Mersenne targets took 127 minutes together. The two limits took another 42 seconds. With the axiom check the full run took about 133 minutes. All 17 checks in [that revision](https://github.com/alejandroperezvalseca/erdos-176/blob/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4/formal/CheckUniversal.lean) passed. The [subsequent proof at 151](sectors.md) lowers the start of the analytic range from 152 to 148. It adds three entries to the axiom check.
+
+The [verification record](../resultados/lean-2026-12-21.txt) lists the versions, commands and axiom sets for both runs. The [combined build](https://github.com/alejandroperezvalseca/erdos-176/tree/6f03820c38f9cfa986c706f99994da1c7ed1aa52/formal) reused compiled modules. It passed the 20 checks below, the [nine checks of the finite estimate](../formal/CheckLinear.lean) and the [ten checks of the prime count and its consequence](../formal/CheckDensity.lean). The 17 declarations common to the two runs have identical sets of axioms.
+
 ## 2. Exhaustion of lengths
 
 | Lengths | Proof |
@@ -40,6 +44,8 @@ Allow several hours for a first build on a laptop. The thread limit keeps large 
 | $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
 The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 148 onward the [analytic theorem](../formal/Erdos176/Sectors/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
+
+The [independent calculation](../pruebas/square_audit.py) reconstructs the list left open [after the test through 157](https://github.com/alejandroperezvalseca/erdos-176/tree/e764b8363ed2c4ba2fbcee6a77dea650e49d88b3). Its smallest length is 159 and its largest is 5761. The paper covers 23 of those lengths by matrices, 687 by the short comparison, 8 by [column scores](profile.md) and 1,006 by the argument for $k\ge1940$. In Lean the single theorem `goss_from_148` covers the whole list.
 
 The 62 matrix lengths are all 39 odd integers from 3 through 79, [these 15 lengths](../formal/Erdos176/Goss/Selected.lean) between 80 and 120, and $121,123,127,133,135,141,145,147$. The [finite proof](../formal/Erdos176/Goss/FiniteSquare.lean) checks that the cases are exhaustive. The longer optional matrix batches in the repository supply alternative proofs.
 

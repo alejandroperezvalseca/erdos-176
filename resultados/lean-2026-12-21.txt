@@ -1,0 +1,102 @@
+Erdős 176   |   Lean verification   |   21 December 2026 UTC
+
+Lean 4.28.0 (7e01a1bf5c70fc6167d49c345d3bf80596e9a79b), Linux x86-64
+mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+LEAN_NUM_THREADS=1
+PDF SHA-256 fa754a60777d849354acd7358b1126628bcbf9b805e31ff84cb163f5528c411f
+
+The lines below are extracted from two runs. They include the build summaries,
+module checks, output of Lean.collectAxioms and final exit codes. Commands
+are shown relative to formal/. Lines about excluded imports apply to
+CheckUniversal.lean. See notes/universal.md for details.
+
+1. Clean project build of the revision cited in the paper
+   commit 3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4
+   formal/ tree 238128f37fd9ba1ec61daf32f41ad3ed54fc1f06
+
+Only formal/ was extracted. Its 420 tracked files matched the archive after
+the run. External packages were cached. No compiled project modules or
+resultados/ files were supplied.
+
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake build Erdos176.Goss.Asymptotics
+lake lean CheckUniversal.lean
+
+Build completed successfully (1542 jobs).
+Build completed successfully (1629 jobs).
+No prime certificate modules imported
+No superseded matrix modules imported
+Erdos176.goss_large uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_from_158 uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_from_152 uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_by_divisibility uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_outside_six uses [propext, Classical.choice, Quot.sound]
+Erdos176.limsup_ratioTwo uses [propext, Quot.sound, Classical.choice]
+Erdos176.prime_filter_neBot uses [Quot.sound, propext, Classical.choice]
+Erdos176.tendsto_ratioTwo_primes uses [Quot.sound, propext, Classical.choice]
+Erdos176.Goss.Input.sound uses [propext, Quot.sound, Classical.choice]
+Erdos176.exact_mersenne_large uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.threshold_two_square uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.exact_mersenne uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_square uses [Classical.choice, propext, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_mersenne uses [Classical.choice, propext, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.forcesTwo_iff uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_prime_bounds uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+rc=0
+
+2. Combined build including the proof from 148 and the linear term for primes
+   commit 6f03820c38f9cfa986c706f99994da1c7ed1aa52
+   formal/ tree 960e7dc519c0f6b8c276dee313c86fd645469eee
+
+This run reused compiled modules. The build included the optional alternative
+matrix proof through 207. The three checks below loaded their own imports.
+
+lake build Erdos176 Erdos176.Goss.Mersenne Erdos176.Goss.Universal Erdos176.Goss.Through207 Erdos176.Goss.Asymptotics Erdos176.Linear.Bound Erdos176.Sieve.Primes
+lake lean CheckUniversal.lean
+lake lean CheckLinear.lean
+lake lean CheckDensity.lean
+
+Build completed successfully (1901 jobs).
+No prime certificate modules imported
+No superseded matrix modules imported
+Erdos176.goss_large uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_from_158 uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_from_152 uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_from_148 uses [propext, Classical.choice, Quot.sound]
+Erdos176.Sectors.square151 uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_outside_five uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_by_divisibility uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss_outside_six uses [propext, Classical.choice, Quot.sound]
+Erdos176.limsup_ratioTwo uses [propext, Quot.sound, Classical.choice]
+Erdos176.prime_filter_neBot uses [Quot.sound, propext, Classical.choice]
+Erdos176.tendsto_ratioTwo_primes uses [Quot.sound, propext, Classical.choice]
+Erdos176.Goss.Input.sound uses [propext, Quot.sound, Classical.choice]
+Erdos176.exact_mersenne_large uses [propext, Classical.choice, Quot.sound]
+Erdos176.goss uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.threshold_two_square uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.exact_mersenne uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_square uses [Classical.choice, propext, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_mersenne uses [Classical.choice, propext, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.forcesTwo_iff uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.N₂_prime_bounds uses [propext, Classical.choice, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler]
+Erdos176.Linear.energy_bound uses [propext, Classical.choice, Quot.sound]
+Erdos176.Linear.predict_errors uses [propext, Classical.choice, Quot.sound]
+Erdos176.Linear.obtain_model uses [propext, Classical.choice, Quot.sound]
+Erdos176.Linear.Model.many uses [propext, Quot.sound, Classical.choice]
+Erdos176.Linear.Model.periods uses [propext, Quot.sound, Classical.choice]
+Erdos176.Linear.Model.impossible uses [propext, Quot.sound, Classical.choice]
+Erdos176.linear_term uses [propext, Classical.choice, Quot.sound]
+Erdos176.N₂_linear uses [propext, Classical.choice, Quot.sound]
+Erdos176.N₂_prime_linear uses [propext, Classical.choice, Quot.sound]
+Erdos176.Sieve.off_zero uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.diag_small uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.upper uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.ample uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.prime_supply uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.count_bound uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.proportion_bound uses [propext, Quot.sound, Classical.choice]
+Erdos176.Sieve.density_one uses [propext, Quot.sound, Classical.choice]
+Erdos176.N₂_covered uses [propext, Classical.choice, Quot.sound]
+Erdos176.N₂_prime_density uses [propext, Quot.sound, Classical.choice]
+rc=0
