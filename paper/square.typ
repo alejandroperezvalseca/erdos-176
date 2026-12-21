@@ -1,5 +1,5 @@
 #set document(title: "The square bound for fixed-length progression discrepancy",
-    author: "Alejandro Perez-Valseca", date: datetime(year: 2026, month: 12, day: 20))
+    author: "Alejandro Perez-Valseca", date: datetime(year: 2026, month: 12, day: 21))
 #set page(paper: "a4", margin: (x: 72pt, top: 61pt, bottom: 62pt))
 #let ink = rgb("#17262b")
 #let accent = rgb("#145a60")
@@ -19,12 +19,14 @@
 #let code = "https://github.com/alejandroperezvalseca/erdos-176"
 #let tree = code + "/tree/c392adf0a5fd9b73457bb6b19280173718902420"
 #let src(file, body) = link(code + "/blob/c392adf0a5fd9b73457bb6b19280173718902420/" + file,body)
+#let formal-rev = "3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4"
+#let formal(file, body) = link(code + "/blob/" + formal-rev + "/" + file,body)
 #let thpv = "https://github.com/thpvz1437/erdos-176-quadratic-discrepancy"
 #let goss = "https://doi.org/10.5281/zenodo.21430486"
 #let erdos = "https://www.erdosproblems.com/176"
 
 
-#text(9pt, tracking: 1.15pt, fill: accent, weight: "bold")[DISCREPANCY THEORY  /  20 DECEMBER 2026]
+#text(9pt, tracking: 1.15pt, fill: accent, weight: "bold")[DISCREPANCY THEORY  /  21 DECEMBER 2026  /  VERSION 2]
 #v(13pt)
 #block(width: 100%)[
   #set par(leading: 4.5pt, justify: false)
@@ -35,7 +37,7 @@
 #v(9pt)
 #line(length: 100%, stroke: .55pt + rgb("#90aaae"))
 #v(4pt)
-#label[Abstract.] For each integer $k>=2$ we prove that every sequence of $k^2$ signs contains an arithmetic progression of $k$ terms whose sum has absolute value at least two. This proves a conjecture of Matthew J. Goss, Jr. on the discrepancy-two part of Erdős problem 176. For odd $k$ we compare two estimates for a squared norm. One estimate uses cancellation between complementary steps. The other reads the same progressions in both directions and uses counts of opposite signs in columns. A finite part of the proof consists of reproducible integer calculations. A known construction gives equality whenever $k$ is one less than a power of two.
+#label[Abstract.] For each integer $k>=2$ we prove that every sequence of $k^2$ signs contains an arithmetic progression of $k$ terms whose sum has absolute value at least two. This proves a conjecture of Matthew J. Goss, Jr. on the discrepancy-two part of Erdős problem 176. For odd $k$ we compare two estimates for a squared norm. One estimate uses cancellation between complementary steps. The other reads the same progressions in both directions and uses counts of opposite signs in columns. A finite part of the proof consists of reproducible integer calculations. A known construction gives equality whenever $k$ is one less than a power of two. We formalize the bound and the equality in Lean 4.
 
 #v(13pt)
 = 1. The result
@@ -54,7 +56,7 @@ Let $N(k,2)$ be the least $n$ such that every such sequence has $abs(S_f (a,d)) 
 $ 2^(m-s-1)d = (p/2)u equiv p/2 mod p. $
 Deleting the appended term leaves a sign. Theorem 1 now proves equality. $square.stroked$
 
-We give all estimates needed to reproduce the proof. The #link(tree)[archived code] uses integer arithmetic. The infinite range also has a separate #src("formal/Erdos176/Cycle/Bound.lean")[Lean 4 proof]. The mathematical argument in this paper does not require Lean.
+Sections 2–28 give the argument and its #link(tree)[integer calculations]. Section 29 describes the #formal("formal/Erdos176/Goss/Universal.lean")[formal proof], its computational assumptions and how to reproduce it.
 
 #pagebreak()
 
@@ -748,12 +750,52 @@ An alternative #src("pruebas/goss_avx.cpp")[AVX2 implementation] uses the same i
 
 #pagebreak()
 
-= 29. Verification and references
+= 29. Formal verification
 
-#head[Verification scope]
-The finite part is a computer-assisted proof using the stated inequalities and the integer calculations in Section 28. The #src("formal/Erdos176.lean")[Lean development] proves the even case, the full initial range $2<=k<=31$, and the infinite range $k>=1940$ by an alternative centered-column argument. It also proves the reductions to the two matrix families, the stripe lower bound, and the fact that 31 is the first exception for primes at least 11. The finite Lean checks use native computation. The large-length theorem uses the standard mathlib axioms. The intermediate odd lengths in this paper rely on the written proof and its C++ and Python checks.
+The #formal("formal/Erdos176/Goss/Universal.lean")[Lean 4 proof of Theorem 1] covers every $k>=2$. It assumes only that $f(1),dots,f(k^2)$ are signs. It proves that there exist positive integers $a$ and $d$ such that
+$ a+(k-1)d<=k^2, quad abs(sum_(i=0)^(k-1) f(a+i d))>=2. $
+The declaration `Erdos176.N₂_square` states the result in terms of the #formal("formal/Erdos176/Goss/Threshold.lean")[least forcing length].
 
-#head[References]
+#head[The finite part in Lean]
+Sections 2–28 give a self-contained argument using C++ and Python for the finite arithmetic. Lean reconstructs each matrix directly from its length. The formal proof counts changes in the error totals as it trims nested strips from the same array. This reduces the number of lengths requiring a matrix calculation from 101 to 63.
+
+#align(center)[
+  #set text(size: 10.85pt)
+  #table(
+    columns: (1.1fr, 2fr), inset: (x: 6pt, y: 5.2pt),
+    align: (left, left), stroke: none,
+    table.hline(stroke: .6pt+accent),
+    table.header([*Lengths in Lean*], [*Argument*]),
+    table.hline(stroke: .4pt+accent),
+    [All even $k$], [Periodicity of consecutive windows],
+    [63 odd $k<=151$], [#formal("formal/Erdos176/Goss/FiniteSquare.lean")[Two integer matrix factors at each length]],
+    [Other odd $k<=151$], [Divisibility of $k+1$ by three or five],
+    [All $k>=152$], [#formal("notes/charges.md")[Column comparisons and endpoint sums]],
+    table.hline(stroke: .6pt+accent),
+  )
+]
+
+For each of the 63 matrix lengths, `native_decide` evaluates a Boolean test. A proof in Lean shows that success implies the bound. Evaluating these tests trusts the Lean compiler. The #formal("formal/Erdos176/Charges/Bound.lean")[theorem from 152] uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+Lean also proves #formal("formal/Erdos176/Goss/Mersenne.lean")[Corollary 2] for every $m>=2$. The #formal("formal/Erdos176/Goss/Asymptotics.lean")[two limit statements] use only the standard axioms. The first follows by equality along $2^m-1$, the second by the lower bound in Section 2.
+$ limsup_(k -> infinity) N(k,2)/k^2 = 1, quad quad lim_(p -> infinity, p " prime") N(p,2)/p^2 = 1. $
+
+#head[Reproduction]
+Run these commands from the root of #link(code + "/tree/" + formal-rev)[revision `3f7d05e`] with Lean 4.28.0.
+```
+cd formal
+lake exe cache get
+export LEAN_NUM_THREADS=1
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake build Erdos176.Goss.Asymptotics
+lake lean CheckUniversal.lean
+```
+The #formal("formal/CheckUniversal.lean")[last command] tests the statement with explicit signs and checks the axioms used by seventeen declarations. The #formal("notes/universal.md")[reproduction guide] lists the cases and dependencies.
+
+#pagebreak()
+
+= 30. References and research record
+
 #set par(hanging-indent: 18pt, spacing: .85em)
 [1] T. F. Bloom, ed. #link(erdos)[_Erdős Problems_, problem 176]. The question on exact values for primes appears in #link("https://www.erdosproblems.com/forum/thread/176#post-8414")[post 8414 by Doc\_dent, 10 August 2026].
 
@@ -769,6 +811,11 @@ The finite part is a computer-assisted proof using the stated inequalities and t
 
 #set par(hanging-indent: 0pt)
 #head[Research and code]
-Alejandro Perez-Valseca directed the research. OpenAI Codex developed the mathematical arguments, implementations, formalizations and drafts under his direction. The linked #link(tree)[proof revision] fixes the code and data used for this paper.
+Alejandro Perez-Valseca directed the research. OpenAI Codex developed the mathematical arguments, implementations, formalizations and drafts under his direction. The #link(tree)[integer calculations] and the #formal("notes/universal.md")[formal proof] each have a fixed revision.
+
+#head[Versions]
+*20 December 2026.* The #link(code + "/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf")[first version] contains the written proof with the integer checks in Sections 3, 4 and 25–28.
+
+*21 December 2026.* This revision records Lean proofs of Theorem 1, Corollary 2 and the two asymptotic statements. Sections 2–28 retain the original argument and numerical parameters.
 
 #text(10pt, fill: accent)[#link(code)[github.com/alejandroperezvalseca/erdos-176]]

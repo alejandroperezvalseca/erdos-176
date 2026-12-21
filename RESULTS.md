@@ -1,6 +1,6 @@
 # Discrepancy on fixed-length progressions, sharp leading term and exact thresholds
 
-Alejandro Perez-Valseca · 20 December 2026 · [Paper (PDF)](output/pdf/goss-square-bound.pdf) · [Source and section guide](paper/README.md) · [Versión en español](README.es.md)
+Alejandro Perez-Valseca · 21 December 2026 · [Paper (PDF)](output/pdf/goss-square-bound.pdf) · [Source and section guide](paper/README.md) · [Versión en español](README.es.md)
 
 Let $N(k,\ell)$ be the least length such that every string of signs of that length has an arithmetic progression of $k$ terms with positive common difference and absolute sum at least $\ell$. This is the notation of [Erdős problem 176](https://www.erdosproblems.com/176). The [prime formula proposed in the discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts $N(p,2)=p(p-1)+2$ for all primes $p\ge11$.
 
