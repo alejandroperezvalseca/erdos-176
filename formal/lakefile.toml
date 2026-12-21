@@ -10,6 +10,11 @@ name = "GramArithmetic"
 globs = ["GramArithmetic", "GramArithmetic.Steps"]
 precompileModules = true
 
+[[lean_lib]]
+name = "GramBatch"
+precompileModules = true
+moreLeancArgs = ["-O3", "-march=native"]
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
