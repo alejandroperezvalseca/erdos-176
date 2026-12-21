@@ -64,7 +64,7 @@ def gain(k, j, v, B):
     return charge, loss
 
 
-def check(k, M, t, C, case):
+def check(k, M, t, C, case, floor_fn=floor):
     """Integer allocation, then direct minimization over the breakpoints."""
     p, q, B = k+1, k-1, 100*(M-1)
     require(8*M <= p and 2*len(U) <= k)
@@ -72,13 +72,13 @@ def check(k, M, t, C, case):
     S = 6*C*A*A*q*q
     offset = B*B*k*price(k, 0, C)
     slope = B*B*k*price(k, 1, C)-offset
-    d = floor(k, 0, case)[1]
+    d = floor_fn(k, 0, case)[1]
     charges = [gain(k, j, v, B) for j in range(M)]
     y1 = S*charges[1][0]
     excess = -d*offset
     rows = []
     for j, (c, loss) in enumerate(charges):
-        b, den = floor(k, j, case)
+        b, den = floor_fn(k, j, case)
         require(den == d)
         removed = 8*p*j*(q-j)
         y = y1 if j == 1 else slope-y1 if j == 2 else 0

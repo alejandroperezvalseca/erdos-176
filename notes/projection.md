@@ -140,6 +140,8 @@ The following table gives all [strip](../formal/Erdos176/Smooth/Bands.lean) and 
 
 For $k\equiv3\pmod4$ this reaches the earlier theorem starting at 376. For $k\equiv1\pmod4$ it reaches the theorem starting at 422. The three intervening lengths below 293 that are at least 278 are $281,285,289$. The corresponding $k+1$ are divisible by $3,11,5$, respectively. The earlier theorem covers multiples of three in $k+1$ already from $149$. Even lengths are immediate. This proves [the stated ranges](../formal/Erdos176/Smooth/Cutoff.lean).
 
+The [masked second test](diagonal.md) sharpens the heavy case by restricting all four observations to the strip. It rules out that case at the fourteen additional lengths from $237$ to $289$ in steps of four whenever $3\nmid p$.
+
 ## 5. Reproduction
 
 ~~~sh
