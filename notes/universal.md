@@ -37,11 +37,11 @@ Allow several hours for a first build on a laptop. The thread limit keeps large 
 | $163,165,171,175,177,183,187$ | [Seven evaluated instances](../formal/Erdos176/Goss/Universal.lean) of the [proved matrix criterion](../formal/Erdos176/Goss/InputProof.lean) |
 | $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
-The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) use verified prime certificates at seven lengths. From 33 onward the matrix calculations [construct both factors in Lean](goss.md#running-the-proof-in-lean). The finite checks from 193 onward in the paper have been replaced in Lean by inequalities.
+The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 188 onward the universal proof uses inequalities.
 
 ## 3. Trust assumptions
 
-The [axiom check](../formal/CheckUniversal.lean) inspects the transitive dependencies of each declaration using `Lean.collectAxioms`. It fails on an unexpected axiom, including `sorryAx`. The two sets below match the results printed by Lean.
+The [check file](../formal/CheckUniversal.lean) first rejects imports of the prime certificate modules. It then inspects the transitive dependencies of each declaration using `Lean.collectAxioms`. It fails on an unexpected axiom, including `sorryAx`. The two sets below match the results printed by Lean.
 
 | Declaration | Axioms |
 |---|---|

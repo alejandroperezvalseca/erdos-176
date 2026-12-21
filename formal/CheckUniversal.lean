@@ -23,6 +23,12 @@ example (k : ℕ) (hk : k ≥ 2) (f : ℕ → ℤ)
 
 open Lean in
 run_cmd do
+  let imports := (← getEnv).allImportedModuleNames
+  for mod in [`Erdos176.Initial, `Erdos176.SmallPrimes, `Erdos176.Nineteen,
+      `Erdos176.TwentyThree, `Erdos176.Upper29, `Erdos176.Upper31] do
+    if imports.contains mod then
+      throwError "Unexpected prime certificate dependency {mod}"
+  logInfo "No prime certificate modules imported"
   let base : List Name := [`propext, `Classical.choice, `Quot.sound]
   let computed := base ++ [`Lean.ofReduceBool, `Lean.trustCompiler]
   let check := fun (name : Name) (allowed : List Name) => do

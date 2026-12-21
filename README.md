@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Universal theorem in Lean](formal/Erdos176/Goss/Universal.lean) · [Rebuild the proof](notes/universal.md) · [Run the finite checks](notes/square.md#5-reproduction)
 
-**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. The proof uses the [balance of the even columns](notes/bias.md) to cover [every $k\ge188$](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. The finite computations use `native_decide` and hence trust the Lean compiler. Lean verifies the small prime certificates and builds the larger matrices from the lengths alone.
+**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. The proof uses the [balance of the even columns](notes/bias.md) to cover [every $k\ge188$](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. The finite computations use `native_decide` and hence trust the Lean compiler. Lean constructs every matrix in this proof from the length alone. The sharper results for individual primes have separate certificates.
 
 Lean also proves [the exact threshold at every Mersenne length](formal/Erdos176/Goss/Mersenne.lean). From $m=8$ onward the [proof of equality](formal/Erdos176/Cycle/Bound.lean) requires only the standard mathlib axioms.
 

@@ -1,3 +1,5 @@
+import Erdos176.Initial
+import Erdos176.Goss.Small
 import Erdos176.Goss.Variant
 import Erdos176.Goss.Bounded
 import Erdos176.Goss.Extended
