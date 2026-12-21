@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Full paper (PDF)](../output/pdf/
 
 This is the [conjecture of M. J. Goss, Jr.](https://zenodo.org/records/21430486) about the discrepancy-two part of [Erdős problem 176](https://www.erdosproblems.com/176). The [stripe construction of 12 December 2026](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) gives $N(k,2)\ge k^2$ for $k=2^m-1$, $m\ge2$. Hence equality holds at each of these lengths.
 
-This guide gives a single route through the proof. The linked sections contain the derivations of the inequalities. The proof uses written arguments, finite integer calculations in C++ and Python, and an independently formalized large-length theorem. The Lean results include every even length, [every $2\le k\le143$](../formal/Erdos176/Goss/Through143.lean), the exact values at [63](../formal/Erdos176/Goss/SixtyThree.lean) and [127](../formal/Erdos176/Goss/OneTwentySeven.lean), and [every $k\ge422$](mirror.md). The [same projection](mirror.md#3-integer-comparison) also covers $k\equiv3\pmod4$ from 376 and [four divisor families](mirror.md#3-integer-comparison). The table below retains the original partition used in the paper.
+This guide gives a single route through the proof. The linked sections contain the derivations of the inequalities. The proof uses written arguments, finite integer calculations in C++ and Python, and an independently formalized large-length theorem. The Lean results include every even length, [every $2\le k\le157$](../formal/Erdos176/Goss/Through157.lean), the exact values at [63](../formal/Erdos176/Goss/SixtyThree.lean) and [127](../formal/Erdos176/Goss/OneTwentySeven.lean), and [every $k\ge422$](mirror.md). The [same projection](mirror.md#3-integer-comparison) also covers $k\equiv3\pmod4$ from 376 and [four divisor families](mirror.md#3-integer-comparison). The table below retains the original partition used in the paper.
 
 ## 1. Division into cases
 
@@ -139,7 +139,7 @@ g++ -O3 -mavx2 -fopenmp -std=c++17 pruebas/goss_avx.cpp -o tmp/check-avx
 OMP_NUM_THREADS=3 python3 pruebas/square.py --matrix tmp/check-avx
 ~~~
 
-For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The [finite theorem through 39](../formal/Erdos176/Goss/Extended.lean) and [optional extension through 143](../formal/Erdos176/Goss/Through143.lean) use native computation. The [Lean matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The large-length theorem uses the standard mathlib axioms.
+For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The [finite theorem through 39](../formal/Erdos176/Goss/Extended.lean) and [optional extension through 157](../formal/Erdos176/Goss/Through157.lean) use native computation. The [Lean matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The large-length theorem uses the standard mathlib axioms.
 
 ## 6. An alternative with 109 matrices
 

@@ -114,14 +114,14 @@ The [single-pass computation](../formal/GramArithmetic/Steps.lean) builds the tw
 
 Only the dot products use machine arithmetic. The [word calculation](../formal/Erdos176/Goss/Word.lean) proves that each result is the integer dot product reduced modulo $2^{64}$. On completion the checker bounds the squared norm of every column by $2^{62}-1$, using unbounded integers. The [budget argument](../formal/Erdos176/Goss/Bounded.lean) then bounds every prefix dot product in absolute value by the same number. Thus each signed result is exact, even for the earlier dots used while building a column.
 
-The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 143](../formal/Erdos176/Goss/Through143.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through143` and supplies a second Lean proof of the upper bound at 63.
+The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 157](../formal/Erdos176/Goss/Through157.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through157` and supplies a second Lean proof of the upper bound at 63.
 
 A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) gives `Erdos176.exact127`, or `ForcesTwo n 127 ↔ 16129 ≤ n` for all $n$. The only numerical input to the upper bound is the length. The lower bound comes from the earlier [stripe construction](../RESULTS.md#the-counterexample).
 
 ~~~sh
 cd formal
 lake build Erdos176.Goss.Certification
-lake build Erdos176.Goss.Through143
+lake build Erdos176.Goss.Through157
 lake build Erdos176.Goss.OneTwentySeven
 lake lean CheckPacked.lean
 ~~~
@@ -131,6 +131,8 @@ The [diagnostic](../formal/CheckPacked.lean) compares 21 pairs of minimum pivots
 The computations at [121](../formal/Erdos176/Goss/Cases/K121.lean), [123](../formal/Erdos176/Goss/Cases/K123.lean) and [125](../formal/Erdos176/Goss/Cases/K125.lean) have separate modules so each result is saved as it finishes. The theorem through 127 then uses the existing standalone proof at that length.
 
 ### Four columns at a time
+
+From 149 onward the [short divisor theorem](../formal/Erdos176/Cycle/Bound.lean) supplies the bound whenever $3$ divides $k+1$. For example, 149 and 155 use this theorem directly.
 
 Beginning with the [lengths 105 to 111](../formal/Erdos176/Goss/Through111.lean), the calculation uses [a four-column loop](../formal/GramBatch.lean). Each completed column supplies one common factor in four dot products. The last few entries of the group depend on one another, so the algorithm finishes these in order.
 
