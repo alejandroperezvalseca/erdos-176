@@ -10,6 +10,8 @@ N(2^m-1,2)=(2^m-1)^2\quad(m\ge9),\qquad N(511,2)=261\,121.
 
 This proof reduces the [previous Lean threshold of 1006](twist.md). It uses the standard mathlib axioms. The [computer-assisted proof for all lengths](square.md) uses other estimates in the intermediate range.
 
+A [sharper count at the ends](trim.md) lowers the formal thresholds to 482 and 428 respectively, using the same projection.
+
 The key change is to project after subtracting a weighted average of both ends of a progression. The unknown energy of its sum cancels in the upper bound. In the lower bound a centered test can lose only its own slot. This leads to a comparison of seven small integer sums.
 
 ## 1. An upper bound with a cancellation
