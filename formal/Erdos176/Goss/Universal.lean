@@ -1,4 +1,4 @@
-import Erdos176.Coupling.Reduction
+import Erdos176.Bias.Reduction
 import Erdos176.Goss.Through157
 import Erdos176.Goss.InputProof
 import Erdos176.Goss.Cases.K163
@@ -8,16 +8,14 @@ import Erdos176.Goss.Cases.K175
 import Erdos176.Goss.Cases.K177
 import Erdos176.Goss.Cases.K183
 import Erdos176.Goss.Cases.K187
-import Erdos176.Goss.Cases.K193
-import Erdos176.Goss.Cases.K201
 
 /-! Goss's square bound for discrepancy two at every length.
 The finite matrix instances use native evaluation. -/
 namespace Erdos176
 
-private theorem last_nine_checked (k : ℕ) (h : k ∈ lastNine) : Goss.Input.check k := by
-  simp only [lastNine,List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+private theorem last_seven_checked (k : ℕ) (h : k ∈ lastSeven) : Goss.Input.check k := by
+  simp only [lastSeven,List.mem_cons,List.not_mem_nil,or_false] at h
+  rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · exact Goss.Input.checked163
   · exact Goss.Input.checked165
   · exact Goss.Input.checked171
@@ -25,8 +23,6 @@ private theorem last_nine_checked (k : ℕ) (h : k ∈ lastNine) : Goss.Input.ch
   · exact Goss.Input.checked177
   · exact Goss.Input.checked183
   · exact Goss.Input.checked187
-  · exact Goss.Input.checked193
-  · exact Goss.Input.checked201
 
 /-- For every length at least two, the first k² signs force discrepancy at least two. -/
 theorem goss (k : ℕ) (hk : 2 ≤ k) : ForcesTwo (k^2) k := by
@@ -34,9 +30,9 @@ theorem goss (k : ℕ) (hk : 2 ≤ k) : ForcesTwo (k^2) k := by
   · exact Goss.even_case k hk he
   by_cases hu : k ≤ 157
   · exact Goss.through157 k hk hu
-  by_cases hm : k ∈ lastNine
-  · exact Goss.Input.sound (by omega) (by omega) (last_nine_checked k hm)
-  exact goss_outside_nine k (by omega) hm
+  by_cases hm : k ∈ lastSeven
+  · exact Goss.Input.sound (by omega) (by omega) (last_seven_checked k hm)
+  exact goss_outside_seven k (by omega) hm
 
 /-- The same theorem with the interval, positive difference and sum written out. -/
 theorem threshold_two_square (k : ℕ) (hk : 2 ≤ k) (f : ℕ → ℤ)

@@ -13,7 +13,7 @@ private lemma cover : ∀ i ∈ Finset.range 44,
 theorem goss_outside_nine (k : ℕ) (hk : 158 ≤ k) (hm : k ∉ lastNine) :
     ForcesTwo (k^2) k := by
   by_cases hu : 202 ≤ k
-  · exact goss_large k hu
+  · exact goss_large k (by omega)
   have he := cover (k-158) (Finset.mem_range.mpr (by omega))
   dsimp only at he
   rw [Nat.add_sub_of_le hk] at he

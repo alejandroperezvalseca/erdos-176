@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Universal theorem in Lean](formal/Erdos176/Goss/Universal.lean) · [Rebuild the proof](notes/universal.md) · [Run the finite checks](notes/square.md#5-reproduction)
 
-**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. The proof uses the [first shift](notes/coupling.md) to cover [every $k\ge202$](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. The finite computations use `native_decide` and hence trust the Lean compiler. Lean verifies the small prime certificates and builds the larger matrices from the lengths alone.
+**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. The proof uses the [balance of the even columns](notes/bias.md) to cover [every $k\ge188$](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms. The finite computations use `native_decide` and hence trust the Lean compiler. Lean verifies the small prime certificates and builds the larger matrices from the lengths alone.
 
 Lean also proves [the exact threshold at every Mersenne length](formal/Erdos176/Goss/Mersenne.lean). From $m=8$ onward the [proof of equality](formal/Erdos176/Cycle/Bound.lean) requires only the standard mathlib axioms.
 
@@ -51,7 +51,7 @@ For even $k$, [periodicity](formal/Erdos176/Goss/Reduction.lean) gives an immedi
 
 The paper uses [integer matrices](notes/goss.md) at 101 lengths and [integer comparisons](pruebas/square.py) at the other 868 odd lengths below 1940. An [alternative proof](notes/square.md#6-an-alternative-with-109-matrices) replaces the eight closest comparisons with additional matrices.
 
-The [Lean proof](notes/universal.md) follows a shorter route through the finite cases. It uses [a finite average](notes/projection.md), [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md), [a sharper count of steps](notes/restore.md) and [two truncations](notes/truncation.md). The [endpoint estimate](notes/coupling.md) leaves only nine matrix calculations above 157. The [executable matrix test](notes/goss.md#running-the-proof-in-lean) proves both reflection blocks in Lean. Separate computations give [the exact value 3969 at 63](formal/Erdos176/Goss/SixtyThree.lean) and [16129 at 127](formal/Erdos176/Goss/OneTwentySeven.lean).
+The [Lean proof](notes/universal.md) follows a shorter route through the finite cases. It uses [a finite average](notes/projection.md), [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md), [a sharper count of steps](notes/restore.md) and [two truncations](notes/truncation.md). Combining the [endpoint estimate](notes/coupling.md) with the [balance of two columns](notes/bias.md) leaves seven matrix calculations above 157. The [executable matrix test](notes/goss.md#running-the-proof-in-lean) proves both reflection blocks in Lean. Separate computations give [the exact value 3969 at 63](formal/Erdos176/Goss/SixtyThree.lean) and [16129 at 127](formal/Erdos176/Goss/OneTwentySeven.lean).
 
 ## Earlier bounds
 

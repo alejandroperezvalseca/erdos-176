@@ -25,7 +25,7 @@ lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
 lake lean CheckUniversal.lean
 ~~~
 
-Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Coupling.Reduction` from the same directory.
+Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Bias.Reduction` from the same directory.
 
 ## 2. Exhaustion of lengths
 
@@ -33,11 +33,11 @@ Allow several hours for a first build on a laptop. The thread limit keeps large 
 |---|---|
 | Even, $k\ge2$ | [Consecutive windows and a progression of step $k$](../formal/Erdos176/Goss/Reduction.lean) |
 | $2\le k\le157$ | [Finite theorem](../formal/Erdos176/Goss/Through157.lean), using the odd-divisor bound when applicable |
-| $158\le k\le201$ outside the list below | [A finite covering argument](../formal/Erdos176/Coupling/Reduction.lean) using divisors and the estimates at 159 and 181 |
-| $163,165,171,175,177,183,187,193,201$ | [Nine evaluated instances](../formal/Erdos176/Goss/Universal.lean) of the [proved matrix criterion](../formal/Erdos176/Goss/InputProof.lean) |
-| $k\ge202$ | [First-shift estimate](coupling.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
+| $158\le k\le187$ outside the list below | [A finite covering argument](../formal/Erdos176/Bias/Reduction.lean) using divisors and the estimates at 159 and 181 |
+| $163,165,171,175,177,183,187$ | [Seven evaluated instances](../formal/Erdos176/Goss/Universal.lean) of the [proved matrix criterion](../formal/Erdos176/Goss/InputProof.lean) |
+| $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
-The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) use verified prime certificates at seven lengths. From 33 onward the matrix calculations [construct both factors in Lean](goss.md#running-the-proof-in-lean). The finite checks at 205 and above in the paper have been replaced in Lean by inequalities.
+The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) use verified prime certificates at seven lengths. From 33 onward the matrix calculations [construct both factors in Lean](goss.md#running-the-proof-in-lean). The finite checks from 193 onward in the paper have been replaced in Lean by inequalities.
 
 ## 3. Trust assumptions
 
@@ -45,7 +45,7 @@ The [axiom check](../formal/CheckUniversal.lean) inspects the transitive depende
 
 | Declaration | Axioms |
 |---|---|
-| `Erdos176.goss_large`, `Erdos176.goss_outside_nine`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Erdos176.goss_large`, `Erdos176.goss_outside_seven`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Erdos176.goss`, `Erdos176.threshold_two_square`, `Erdos176.exact_mersenne` | The same three plus `Lean.ofReduceBool` and `Lean.trustCompiler` |
 
 The extra axioms arise from `native_decide` in the finite part. The [general arithmetic argument](../formal/Erdos176/Goss/BatchProof.lean) proves that a successful computation suffices. The compiler is trusted to evaluate the concrete Boolean tests. The analytic part uses ordinary kernel reduction for its finite comparisons.

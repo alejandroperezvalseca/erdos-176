@@ -36,11 +36,12 @@ def bound(k, j, case):
     return diagonal(k, j, case)
 
 
-def check(k, M, t, C, case):
+def check(k, M, t, C, case, floor_fn=bound, weights=None):
     """Integer comparison, followed by direct minimization over the trimmed variance."""
     p, q, a = k+1, k-1, k-3
     B = 100*(M-1)
-    v = [0]+[t*(M-j) for j in range(1, M)]
+    v = [0]+[t*(M-j) for j in range(1, M)] if weights is None else weights
+    require(len(v) == M and v[0] == 0 and min(v) >= 0)
     require(k % 2 == 1 and 64 <= k and 8*M <= p and 1 < M)
     require(B*k <= 6*q*v[1])
     S = 6*C*A*A*q*q
@@ -50,12 +51,12 @@ def check(k, M, t, C, case):
     U = B*B*k*price(k, 0, C)-F*u
     Z = B*B*k*(price(k, 1, C)-price(k, 0, C))-F*z
     require(Z >= 0)
-    d = bound(k, 0, case)[1]
+    d = floor_fn(k, 0, case)[1]
     require(d > 0)
     excess = -d*(a*U+8*Z*p*a*a)
     rows = []
     for j in range(M):
-        b, den = bound(k, j, case)
+        b, den = floor_fn(k, j, case)
         require(den == d)
         c0, n = gain(k, j, v, B)
         c = S*(c0+8*B*v[j])
