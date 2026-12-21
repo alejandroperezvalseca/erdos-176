@@ -4,7 +4,7 @@ Alejandro Perez-Valseca · 21 December 2026 · [Lean proof](../formal/Erdos176/I
 
 **Theorem.** For $k\equiv1\pmod4$ with $k\ge242$, we have $N(k,2)\le k^2$.
 
-This proof combines the [two interlaced diagonals](twin.md) with the [finite projection](projection.md). The reference signs are fixed before the strip is chosen. We can therefore use the same alternating sums on every strip. We also obtain a bound for even half-periods that is used in the four-shift calculation.
+This proof combines the [two interlaced diagonals](twin.md) with the [finite projection](projection.md). The reference signs are fixed before the strip is chosen. We can therefore use the same alternating sums on every strip. We also obtain a bound for even half-periods that is used in the [four-shift calculation](quartets.md).
 
 ## 1. Two cyclic words
 

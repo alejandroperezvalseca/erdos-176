@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Alternative with 109 matrices](notes/square.md#6-an-alternative-with-109-matrices) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
 
-The [Lean proof by periodic averaging](notes/projection.md) gives the square bound for every $k\ge278$ and for $k\equiv3\pmod4$ from $268$. In particular Lean proves [the exact thresholds at 511 and 1023](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms.
+The Lean proof combines [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md) and [a finite average](notes/projection.md) to cover every $k\ge242$. This gives [the exact thresholds at 255, 511 and 1023](formal/Erdos176/Cycle/Bound.lean) using just the standard mathlib axioms. The [full equality for every $m\ge2$](formal/Erdos176/Goss/Mersenne.lean) also uses native computation for the smaller lengths.
 
 **An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
@@ -45,7 +45,7 @@ The [certificate index](RESULTS.md#exact-thresholds) links each result to its da
 
 ## Goss's conjecture
 
-For even $k$, [periodicity](formal/Erdos176/Goss/Reduction.lean) gives an immediate contradiction. For odd $k$, an avoiding string would have sum $1$ or $-1$ on every progression. We use this restriction to get incompatible estimates for a sum of squares. The eight closest cases require [counting how many signs of each kind are in every column](notes/profile.md).
+For even $k$, [periodicity](formal/Erdos176/Goss/Reduction.lean) gives an immediate contradiction. For odd $k$, an avoiding string would have sum $1$ or $-1$ on every progression. We use this restriction to get incompatible estimates for a sum of squares. The proof in the paper treats the eight closest cases by [counting how many signs of each kind are in every column](notes/profile.md).
 
 The proof uses [integer matrices](notes/goss.md) at 101 lengths and [integer comparisons](pruebas/square.py) at the other 868 odd lengths below 1940. Lean also proves the [matrix criterion](notes/goss.md#a-lean-proof-of-the-matrix-criterion) under explicit hypotheses on the two integer factorizations. There are two proofs of the infinite range, [one in the same notation](notes/square.md#4-an-analytic-tail) and [one formalized in Lean](formal/Erdos176/Cycle/Bound.lean). The default Lean build covers every even length and [all lengths through 39](formal/Erdos176/Goss/Extended.lean). The [executable matrix test](notes/goss.md#running-the-proof-in-lean) builds both factors in Lean from the length alone. An [optional computation through 183](formal/Erdos176/Goss/Through183.lean) uses a [faster Lean checker](notes/goss.md#a-faster-matrix-check-in-lean). A [separate computation at 63](formal/Erdos176/Goss/SixtyThree.lean) proves $N(63,2)=3969$. The [standalone proof at 127](formal/Erdos176/Goss/OneTwentySeven.lean) gives $N(127,2)=16129$. The computer-assisted proof uses C++ and Python for the intermediate odd lengths.
 
@@ -76,6 +76,8 @@ python3 pruebas/interior.py
 python3 pruebas/odd.py
 python3 pruebas/square.py
 python3 pruebas/square_audit.py
+python3 pruebas/interlace.py
+python3 pruebas/quartets.py
 python3 pruebas/profile_audit.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
