@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Alternative with 109 matrices](notes/square.md#6-an-alternative-with-109-matrices) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
 
-The Lean proof combines [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md) and [a finite average](notes/projection.md) to cover every $k\ge242$. This gives [the exact thresholds at 255, 511 and 1023](formal/Erdos176/Cycle/Bound.lean) using just the standard mathlib axioms. The [full equality for every $m\ge2$](formal/Erdos176/Goss/Mersenne.lean) also uses native computation for the smaller lengths.
+The Lean proof combines [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md) and [a finite average](notes/projection.md). [Counting only contributing steps](notes/restore.md) and [using two thresholds for the change count](notes/truncation.md) extend it to every $k\ge218$. This gives [the exact thresholds at 255, 511 and 1023](formal/Erdos176/Cycle/Bound.lean) using just the standard mathlib axioms. The [full equality for every $m\ge2$](formal/Erdos176/Goss/Mersenne.lean) also uses native computation for the smaller lengths.
 
 **An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
@@ -78,6 +78,8 @@ python3 pruebas/square.py
 python3 pruebas/square_audit.py
 python3 pruebas/interlace.py
 python3 pruebas/quartets.py
+python3 pruebas/restore.py
+python3 pruebas/truncation.py
 python3 pruebas/profile_audit.py
 python3 pruebas/linear.py
 python3 pruebas/quartic.py
