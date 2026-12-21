@@ -116,6 +116,8 @@ Only the dot products use machine arithmetic. The [word calculation](../formal/E
 
 The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 195](../formal/Erdos176/Goss/Through195.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through195` and supplies a second Lean proof of the upper bound at 63. The [exact Mersenne theorem](../formal/Erdos176/Goss/Mersenne.lean) uses the range through 63 and the standalone computation at 127. From 255 onward the [analytic argument](quartets.md) supplies the bound.
 
+The [universal theorem](../formal/Erdos176/Goss/Universal.lean) uses [the shorter analytic argument](coupling.md) together with the range through 157 and nine additional matrix checks through 201. See [the full build and axiom check](universal.md).
+
 A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) gives `Erdos176.exact127`, or `ForcesTwo n 127 ↔ 16129 ≤ n` for all $n$. The only numerical input to the upper bound is the length. The lower bound comes from the earlier [stripe construction](../RESULTS.md#the-counterexample).
 
 ~~~sh

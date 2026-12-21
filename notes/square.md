@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Full paper (PDF)](../output/pdf/
 
 This is the [conjecture of M. J. Goss, Jr.](https://zenodo.org/records/21430486) about the discrepancy-two part of [Erdős problem 176](https://www.erdosproblems.com/176). The [stripe construction of 12 December 2026](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) gives $N(k,2)\ge k^2$ for $k=2^m-1$, $m\ge2$. Hence equality holds at each of these lengths.
 
-This guide gives a single route through the proof. The linked sections contain the derivations of the inequalities. The proof uses written arguments, finite integer calculations in C++ and Python, and an independently formalized large-length theorem. The Lean results include every even length, [every $2\le k\le195$](../formal/Erdos176/Goss/Through195.lean), the exact values at [63](../formal/Erdos176/Goss/SixtyThree.lean) and [127](../formal/Erdos176/Goss/OneTwentySeven.lean), and [every $k\ge218$](truncation.md). The [finite projection](projection.md#4-integer-comparison) also covers [four divisor families](projection.md#4-integer-comparison), with [improved thresholds for 5 and 7](restore.md). Lean gives [equality at every Mersenne length](../formal/Erdos176/Goss/Mersenne.lean). The table below retains the original partition used in the paper.
+This guide follows the route used in the paper. It combines written arguments with finite integer calculations in C++ and Python. The [complete proof in Lean](../formal/Erdos176/Goss/Universal.lean) uses a different partition. It reaches every $k\ge202$ by [an analytic estimate](coupling.md), leaving just nine matrix checks above 157. Lean also gives [equality at every Mersenne length](../formal/Erdos176/Goss/Mersenne.lean). The [reproduction guide for Lean](universal.md) states the exact trust assumptions.
 
 ## 1. Division into cases
 
@@ -139,7 +139,7 @@ g++ -O3 -mavx2 -fopenmp -std=c++17 pruebas/goss_avx.cpp -o tmp/check-avx
 OMP_NUM_THREADS=3 python3 pruebas/square.py --matrix tmp/check-avx
 ~~~
 
-For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The [finite theorem through 39](../formal/Erdos176/Goss/Extended.lean) and [optional extension through 195](../formal/Erdos176/Goss/Through195.lean) use native computation. The [Lean matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The large-length theorem uses the standard mathlib axioms.
+The [Lean instructions](universal.md) cover the full theorem and the sharpness result. The [matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The finite computations use `native_decide`. The large-length theorem uses the standard mathlib axioms.
 
 ## 6. An alternative with 109 matrices
 

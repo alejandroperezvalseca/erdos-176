@@ -8,7 +8,9 @@ Sea $N(k,\ell)$ la menor longitud que obliga a **toda** sucesión de signos a co
 
 El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(3,2)=9$. Al abrirlo en un navegador se pueden cambiar los colores y comparar filas de ocho y nueve fichas. El propio ejemplo comprueba las 768 filas posibles entre ambas longitudes.
 
-La [demostración de la conjetura de Goss](notes/square.md) da **$N(k,2)\le k^2$ para todo $k\ge2$**. Junto con la [construcción por bloques ya conocida](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) establece $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge2$. Es una demostración asistida por ordenador. Lean cubre todos los pares, [los valores de 2 a 195](formal/Erdos176/Goss/Through195.lean) y [el rango infinito desde 218](notes/truncation.md). También demuestra [la igualdad para todos los $m\ge2$](formal/Erdos176/Goss/Mersenne.lean). A partir de $m=8$ bastan los axiomas habituales de mathlib. En particular, $N(255,2)=65\,025$, $N(511,2)=261\,121$ y $N(1023,2)=1\,046\,529$. Una [comprobación opcional en Lean](formal/Erdos176/Goss/SixtyThree.lean) demuestra también el valor exacto $N(63,2)=3969$. Una [segunda prueba opcional](formal/Erdos176/Goss/OneTwentySeven.lean) da $N(127,2)=16129$. La parte intermedia usa argumentos escritos y cálculos enteros en C++ y Python.
+La [demostración de la conjetura de Goss](notes/square.md) da **$N(k,2)\le k^2$ para todo $k\ge2$**. Junto con la [construcción por bloques ya conocida](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) establece $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge2$. Por ejemplo, $N(63,2)=3969$, $N(127,2)=16129$ y $N(255,2)=65025$.
+
+Lean demuestra tanto [la cota para todas las longitudes](formal/Erdos176/Goss/Universal.lean) como [la igualdad para toda la familia de Mersenne](formal/Erdos176/Goss/Mersenne.lean). La [prueba a partir de 202](notes/coupling.md) y la igualdad a partir de $m=8$ usan los tres axiomas habituales de mathlib. Algunos casos pequeños emplean también cálculo nativo. La [guía de verificación](notes/universal.md) detalla las dependencias y las instrucciones de compilación.
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 
@@ -107,7 +109,10 @@ Se usa Lean 4.28.0 y mathlib fijado en [el manifiesto](formal/lake-manifest.json
 ```sh
 cd formal
 lake exe cache get
+export LEAN_NUM_THREADS=1
 lake build
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake lean CheckUniversal.lean
 ```
 
 Los [enunciados generales](formal/Erdos176.lean) se refieren a signos de un intervalo finito. El resultado para la raíz garantiza $S^2>k$, incluso cuando $k$ es un cuadrado. Para la versión con varias escalas, cualquier entero $L\ge1$ con $3\cdot2^L\le\lfloor\sqrt{k}\rfloor$ permite usar
@@ -116,7 +121,7 @@ Los [enunciados generales](formal/Erdos176.lean) se refieren a signos de un inte
 N(k,\sqrt k)\le(k+2^L)\left\lceil\frac{32k(\lfloor\sqrt k\rfloor+2)}L\right\rceil-1.
 ```
 
-La compilación imprime los axiomas de los resultados. Las cotas generales y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. La refutación para 31 y la clasificación periódica también se comprueban solo con esos axiomas. Los valores exactos y la minimalidad emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
+La compilación imprime los axiomas de los resultados. La prueba analítica y la [corrección del verificador](formal/Erdos176/Cert/Forms.lean) utilizan los tres axiomas habituales de mathlib. La refutación para 31 y la clasificación periódica también se comprueban solo con esos axiomas. Los casos finitos de la cota universal, los valores exactos pequeños y la minimalidad emplean además `native_decide`, que confía en el compilador de Lean. Los dos verificadores en Python ofrecen vías de comprobación adicionales.
 
 Para repetir los controles del argumento escrito con la biblioteca estándar, ejecutar desde la raíz
 

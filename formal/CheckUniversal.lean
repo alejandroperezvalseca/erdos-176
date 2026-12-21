@@ -1,0 +1,39 @@
+import Erdos176.Goss.Universal
+import Erdos176.Goss.Mersenne
+import Lean.Util.CollectAxioms
+
+/-!
+Run with "lake lean CheckUniversal.lean" after building both modules.
+This checks the statement in elementary notation and rejects unexpected
+axioms, including an admitted proof in any transitive dependency.
+-/
+
+open Finset
+
+-- No assumptions on f outside 1,...,k².
+example (k : ℕ) (hk : k ≥ 2) (f : ℕ → ℤ)
+    (hf : ∀ i, 1 ≤ i → i ≤ k*k → f i = -1 ∨ f i = 1) :
+    ∃ a d : ℕ, 1 ≤ a ∧ 1 ≤ d ∧ a+(k-1)*d ≤ k*k ∧
+      2 ≤ |∑ i ∈ range k, f (a+i*d)| := by
+  rw [← sq]
+  apply Erdos176.threshold_two_square k hk
+  intro i hi hu
+  rw [sq] at hu
+  rcases hf i hi hu with e|e <;> rw [e] <;> decide
+
+open Lean in
+run_cmd do
+  let base : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let computed := base ++ [`Lean.ofReduceBool, `Lean.trustCompiler]
+  let check := fun (name : Name) (allowed : List Name) => do
+    let axs ← collectAxioms name
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {name}"
+    logInfo m!"{name} uses {axs}"
+  for name in [``Erdos176.goss_large, ``Erdos176.goss_outside_nine,
+      ``Erdos176.Goss.Input.sound, ``Erdos176.exact_mersenne_large] do
+    check name base
+  for name in [``Erdos176.goss, ``Erdos176.threshold_two_square,
+      ``Erdos176.exact_mersenne] do
+    check name computed
