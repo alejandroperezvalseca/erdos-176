@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · 21 December 2026 · [Theorem in Lean](../formal/Erdos
 | 5 | 129 |
 | 7 | 153 |
 
-The proof of these statements uses only `propext`, `Classical.choice` and `Quot.sound`. Together with [the earlier bound from 158](layers.md), it replaces thirteen matrix calculations in the [universal proof](../formal/Erdos176/Goss/Universal.lean). The finite matrix part now consists of 63 odd lengths. Only six of these exceed 127.
+The proof of these statements uses only `propext`, `Classical.choice` and `Quot.sound`. Together with [the earlier bound from 158](layers.md), it replaces thirteen matrix calculations in the [universal proof](../formal/Erdos176/Goss/Universal.lean). This leaves 63 odd lengths at this stage. [Counting errors in odd columns](sectors.md) removes one more.
 
 Two changes account for the improvement. The endpoints of a progression are congruent modulo $k$, so we can sum the cross terms of the two endpoints exactly. At length 157 we also keep the functions of the error counts from the two diagonal estimates, down to the last comparison with the column polynomials.
 
@@ -174,4 +174,4 @@ cd formal
 LEAN_NUM_THREADS=1 lake build Erdos176.Charges.Bound
 ~~~
 
-The [earlier divisor theorem](../formal/Erdos176/Cycle/Bound.lean) handles 149 and 155. Combining these results with the even lengths and the bound from 158 gives [`goss_from_152`, `goss_by_divisibility` and `goss_outside_six`](../formal/Erdos176/Charges/Bound.lean). For the universal theorem the [remaining matrix checks](../formal/Erdos176/Goss/FiniteSquare.lean) above 127 are at 133, 135, 141, 145, 147 and 151.
+The [earlier divisor theorem](../formal/Erdos176/Cycle/Bound.lean) handles 149 and 155. Combining these results with the even lengths and the bound from 158 gives [`goss_from_152`, `goss_by_divisibility` and `goss_outside_six`](../formal/Erdos176/Charges/Bound.lean). The [next comparison](sectors.md) treats 151. The scripts above run that comparison as well.

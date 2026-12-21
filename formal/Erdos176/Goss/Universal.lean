@@ -3,14 +3,14 @@ import Erdos176.Goss.Threshold
 import Erdos176.PrimeLower
 
 /-! Goss's square bound for discrepancy two at every length.
-Only the 63 finite matrix instances below 152 use native evaluation. -/
+Only the 62 finite matrix instances below 148 use native evaluation. -/
 namespace Erdos176
 
 /-- For every length at least two, the first k² signs force discrepancy at least two. -/
 theorem goss (k : ℕ) (hk : 2 ≤ k) : ForcesTwo (k^2) k := by
-  by_cases hu : k ≤ 151
+  by_cases hu : k ≤ 147
   · exact Goss.finite_square k hk hu
-  exact goss_from_152 k (by omega)
+  exact goss_from_148 k (by omega)
 
 /-- The same theorem with the interval, positive difference and sum written out. -/
 theorem threshold_two_square (k : ℕ) (hk : 2 ≤ k) (f : ℕ → ℤ)

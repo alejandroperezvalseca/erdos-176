@@ -1,4 +1,4 @@
-"""Exact integer checks for the comparisons in notes/charges.md."""
+"""Exact integer checks for the comparisons in notes/charges.md and notes/sectors.md."""
 
 from functools import lru_cache
 
@@ -11,7 +11,7 @@ DIVISORS = {
     7: (153,),
 }
 CHECKS = sorted((k, r) for r, group in DIVISORS.items() for k in group)
-CHECKS += [(157, "light"), (157, "tilted")]
+CHECKS += [(151, "odd"), (157, "light"), (157, "tilted")]
 
 NORMAL = (
     (1053, 942, 844, 755, 676, 606, 543, 486, 436, 390, 350, 314, 282, 253,
@@ -19,6 +19,7 @@ NORMAL = (
     (0, 382, 347, 305, 262, 190, 165, 141, 118, 95, 71),
     20855,
 )
+SECTORS = (NORMAL[0], (0, 375, 340, 303, 265, 227, 174, 139, 103, 69, 21), NORMAL[2])
 BRIEF = (
     (1680, 1399, 1164, 969, 807, 672, 559, 466, 388, 323, 269, 224, 186, 155,
      129, 107, 89, 74, 62, 52, 43, 36, 30, 25, 20, 17, 14, 12, 10, 8, 6, 5),
@@ -26,6 +27,7 @@ BRIEF = (
     12636,
 )
 WEIGHTS = {
+    "odd": (65828, 513312, 364592, 207819, 187028),
     "brief": (166449, 1608236, 2659963, 570340),
     3: (0, 2107000, 3149000, 238000),
     5: (387000, 3534000, 2769000, 2996000),
@@ -36,6 +38,8 @@ WEIGHTS = {
 
 
 def setting(k):
+    if k == 151:
+        return SECTORS
     return BRIEF if k in (95, 101) else NORMAL
 
 
@@ -78,6 +82,11 @@ def tariff(k, case, j, m):
     if isinstance(case, int):
         require(case >= 3 and case % 2 == 1 and p % case == 0)
         return H, p*(s*s-(case*a)**2)//case-2*s*s, p
+    if case == "odd":
+        require(k == 151)
+        cost = 4*m+4*min(2*m, p)+max(16*m, 8*m+4*min(4*m, p))
+        floor = 3*(p*p-4)//2-12*(t+j+3)*p-6*p+192*(s//8)
+        return cost, floor, 1
     require(k == 157)
     if case == "light":
         L = 6*min(2*m, p)+min(6*m, 2*p)

@@ -33,7 +33,8 @@ run_cmd do
   for mod in [`Erdos176.Goss.Through95, `Erdos176.Goss.Cases.K125,
       `Erdos176.Goss.Cases.K129, `Erdos176.Goss.Cases.K131,
       `Erdos176.Goss.Cases.K137, `Erdos176.Goss.Cases.K139,
-      `Erdos176.Goss.Cases.K143, `Erdos176.Goss.Cases.K153,
+      `Erdos176.Goss.Cases.K143, `Erdos176.Goss.Cases.K151,
+      `Erdos176.Goss.Cases.K153,
       `Erdos176.Goss.Cases.K157] do
     if imports.contains mod then
       throwError "Redundant matrix dependency {mod}"
@@ -47,7 +48,8 @@ run_cmd do
         throwError "Unexpected axiom {ax} in {name}"
     logInfo m!"{name} uses {axs}"
   for name in [``Erdos176.goss_large, ``Erdos176.goss_from_158,
-      ``Erdos176.goss_from_152, ``Erdos176.goss_by_divisibility,
+      ``Erdos176.goss_from_152, ``Erdos176.goss_from_148,
+      ``Erdos176.Sectors.square151, ``Erdos176.goss_outside_five, ``Erdos176.goss_by_divisibility,
       ``Erdos176.goss_outside_six, ``Erdos176.limsup_ratioTwo,
       ``Erdos176.prime_filter_neBot, ``Erdos176.tendsto_ratioTwo_primes,
       ``Erdos176.Goss.Input.sound, ``Erdos176.exact_mersenne_large] do

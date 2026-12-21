@@ -1,4 +1,4 @@
-"""Cross-check notes/charges.md against explicit pairs and a forward recursion."""
+"""Cross-check charges and sectors against explicit pairs and a forward recursion."""
 
 from fractions import Fraction
 from math import floor
@@ -83,6 +83,27 @@ def column_cost(k, j, t, v, G, F, Z):
     return value-12*a*G*norm
 
 
+def odd_blocks(k, j, D):
+    """Count complete blocks in each class and check their columns and disjointness."""
+    p, q = k+1, k-1
+    require(p % D == 0 and p//D % 2 == 1 and D % 4 == 0)
+    visited = set()
+    required = 0
+    for b in range(1, D, 2):
+        for start in range(p*j+b, p*(q-j), D*p):
+            block = range(start, start+D*p, D)
+            if block[-1] >= p*(q-j):
+                break
+            residue = [x % p for x in block]
+            require(set(residue) == set(range(b, p, D)))
+            require(all(residue.count(y) == D for y in set(residue)))
+            require(visited.isdisjoint(block))
+            visited.update(block)
+            required += (D-2)//2
+    require(len(visited) == (D//2)*((q-2*j)//D)*p)
+    return required
+
+
 def cubic():
     p, count = 158, 0
     for j in range(11):
@@ -111,7 +132,11 @@ def audit(k, case):
         s, r, t = q-2*j, 2*j+2, max(3, j+1)
         prices = [column_cost(k, j, z, v, G, F, Z) for z in range(s+1)]
         require(all(x == C.score(k, j, z) for z, x in enumerate(prices)))
-        if case == "light":
+        if case == "odd":
+            d = 1
+            added = 16*odd_blocks(k, j, 8)
+            Y = (6*(p*p-4)-(48*(t+j+3)+24)*p)//4+added
+        elif case == "light":
             d = s*(2*s-p)
             Y = d*(p*p-8-(9*(t+j+3)+4)*p)-9*(t-j)*((2*s-p)*p*r+2*s*s)
         elif case == "tilted":
@@ -130,6 +155,10 @@ def audit(k, case):
                 pay = 2*s*s-(s-2*x)**2-(s-2*y)**2+2*(x-y)**2
                 if case == "light":
                     pay = d*(12*min(m, h)+2*min(3*m, p))+9*(t-j)*pay
+                if case == "odd":
+                    one = 16*m+32*min(m, h)
+                    shared = 16*m+32*min(m, p//4)
+                    pay = max(one+2*shared, one+64*(x+y))//4
                 if case == "tilted":
                     pay = min(4*m, 2*(m+r), 2*p)
                     require(pay >= 4*max(x, y))
@@ -152,7 +181,7 @@ def audit(k, case):
 
 def coverage():
     samples = {k for k, _ in C.CHECKS}
-    require(len(samples) == 13)
+    require(len(samples) == 14)
     for r, threshold in ((3, 95), (5, 129), (7, 153)):
         for k in range(threshold, 158, 2):
             if (k+1) % r == 0:
@@ -160,7 +189,7 @@ def coverage():
     missing = sorted(set(range(3, 158, 2))-samples-{149, 155})
     require(missing == list(range(3, 95, 2))+
             [97, 99, 103, 105, 109, 111, 115, 117, 121, 123, 127,
-             133, 135, 141, 145, 147, 151])
+             133, 135, 141, 145, 147])
     return len(missing)
 
 

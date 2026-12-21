@@ -32,15 +32,16 @@ Allow several hours for a first build on a laptop. The thread limit keeps large 
 | Lengths | Proof |
 |---|---|
 | Even, $k\ge2$ | [Consecutive windows and a progression of step $k$](../formal/Erdos176/Goss/Reduction.lean) |
-| $2\le k\le151$ | [Finite theorem](../formal/Erdos176/Goss/FiniteSquare.lean), using [divisors 3 and 5](charges.md) when applicable |
+| $2\le k\le147$ | [Finite theorem](../formal/Erdos176/Goss/FiniteSquare.lean), using [divisors 3 and 5](charges.md) when applicable |
+| $149,151$ | [Divisor 3 and the odd columns at period 152](sectors.md) |
 | $153,155,157$ | [The endpoint sum and odd divisors](../formal/Erdos176/Charges/Bound.lean) |
 | $158\le k\le187$ outside the list below | [A finite covering argument](../formal/Erdos176/Bias/Reduction.lean) using divisors and the estimates at 159 and 181 |
 | $163,165,171,175,177,183,187$ | [Error counts across strips](layers.md) and [seven comparisons evaluated by the kernel](../formal/Erdos176/Layers/Seven.lean) |
 | $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
-The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 152 onward the [analytic theorem](../formal/Erdos176/Charges/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
+The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 148 onward the [analytic theorem](../formal/Erdos176/Sectors/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
 
-The 63 matrix lengths are all 39 odd integers from 3 through 79, [these 15 lengths](../formal/Erdos176/Goss/Selected.lean) between 80 and 120, and $121,123,127,133,135,141,145,147,151$. The [finite proof](../formal/Erdos176/Goss/FiniteSquare.lean) checks that the cases are exhaustive. The longer optional matrix batches in the repository supply alternative proofs.
+The 62 matrix lengths are all 39 odd integers from 3 through 79, [these 15 lengths](../formal/Erdos176/Goss/Selected.lean) between 80 and 120, and $121,123,127,133,135,141,145,147$. The [finite proof](../formal/Erdos176/Goss/FiniteSquare.lean) checks that the cases are exhaustive. The longer optional matrix batches in the repository supply alternative proofs.
 
 ## 3. Trust assumptions
 
@@ -49,6 +50,7 @@ The [check file](../formal/CheckUniversal.lean) first rejects imports of the pri
 | Declaration | Axioms |
 |---|---|
 | `Erdos176.goss_large`, `Erdos176.goss_from_158`, `Erdos176.goss_from_152`, `Erdos176.goss_by_divisibility`, `Erdos176.goss_outside_six`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Erdos176.goss_from_148`, `Erdos176.goss_outside_five`, `Erdos176.Sectors.square151` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Erdos176.limsup_ratioTwo`, `Erdos176.prime_filter_neBot`, `Erdos176.tendsto_ratioTwo_primes` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Erdos176.goss`, `Erdos176.threshold_two_square`, `Erdos176.exact_mersenne`, `Erdos176.forcesTwo_iff`, `Erdos176.N₂_square`, `Erdos176.N₂_mersenne`, `Erdos176.N₂_prime_bounds` | The same three plus `Lean.ofReduceBool` and `Lean.trustCompiler` |
 

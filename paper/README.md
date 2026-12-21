@@ -21,7 +21,7 @@ The article proves $N(k,2)\le k^2$ for all $k\ge2$ and derives equality at $k=2^
 
 The programs used for the article are fixed at [revision `c392adf`](https://github.com/alejandroperezvalseca/erdos-176/tree/c392adf0a5fd9b73457bb6b19280173718902420). The [reproduction guide](../notes/square.md#5-reproduction) gives both the portable and the AVX2 commands. Only the run with `--matrix` rebuilds the two matrices at every required length. The shorter default run checks the format and coverage of the pivot table and recomputes the 868 comparisons.
 
-Section 29 describes a complete proof in Lean at [revision `3f7d05e`](https://github.com/alejandroperezvalseca/erdos-176/tree/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4). Its [reproduction guide](../notes/universal.md) gives the build commands and the checks on 17 declarations. The [first edition](https://github.com/alejandroperezvalseca/erdos-176/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf) of 20 December remains available. Sections 2–28 are identical in both editions.
+Section 29 describes a complete proof in Lean at [revision `3f7d05e`](https://github.com/alejandroperezvalseca/erdos-176/tree/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4). Its [reproduction guide](https://github.com/alejandroperezvalseca/erdos-176/blob/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4/notes/universal.md) gives the build commands and the checks on 17 declarations. The [first edition](https://github.com/alejandroperezvalseca/erdos-176/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf) of 20 December remains available. Sections 2–28 are identical in both editions.
 
 ### Repeating the 101 factorizations
 
@@ -49,7 +49,7 @@ After the 101 factorizations were reproduced, the same test from Sections 3 and 
 
 After the first edition we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.
 
-The [full theorem in Lean](../formal/Erdos176/Goss/Universal.lean) uses native computations at 63 odd lengths and an [analytic reduction](../notes/charges.md) from 152. The numerical inputs for Sections 2–28 remain unchanged.
+The [full theorem in Lean](../formal/Erdos176/Goss/Universal.lean) uses native computations at 62 odd lengths and an [analytic reduction](../notes/sectors.md) from 148. The numerical inputs for Sections 2–28 remain unchanged.
 
 The [executable Lean proof](../notes/goss.md#running-the-proof-in-lean) independently reconstructs the factors. It extends the consecutive range in Lean [through 39](../formal/Erdos176/Goss/Extended.lean). A [separate computation at 63](../formal/Erdos176/Goss/SixtyThree.lean) yields the exact threshold 3969. A [faster implementation](../notes/goss.md#a-faster-matrix-check-in-lean) proves all lengths [through 207](../formal/Erdos176/Goss/Through207.lean) using matrices and odd divisors. It also proves [the exact threshold 16129 at 127](../formal/Erdos176/Goss/OneTwentySeven.lean). The [integer bounds](../formal/Erdos176/Goss/Bounded.lean) apply in any order of accumulation.
 
