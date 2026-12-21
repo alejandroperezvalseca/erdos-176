@@ -114,14 +114,14 @@ The [single-pass computation](../formal/GramArithmetic/Steps.lean) builds the tw
 
 Only the dot products use machine arithmetic. The [word calculation](../formal/Erdos176/Goss/Word.lean) proves that each result is the integer dot product reduced modulo $2^{64}$. On completion the checker bounds the squared norm of every column by $2^{62}-1$, using unbounded integers. The [budget argument](../formal/Erdos176/Goss/Bounded.lean) then bounds every prefix dot product in absolute value by the same number. Thus each signed result is exact, even for the earlier dots used while building a column.
 
-The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 127](../formal/Erdos176/Goss/Through127.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through127` and supplies a second Lean proof of the upper bound at 63.
+The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 143](../formal/Erdos176/Goss/Through143.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through143` and supplies a second Lean proof of the upper bound at 63.
 
 A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) gives `Erdos176.exact127`, or `ForcesTwo n 127 ↔ 16129 ≤ n` for all $n$. The only numerical input to the upper bound is the length. The lower bound comes from the earlier [stripe construction](../RESULTS.md#the-counterexample).
 
 ~~~sh
 cd formal
 lake build Erdos176.Goss.Certification
-lake build Erdos176.Goss.Through127
+lake build Erdos176.Goss.Through143
 lake build Erdos176.Goss.OneTwentySeven
 lake lean CheckPacked.lean
 ~~~
@@ -137,6 +137,10 @@ Beginning with the [lengths 105 to 111](../formal/Erdos176/Goss/Through111.lean)
 The proofs cover [the four dot products](../formal/Erdos176/Goss/BatchDots.lean), [signed division and rounding](../formal/Erdos176/Goss/BatchEntry.lean), [the common prefix of the four columns](../formal/Erdos176/Goss/BatchGroup.lean) and [the final matrix criterion](../formal/Erdos176/Goss/BatchProof.lean). The range checks ensure the scaled entry and the signed dot product each have magnitude below $2^{62}$. The difference therefore fits in a signed 64-bit word. Ties still round towards zero. The soundness theorem uses the standard mathlib axioms. The concrete evaluations use `native_decide`.
 
 For a separate [diagnostic](../formal/CheckBatch.lean), run `lake lean CheckBatch.lean` in the formal directory. It compares all bytes of the two triangular tables with the single-column calculation at every odd length from 3 to 39. It checks all 22 pairs of minimum pivots at those lengths and at 47, 63 and 79 against the C++ results. It also tests the rounding rule and out-of-range inputs.
+
+### Running longer calculations separately
+
+Starting with $k=129$, each [numerical theorem](../formal/Erdos176/Goss/Cases/K129.lean) imports a [small input module](../formal/Erdos176/Goss/Input.lean) with the weight formulas and the four-column computation. It needs no precomputed factors. The [agreement proof](../formal/Erdos176/Goss/InputProof.lean) identifies those formulas with the two quadratic forms for all odd $k\ge11$. This lets Lean finish a numerical calculation without keeping the imports of the proof of the matrix criterion in memory. Each completed length can be reused by later builds.
 
 ## Reproducible integer verification
 
