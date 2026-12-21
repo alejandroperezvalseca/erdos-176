@@ -99,7 +99,7 @@ Use the [first-shift comparison](coupling.md#4-integer-checks) with the followin
 | 193 | (1) | 11 | 32 | 2900 |
 | 193 | (4) | 9 | $266,241,215,189,161,128,78,0$ | 2810 |
 
-The kernel checks all four strict inequalities. The [arithmetic check](../pruebas/bias.py) also solves the two affine inequalities for $B$ at their crossing and checks (1) at every integer value of $g$ in range. The lengths $189,191,195,197,199$ follow from divisors $5,3,7,3,5$ of $k+1$, respectively. The [reduction](../formal/Erdos176/Bias/Reduction.lean) leaves only $163,165,171,175,177,183,187$ above 157 for the [universal proof](universal.md).
+The kernel checks all four strict inequalities. The [arithmetic check](../pruebas/bias.py) also solves the two affine inequalities for $B$ at their crossing and checks (1) at every integer value of $g$ in range. The lengths $189,191,195,197,199$ follow from divisors $5,3,7,3,5$ of $k+1$, respectively. The [reduction](../formal/Erdos176/Bias/Reduction.lean) leaves only $163,165,171,175,177,183,187$ above 157. A [comparison across adjacent strips](layers.md) handles all seven.
 
 ~~~sh
 python3 pruebas/bias.py

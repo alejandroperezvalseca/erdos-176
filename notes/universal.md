@@ -25,7 +25,7 @@ lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
 lake lean CheckUniversal.lean
 ~~~
 
-Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Bias.Reduction` from the same directory.
+Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Layers.Bound` from the same directory.
 
 ## 2. Exhaustion of lengths
 
@@ -34,10 +34,10 @@ Allow several hours for a first build on a laptop. The thread limit keeps large 
 | Even, $k\ge2$ | [Consecutive windows and a progression of step $k$](../formal/Erdos176/Goss/Reduction.lean) |
 | $2\le k\le157$ | [Finite theorem](../formal/Erdos176/Goss/Through157.lean), using the odd-divisor bound when applicable |
 | $158\le k\le187$ outside the list below | [A finite covering argument](../formal/Erdos176/Bias/Reduction.lean) using divisors and the estimates at 159 and 181 |
-| $163,165,171,175,177,183,187$ | [Seven evaluated instances](../formal/Erdos176/Goss/Universal.lean) of the [proved matrix criterion](../formal/Erdos176/Goss/InputProof.lean) |
+| $163,165,171,175,177,183,187$ | [Error counts across strips](layers.md) and [seven comparisons evaluated by the kernel](../formal/Erdos176/Layers/Seven.lean) |
 | $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
-The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 188 onward the universal proof uses inequalities.
+The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 158 onward the [analytic theorem](../formal/Erdos176/Layers/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
 
 ## 3. Trust assumptions
 
@@ -45,7 +45,7 @@ The [check file](../formal/CheckUniversal.lean) first rejects imports of the pri
 
 | Declaration | Axioms |
 |---|---|
-| `Erdos176.goss_large`, `Erdos176.goss_outside_seven`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Erdos176.goss_large`, `Erdos176.goss_from_158`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Erdos176.goss`, `Erdos176.threshold_two_square`, `Erdos176.exact_mersenne` | The same three plus `Lean.ofReduceBool` and `Lean.trustCompiler` |
 
 The extra axioms arise from `native_decide` in the finite part. The [general arithmetic argument](../formal/Erdos176/Goss/BatchProof.lean) proves that a successful computation suffices. The compiler is trusted to evaluate the concrete Boolean tests. The analytic part uses ordinary kernel reduction for its finite comparisons.

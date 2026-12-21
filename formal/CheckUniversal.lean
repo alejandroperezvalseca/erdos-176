@@ -37,7 +37,7 @@ run_cmd do
       unless allowed.contains ax do
         throwError "Unexpected axiom {ax} in {name}"
     logInfo m!"{name} uses {axs}"
-  for name in [``Erdos176.goss_large, ``Erdos176.goss_outside_seven,
+  for name in [``Erdos176.goss_large, ``Erdos176.goss_from_158,
       ``Erdos176.Goss.Input.sound, ``Erdos176.exact_mersenne_large] do
     check name base
   for name in [``Erdos176.goss, ``Erdos176.threshold_two_square,

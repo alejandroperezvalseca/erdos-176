@@ -47,7 +47,7 @@ After the 101 factorizations were reproduced, the same test from Sections 3 and 
 
 After the article was written we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.
 
-The [full theorem in Lean](../formal/Erdos176/Goss/Universal.lean) now has a [separate reproduction guide](../notes/universal.md). The Lean proof uses native computations at finite lengths and an [analytic reduction](../notes/bias.md) from 188. The numerical inputs for the original paper remain unchanged.
+The [full theorem in Lean](../formal/Erdos176/Goss/Universal.lean) now has a [separate reproduction guide](../notes/universal.md). The Lean proof uses native computations at finite lengths and an [analytic reduction](../notes/layers.md) from 158. The numerical inputs for the original paper remain unchanged.
 
 The [executable Lean proof](../notes/goss.md#running-the-proof-in-lean) independently reconstructs the factors. It extends the consecutive range in Lean [through 39](../formal/Erdos176/Goss/Extended.lean). A [separate computation at 63](../formal/Erdos176/Goss/SixtyThree.lean) yields the exact threshold 3969. A [faster implementation](../notes/goss.md#a-faster-matrix-check-in-lean) proves all lengths [through 195](../formal/Erdos176/Goss/Through195.lean). It also proves [the exact threshold 16129 at 127](../formal/Erdos176/Goss/OneTwentySeven.lean). The [integer bounds](../formal/Erdos176/Goss/Bounded.lean) apply in any order of accumulation.
 
