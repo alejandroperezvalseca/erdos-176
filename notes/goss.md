@@ -114,19 +114,21 @@ The [single-pass computation](../formal/GramArithmetic/Steps.lean) builds the tw
 
 Only the dot products use machine arithmetic. The [word calculation](../formal/Erdos176/Goss/Word.lean) proves that each result is the integer dot product reduced modulo $2^{64}$. On completion the checker bounds the squared norm of every column by $2^{62}-1$, using unbounded integers. The [budget argument](../formal/Erdos176/Goss/Bounded.lean) then bounds every prefix dot product in absolute value by the same number. Thus each signed result is exact, even for the earlier dots used while building a column.
 
-The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 111](../formal/Erdos176/Goss/Through111.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through111` and supplies a second Lean proof of the upper bound at 63.
+The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 127](../formal/Erdos176/Goss/Through127.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through127` and supplies a second Lean proof of the upper bound at 63.
 
 A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) gives `Erdos176.exact127`, or `ForcesTwo n 127 ↔ 16129 ≤ n` for all $n$. The only numerical input to the upper bound is the length. The lower bound comes from the earlier [stripe construction](../RESULTS.md#the-counterexample).
 
 ~~~sh
 cd formal
 lake build Erdos176.Goss.Certification
-lake build Erdos176.Goss.Through111
+lake build Erdos176.Goss.Through127
 lake build Erdos176.Goss.OneTwentySeven
 lake lean CheckPacked.lean
 ~~~
 
 The [diagnostic](../formal/CheckPacked.lean) compares 21 pairs of minimum pivots at the odd lengths from 3 to 39 and at 47 and 63. It also checks all 18 blocks through length 19 with a separate pass over the constructed factors. In each block, deleting the last column's entries and changing the initial pivot are tested separately. The two-pass checker rejected all 36 corrupted tables. The proof files do not read this diagnostic or any pivot table.
+
+The computations at [121](../formal/Erdos176/Goss/Cases/K121.lean), [123](../formal/Erdos176/Goss/Cases/K123.lean) and [125](../formal/Erdos176/Goss/Cases/K125.lean) have separate modules so each result is saved as it finishes. The theorem through 127 then uses the existing standalone proof at that length.
 
 ### Four columns at a time
 
