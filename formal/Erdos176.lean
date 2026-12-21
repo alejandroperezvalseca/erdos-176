@@ -6,7 +6,7 @@ import Erdos176.Goss.Extended
 import Erdos176.Goss.Certification
 import Erdos176.Odd.Special
 import Erdos176.Cycle.Bound
-import Erdos176.Layers.Bound
+import Erdos176.Charges.Bound
 import Erdos176.Quartic.Bound
 import Erdos176.Period.Finite
 import Erdos176.Boost.Aggregate
@@ -136,6 +136,9 @@ end Erdos176
 #print axioms Erdos176.Odd.sufficient
 #print axioms Erdos176.goss_large
 #print axioms Erdos176.goss_from_158
+#print axioms Erdos176.goss_from_152
+#print axioms Erdos176.goss_by_divisibility
+#print axioms Erdos176.goss_outside_six
 #print axioms Erdos176.exact_mersenne_large
 #print axioms Erdos176.threshold_root
 #print axioms Erdos176.threshold_multiscale

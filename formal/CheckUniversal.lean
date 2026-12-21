@@ -1,9 +1,10 @@
 import Erdos176.Goss.Universal
 import Erdos176.Goss.Mersenne
+import Erdos176.Goss.Asymptotics
 import Lean.Util.CollectAxioms
 
 /-!
-Run with "lake lean CheckUniversal.lean" after building both modules.
+Run with "lake lean CheckUniversal.lean" after building all three modules.
 This checks the statement in elementary notation and rejects unexpected
 axioms, including an admitted proof in any transitive dependency.
 -/
@@ -29,6 +30,14 @@ run_cmd do
     if imports.contains mod then
       throwError "Unexpected prime certificate dependency {mod}"
   logInfo "No prime certificate modules imported"
+  for mod in [`Erdos176.Goss.Through95, `Erdos176.Goss.Cases.K125,
+      `Erdos176.Goss.Cases.K129, `Erdos176.Goss.Cases.K131,
+      `Erdos176.Goss.Cases.K137, `Erdos176.Goss.Cases.K139,
+      `Erdos176.Goss.Cases.K143, `Erdos176.Goss.Cases.K153,
+      `Erdos176.Goss.Cases.K157] do
+    if imports.contains mod then
+      throwError "Redundant matrix dependency {mod}"
+  logInfo "No superseded matrix modules imported"
   let base : List Name := [`propext, `Classical.choice, `Quot.sound]
   let computed := base ++ [`Lean.ofReduceBool, `Lean.trustCompiler]
   let check := fun (name : Name) (allowed : List Name) => do
@@ -38,8 +47,12 @@ run_cmd do
         throwError "Unexpected axiom {ax} in {name}"
     logInfo m!"{name} uses {axs}"
   for name in [``Erdos176.goss_large, ``Erdos176.goss_from_158,
+      ``Erdos176.goss_from_152, ``Erdos176.goss_by_divisibility,
+      ``Erdos176.goss_outside_six, ``Erdos176.limsup_ratioTwo,
+      ``Erdos176.prime_filter_neBot, ``Erdos176.tendsto_ratioTwo_primes,
       ``Erdos176.Goss.Input.sound, ``Erdos176.exact_mersenne_large] do
     check name base
   for name in [``Erdos176.goss, ``Erdos176.threshold_two_square,
-      ``Erdos176.exact_mersenne] do
+      ``Erdos176.exact_mersenne, ``Erdos176.N₂_square, ``Erdos176.N₂_mersenne,
+      ``Erdos176.forcesTwo_iff, ``Erdos176.N₂_prime_bounds] do
     check name computed

@@ -1,4 +1,5 @@
 import Erdos176.Goss.Range
+import Erdos176.Goss.Threshold
 import Erdos176.Goss.OneTwentySeven
 import Erdos176.Cycle.Bound
 
@@ -25,6 +26,10 @@ theorem exact_mersenne (m n : ℕ) (hm : 2 ≤ m) :
     exact le_of_not_gt (fun h => mersenne_lower (m-1) (2^m-1) n hk hp h hn)
   · exact Four.enlarge (Goss.through63 _ hk hu)
 
+theorem N₂_mersenne (m : ℕ) (hm : 2 ≤ m) : N₂ (2^m-1) = (2^m-1)^2 :=
+  N₂_eq_of (fun n => exact_mersenne m n hm)
+
 end Erdos176
 
 #print axioms Erdos176.exact_mersenne
+#print axioms Erdos176.N₂_mersenne

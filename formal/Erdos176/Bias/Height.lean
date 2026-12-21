@@ -34,13 +34,14 @@ lemma readings (safe : Safe (k^2) k f) (hk : 5 ≤ k) (hp : k+1=2*h)
   unfold blend Truncation.fee due
   linarith only [hv,hx]
 
-lemma paid (safe : Safe (k^2) k f) (hk : 5 ≤ k) (hp : k+1=2*h) (hh : h%2=1)
+/-- The truncated change count before replacing each term by a multiple of the variance. -/
+lemma fee_only (safe : Safe (k^2) k f) (hk : 5 ≤ k) (hp : k+1=2*h) (hh : h%2=1)
     (hj : 4*(2*j+2) ≤ k+1)
     (h0 : 2*imbalance (maincol k f) ≤ (k:ℤ)+1)
     (h1 : 2*imbalance (second k h f) ≤ (k:ℤ)+1) :
-    bothLight k j+9*rate ((k:ℤ)+1) (2*j+2)*((buffer j:ℤ)-j)*
-      (((k:ℤ)+1)-2*tiltMass (model k h f)) ≤
-      27*((k:ℤ)+1)*variance k j f := by
+    ((k:ℤ)+1)^2-8-9*((buffer j:ℤ)+j+3)*((k:ℤ)+1)-4*((k:ℤ)+1)-
+      18*((buffer j:ℤ)-j)*tiltMass (model k h f) ≤
+      (∑ d ∈ initial (model k h f), Truncation.fee k h j f d)-Truncation.fee k h j f h := by
   let u := model k h f
   have hw : binary u := model_binary k h f
   have ha : anti u h := model_anti hp f
@@ -69,6 +70,20 @@ lemma paid (safe : Safe (k^2) k f) (hk : 5 ≤ k) (hp : k+1=2*h) (hh : h%2=1)
     dsimp only [u] at *
     linarith only [hx,hy,hu,hv,loss_pos (k:=k) safe.sign h (buffer j) j h,
       blend_top (maincol k f) h,blend_top (second k h f) h]
+  exact hs
+
+lemma paid (safe : Safe (k^2) k f) (hk : 5 ≤ k) (hp : k+1=2*h) (hh : h%2=1)
+    (hj : 4*(2*j+2) ≤ k+1)
+    (h0 : 2*imbalance (maincol k f) ≤ (k:ℤ)+1)
+    (h1 : 2*imbalance (second k h f) ≤ (k:ℤ)+1) :
+    bothLight k j+9*rate ((k:ℤ)+1) (2*j+2)*((buffer j:ℤ)-j)*
+      (((k:ℤ)+1)-2*tiltMass (model k h f)) ≤
+      27*((k:ℤ)+1)*variance k j f := by
+  let u := model k h f
+  have hw : binary u := model_binary k h f
+  have ha : anti u h := model_anti hp f
+  have hd := distinguished hp hw ha
+  have hs := fee_only safe hk hp hh hj h0 h1
   have hc := gain_at hd (fun d _ => fee_le safe (by omega) hp hj d)
   rw [← mul_sum,← mul_sum,joint_sum hp hw ha] at hc
   have hz : 0 ≤ rate ((k:ℤ)+1) (2*j+2) := rate_ge (by omega) (by omega)

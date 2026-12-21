@@ -10,7 +10,9 @@ El [ejemplo interactivo de las fichas](ejemplos/fichas.html) muestra el caso $N(
 
 La [demostración de la conjetura de Goss](notes/square.md) da **$N(k,2)\le k^2$ para todo $k\ge2$**. Junto con la [construcción por bloques ya conocida](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) establece $N(2^m-1,2)=(2^m-1)^2$ para todo $m\ge2$. Por ejemplo, $N(63,2)=3969$, $N(127,2)=16129$ y $N(255,2)=65025$.
 
-Lean demuestra tanto [la cota para todas las longitudes](formal/Erdos176/Goss/Universal.lean) como [la igualdad para toda la familia de Mersenne](formal/Erdos176/Goss/Mersenne.lean). La [prueba a partir de 158](notes/layers.md) y la igualdad a partir de $m=8$ usan los tres axiomas habituales de mathlib. Algunos casos pequeños emplean también cálculo nativo. La [guía de verificación](notes/universal.md) detalla las dependencias y las instrucciones de compilación.
+Lean demuestra tanto [la cota para todas las longitudes](formal/Erdos176/Goss/Universal.lean) como [la igualdad para toda la familia de Mersenne](formal/Erdos176/Goss/Mersenne.lean). La [prueba a partir de 152](notes/charges.md) y la igualdad a partir de $m=8$ usan los tres axiomas habituales de mathlib. Las [63 longitudes que requieren matrices en esta prueba](formal/Erdos176/Goss/FiniteSquare.lean) emplean también cálculo nativo. La [guía de verificación](notes/universal.md) detalla las dependencias y las instrucciones de compilación.
+
+También están [demostrados en Lean los dos límites](formal/Erdos176/Goss/Asymptotics.lean). La constante $1$ es óptima porque se alcanza en longitudes arbitrariamente grandes. Además, $N(p,2)/p^2$ tiende a uno al recorrer los primos.
 
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 
@@ -111,7 +113,7 @@ cd formal
 lake exe cache get
 export LEAN_NUM_THREADS=1
 lake build
-lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean
 ```
 

@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 [Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Universal theorem in Lean](formal/Erdos176/Goss/Universal.lean) · [Rebuild the proof](notes/universal.md) · [Run the finite checks](notes/square.md#5-reproduction)
 
-**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. The proof uses the [comparison across nested strips](notes/layers.md) to cover [every $k\ge158$](formal/Erdos176/Layers/Bound.lean) with the standard mathlib axioms. Some matrix computations below 158 use `native_decide` and hence trust the Lean compiler. Lean constructs every matrix in this proof from the length alone. The sharper results for individual primes have separate certificates.
+**Lean 4 proves the bound for every length.** The [theorem with the sum written out](formal/Erdos176/Goss/Universal.lean) takes an arbitrary function on the natural numbers and assumes only that its first $k^2$ values are signs. By [summing the endpoints together](notes/charges.md) the proof covers [every $k\ge152$](formal/Erdos176/Charges/Bound.lean) with the standard mathlib axioms. The [63 remaining matrix checks](formal/Erdos176/Goss/FiniteSquare.lean) use `native_decide` and hence trust the Lean compiler. Lean builds each matrix from the length alone. The sharper results for individual primes have separate certificates.
 
 Lean also proves [the exact threshold at every Mersenne length](formal/Erdos176/Goss/Mersenne.lean). From $m=8$ onward the [proof of equality](formal/Erdos176/Cycle/Bound.lean) requires only the standard mathlib axioms.
 
@@ -22,9 +22,9 @@ Lean also proves [the exact threshold at every Mersenne length](formal/Erdos176/
 
 **An arithmetic criterion.** We also prove $N(k,2)\le k^2$ whenever $k+1$ has an odd divisor $r>1$ with $100r^2\le k$. The [proof](notes/stability.md#6-an-odd-divisor-removes-the-error-term) uses the fact that any avoiding string on $k^2$ positions must be close to a string of period $k+1$.
 
-The [interlaced columns argument](notes/odd.md) gives seven earlier cutoffs. For instance, if $3\mid k+1$ it suffices to have $k\ge292$. [Lean checks the seven families](formal/Erdos176/Odd/Special.lean) by kernel reduction.
+The [interlaced columns argument](notes/odd.md) gives seven earlier cutoffs. For instance, if $3\mid k+1$ it suffices to have $k\ge292$. [Lean checks the seven families](formal/Erdos176/Odd/Special.lean) by kernel reduction. The [new estimates](formal/Erdos176/Charges/Bound.lean) give the bound from $95,129,153$ if $k+1$ is divisible by $3,5,7$, respectively.
 
-The leading coefficient is sharp. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes. Lean verifies the [square-root bound and the odd-divisor criterion](formal/Erdos176/Stability/Bound.lean) and the [pair-counting theorem](formal/Erdos176/Four/Bound.lean).
+The leading coefficient is sharp. [Lean proves both limits](formal/Erdos176/Goss/Asymptotics.lean) with the three standard axioms. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes.
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
 
@@ -51,7 +51,7 @@ For even $k$, [periodicity](formal/Erdos176/Goss/Reduction.lean) gives an immedi
 
 The paper uses [integer matrices](notes/goss.md) at 101 lengths and [integer comparisons](pruebas/square.py) at the other 868 odd lengths below 1940. An [alternative proof](notes/square.md#6-an-alternative-with-109-matrices) replaces the eight closest comparisons with additional matrices.
 
-The [Lean proof](notes/universal.md) follows a shorter route through the finite cases. It uses [a finite average](notes/projection.md), [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md), [a sharper count of steps](notes/restore.md) and [two truncations](notes/truncation.md). The [endpoint estimate](notes/coupling.md) and [two distinguished columns](notes/bias.md) reduce the interval above 157 to seven lengths. Comparing [error counts across adjacent strips](notes/layers.md) handles all seven with kernel reduction. The [executable matrix test](notes/goss.md#running-the-proof-in-lean) proves both reflection blocks in Lean. Separate computations give [the exact value 3969 at 63](formal/Erdos176/Goss/SixtyThree.lean) and [16129 at 127](formal/Erdos176/Goss/OneTwentySeven.lean).
+The [Lean proof](notes/universal.md) follows a shorter route through the finite cases. It uses [a finite average](notes/projection.md), [two interlaced diagonals](notes/interlace.md), [four shifts](notes/quartets.md), [a sharper count of steps](notes/restore.md) and [two truncations](notes/truncation.md). The [endpoint estimate](notes/coupling.md) and [two distinguished columns](notes/bias.md) reduce the interval above 157 to seven lengths. Comparing [error counts across adjacent strips](notes/layers.md) handles all seven with kernel reduction. [Summing endpoints by residue class](notes/charges.md) removes thirteen more matrix computations below 158. The [executable matrix test](notes/goss.md#running-the-proof-in-lean) proves both reflection blocks in Lean. Separate computations give [the exact value 3969 at 63](formal/Erdos176/Goss/SixtyThree.lean) and [16129 at 127](formal/Erdos176/Goss/OneTwentySeven.lean).
 
 ## Earlier bounds
 
@@ -107,7 +107,7 @@ cd formal
 lake exe cache get
 export LEAN_NUM_THREADS=1
 lake build
-lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean
 ~~~
 

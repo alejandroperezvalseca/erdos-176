@@ -15,41 +15,65 @@ This quantifies over all $k\ge2$ and all assignments of signs on $1,\ldots,k^2$.
 
 ## 1. Reproduction
 
-From a clean checkout, use the [pinned Lean toolchain](../formal/lean-toolchain) and [mathlib revision](../formal/lake-manifest.json). The full proof is a separate build target. The following commands build it, the sharpness theorem, and the check file.
+From a clean checkout, use the [pinned Lean toolchain](../formal/lean-toolchain) and [mathlib revision](../formal/lake-manifest.json). The full proof is a separate build target. The following commands build it, the sharpness theorem, both limits and the check file.
 
 ~~~sh
 cd formal
 lake exe cache get
 export LEAN_NUM_THREADS=1
-lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
+lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean
 ~~~
 
-Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Layers.Bound` from the same directory.
+Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Charges.Bound` from the same directory.
 
 ## 2. Exhaustion of lengths
 
 | Lengths | Proof |
 |---|---|
 | Even, $k\ge2$ | [Consecutive windows and a progression of step $k$](../formal/Erdos176/Goss/Reduction.lean) |
-| $2\le k\le157$ | [Finite theorem](../formal/Erdos176/Goss/Through157.lean), using the odd-divisor bound when applicable |
+| $2\le k\le151$ | [Finite theorem](../formal/Erdos176/Goss/FiniteSquare.lean), using [divisors 3 and 5](charges.md) when applicable |
+| $153,155,157$ | [The endpoint sum and odd divisors](../formal/Erdos176/Charges/Bound.lean) |
 | $158\le k\le187$ outside the list below | [A finite covering argument](../formal/Erdos176/Bias/Reduction.lean) using divisors and the estimates at 159 and 181 |
 | $163,165,171,175,177,183,187$ | [Error counts across strips](layers.md) and [seven comparisons evaluated by the kernel](../formal/Erdos176/Layers/Seven.lean) |
 | $k\ge188$ | [Two distinguished columns](bias.md) and [large-length theorem](../formal/Erdos176/Cycle/Bound.lean) |
 
-The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 158 onward the [analytic theorem](../formal/Erdos176/Layers/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
+The [paper](square.md) uses a different partition. The Lean proof does not read the recorded pivot minima, the Python comparisons or the C++ output. The [initial cases](../formal/Erdos176/Goss/Initial.lean) reconstruct both factors at all fifteen odd lengths through 31. The [remaining matrix calculations](goss.md#running-the-proof-in-lean) also start from the lengths alone. The certificates for individual prime thresholds belong to [a separate target](../formal/Erdos176/Initial.lean). From 152 onward the [analytic theorem](../formal/Erdos176/Charges/Bound.lean) uses inequalities and kernel reduction. This includes all 1,724 lengths in the original list.
+
+The 63 matrix lengths are all 39 odd integers from 3 through 79, [these 15 lengths](../formal/Erdos176/Goss/Selected.lean) between 80 and 120, and $121,123,127,133,135,141,145,147,151$. The [finite proof](../formal/Erdos176/Goss/FiniteSquare.lean) checks that the cases are exhaustive. The longer optional matrix batches in the repository supply alternative proofs.
 
 ## 3. Trust assumptions
 
-The [check file](../formal/CheckUniversal.lean) first rejects imports of the prime certificate modules. It then inspects the transitive dependencies of each declaration using `Lean.collectAxioms`. It fails on an unexpected axiom, including `sorryAx`. The two sets below match the results printed by Lean.
+The [check file](../formal/CheckUniversal.lean) first rejects imports of the prime certificate modules and of superseded matrix batches. It then inspects the transitive dependencies of each declaration using `Lean.collectAxioms`. It fails on an unexpected axiom, including `sorryAx`. The two sets below match the results printed by Lean.
 
 | Declaration | Axioms |
 |---|---|
-| `Erdos176.goss_large`, `Erdos176.goss_from_158`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
-| `Erdos176.goss`, `Erdos176.threshold_two_square`, `Erdos176.exact_mersenne` | The same three plus `Lean.ofReduceBool` and `Lean.trustCompiler` |
+| `Erdos176.goss_large`, `Erdos176.goss_from_158`, `Erdos176.goss_from_152`, `Erdos176.goss_by_divisibility`, `Erdos176.goss_outside_six`, `Erdos176.Goss.Input.sound`, `Erdos176.exact_mersenne_large` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Erdos176.limsup_ratioTwo`, `Erdos176.prime_filter_neBot`, `Erdos176.tendsto_ratioTwo_primes` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Erdos176.goss`, `Erdos176.threshold_two_square`, `Erdos176.exact_mersenne`, `Erdos176.forcesTwo_iff`, `Erdos176.N₂_square`, `Erdos176.N₂_mersenne`, `Erdos176.N₂_prime_bounds` | The same three plus `Lean.ofReduceBool` and `Lean.trustCompiler` |
 
 The extra axioms arise from `native_decide` in the finite part. The [general arithmetic argument](../formal/Erdos176/Goss/BatchProof.lean) proves that a successful computation suffices. The compiler is trusted to evaluate the concrete Boolean tests. The analytic part uses ordinary kernel reduction for its finite comparisons.
 
 ## 4. Sharpness
 
 The [Mersenne theorem](../formal/Erdos176/Goss/Mersenne.lean) states for all $m\ge2$ and all $n$ that `ForcesTwo n (2^m-1)` holds exactly when $(2^m-1)^2\le n$. The lower bound follows from the [earlier stripe construction](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean). The equality holds for all exponents in this range, including those for which $2^m-1$ is composite.
+
+## 5. The leading constant
+
+The [threshold definition](../formal/Erdos176/Goss/Threshold.lean) sets `N₂ k` equal to the infimum in the natural numbers of the forcing lengths. For $k\ge2$ that set contains $k^2$ by the universal theorem. The declaration `forcesTwo_iff` proves that a length $n$ forces discrepancy two if and only if $N(k,2)\le n$. Thus [`N₂_square`](../formal/Erdos176/Goss/Universal.lean) and [`N₂_mersenne`](../formal/Erdos176/Goss/Mersenne.lean) express the main results directly in terms of the least length.
+
+The [two limits](../formal/Erdos176/Goss/Asymptotics.lean) only use the upper bound for $k\ge188$ and the equality for $m\ge8$. Both proofs use the three standard axioms.
+
+```math
+\limsup_{k\to\infty}\frac{N(k,2)}{k^2}=1,\qquad
+\lim_{\substack{p\to\infty\\ p\ \mathrm{prime}}}\frac{N(p,2)}{p^2}=1 .
+```
+
+For the first statement the ratio is eventually at most one, with equality at arbitrarily large lengths $2^m-1$. For the second, the [prime lower bound](../formal/Erdos176/PrimeLower.lean) gives
+
+```math
+1-\frac1p+\frac{2}{p^2}\le\frac{N(p,2)}{p^2}\le1
+\qquad (p\text{ an odd prime}).
+```
+
+The declaration `prime_filter_neBot` checks that there are arbitrarily large primes. The prime limit makes no assumption on how many Mersenne primes exist.

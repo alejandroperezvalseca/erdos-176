@@ -58,14 +58,14 @@ lemma span_eq (g : Choice) (w : ℕ → ℤ) (hj : 2*j < k) :
   push_cast
   ring
 
-lemma pair_le (safe : Safe (k^2) k f) (hk : 2 ≤ k) (hp : k+1=2*h) (hj : 2*j < k)
-    (g : Choice) (w : ℕ → ℤ) (d : ZMod (k+1)) :
-    (row g k w j).entry (count k h f d j) ≤ readPair (row g k w j) k h j f d -
-      w j*(row g k w j).due (pairCount k h j f d) := by
+lemma pair_row (safe : Safe (k^2) k f) (hk : 2 ≤ k) (hp : k+1=2*h) (hj : 2*j < k)
+    (u : Row) (hu : u.j=j) (hs : u.span=(height k j:ℤ)) (d : ZMod (k+1)) :
+    u.entry (count k h f d j) ≤ readPair u k h j f d -
+      u.mult*u.due (pairCount k h j f d) := by
   obtain ⟨_,hz,hm,_⟩ := skew_bounds safe hk hp hj d
-  have he := entry_le (row g k w j) (count k h f d j) (skewCount k h j f d) hz
+  have he := entry_le u (count k h f d j) (skewCount k h j f d) (by rw [hu];exact hz)
     (by rw [as_int];exact hm)
-  rw [as_int,span_eq g w hj] at he
+  rw [as_int,hs] at he
   rw [readPair,abs_read safe.sign h hj d,abs_read safe.sign h hj (d+h),add_comm]
   rw [show (height k j:ℤ)-pairCount k h j f d+skewCount k h j f d=
       (height k j:ℤ)-2*errors k h j f (d+h) by unfold pairCount skewCount;ring,
@@ -73,21 +73,32 @@ lemma pair_le (safe : Safe (k^2) k f) (hk : 2 ≤ k) (hp : k+1=2*h) (hj : 2*j < 
       (height k j:ℤ)-2*errors k h j f d by unfold pairCount skewCount;ring] at he
   exact he
 
-lemma exceptional (safe : Safe (k^2) k f) (hp : k+1=2*h) (hj : 2*j < k)
-    (g : Choice) (w : ℕ → ℤ) :
-    (row g k w j).distinctive ≤ readPair (row g k w j) k h j f h := by
+lemma pair_le (safe : Safe (k^2) k f) (hk : 2 ≤ k) (hp : k+1=2*h) (hj : 2*j < k)
+    (g : Choice) (w : ℕ → ℤ) (d : ZMod (k+1)) :
+    (row g k w j).entry (count k h f d j) ≤ readPair (row g k w j) k h j f d -
+      w j*(row g k w j).due (pairCount k h j f d) :=
+  pair_row safe hk hp hj (row g k w j) rfl (span_eq g w hj) d
+
+lemma exceptional_row (safe : Safe (k^2) k f) (hp : k+1=2*h) (hj : 2*j < k)
+    (u : Row) (hu : u.j=j) :
+    u.distinctive ≤ readPair u k h j f h := by
   have he := a_step safe (by omega)
   have ht := b_step safe (by omega) hp
   have h0 := Odd.shorten_estimate safe.sign hj 0
   have h1 := Odd.shorten_estimate safe.sign hj h
   rw [abs_le] at he ht h0 h1
   have bound (b a : ℕ) (hu : |column k j f b| ≤ (a:ℤ)) :
-      least (fun t => (row g k w j).score t) a ≤ (row g k w j).score |column k j f b| := by
+      least (fun t => u.score t) a ≤ u.score |column k j f b| := by
     rw [← Int.natCast_natAbs] at hu
     simpa only [Int.natCast_natAbs] using
-      least_le (fun t => (row g k w j).score t) (show (column k j f b).natAbs ≤ a by omega)
-  rw [readPair,double_h h hp,ZMod.val_zero,val_cast h (by omega),add_comm]
+      least_le (fun t => u.score t) (show (column k j f b).natAbs ≤ a by omega)
+  rw [readPair,double_h h hp,ZMod.val_zero,val_cast h (by omega),add_comm,Row.distinctive,hu]
   exact add_le_add (bound 0 (2*j+2) (by rw [abs_le];omega))
     (bound h (2*j+4) (by rw [abs_le];omega))
+
+lemma exceptional (safe : Safe (k^2) k f) (hp : k+1=2*h) (hj : 2*j < k)
+    (g : Choice) (w : ℕ → ℤ) :
+    (row g k w j).distinctive ≤ readPair (row g k w j) k h j f h :=
+  exceptional_row safe hp hj (row g k w j) rfl
 
 end Erdos176.Layers
