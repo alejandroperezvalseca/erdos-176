@@ -14,6 +14,8 @@ Lean demuestra tanto [la cota para todas las longitudes](formal/Erdos176/Goss/Un
 
 También están [demostrados en Lean los dos límites](formal/Erdos176/Goss/Asymptotics.lean). La constante $1$ es óptima porque se alcanza en longitudes arbitrariamente grandes. Además, $N(p,2)/p^2$ tiende a uno al recorrer los primos.
 
+**El término lineal para primos.** En un conjunto de primos de densidad relativa uno, $N(p,2)=p^2-p+O(p^{99/100})$. La [demostración](notes/second-order.md) usa las columnas de dos tableros de anchos $k$ y $k+1$. El [teorema finito en Lean](formal/Erdos176/Linear/Bound.lean) da $N(k,2)\le k(k-1)+\lceil k/H\rceil$ si $H\ge10000$, $k\ge H^{100}$ es impar y $k+1$ tiene un divisor impar $3\le r\le H$. El término constante sigue abierto.
+
 El [teorema de estabilidad](notes/stability.md) da $N(k,2)\le k^2+\lfloor5\sqrt k\rfloor$ y demuestra la cota de Goss cuando $k+1$ tiene un divisor impar $r>1$ con $100r^2\le k$. La proporción de longitudes que cumplen esta condición tiende a uno, incluso entre las impares.
 
 El [argumento de las columnas entrelazadas](notes/odd.md) da siete umbrales más bajos. Por ejemplo, si $3\mid k+1$ basta con $k\ge292$.
@@ -115,6 +117,8 @@ export LEAN_NUM_THREADS=1
 lake build
 lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean
+lake build Erdos176.Linear.Bound
+lake lean CheckLinear.lean
 ```
 
 Los [enunciados generales](formal/Erdos176.lean) se refieren a signos de un intervalo finito. El resultado para la raíz garantiza $S^2>k$, incluso cuando $k$ es un cuadrado. Para la versión con varias escalas, cualquier entero $L\ge1$ con $3\cdot2^L\le\lfloor\sqrt{k}\rfloor$ permite usar
