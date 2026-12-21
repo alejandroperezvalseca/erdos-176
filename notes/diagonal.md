@@ -46,6 +46,8 @@ For $p\ge26$ and $p/2\le g\le p$ the [cubic inequality](../formal/Erdos176/Trim/
 20W_j\ge R(3p^2-20bp).
 ```
 
+The [two interlaced grids](interlace.md) apply this argument at a second origin and cover the case of two small alternating sums.
+
 ## 3. Finite comparison
 
 Use this bound with $M=11$, ramp multiplier $33$ and $C=2950$ in [the projection comparison](projection.md#4-integer-comparison). All fourteen lengths $k=237+4i$ with $0\le i < 14$ have positive excess in (4), the minimum being $680\,046\,078\,871\,951\,020\,771\,487\,948\,800$ at $237$. The independent rational calculation checks 182 endpoints and breakpoints and gives the same minima as the integer allocations.
