@@ -114,7 +114,7 @@ The [single-pass computation](../formal/GramArithmetic/Steps.lean) builds the tw
 
 Only the dot products use machine arithmetic. The [word calculation](../formal/Erdos176/Goss/Word.lean) proves that each result is the integer dot product reduced modulo $2^{64}$. On completion the checker bounds the squared norm of every column by $2^{62}-1$, using unbounded integers. The [budget argument](../formal/Erdos176/Goss/Bounded.lean) then bounds every prefix dot product in absolute value by the same number. Thus each signed result is exact, even for the earlier dots used while building a column.
 
-The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 195](../formal/Erdos176/Goss/Through195.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through195` and supplies a second Lean proof of the upper bound at 63. The [exact Mersenne theorem](../formal/Erdos176/Goss/Mersenne.lean) uses the range through 63 and the standalone computation at 127. From 255 onward the [analytic argument](quartets.md) supplies the bound.
+The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 207](../formal/Erdos176/Goss/Through207.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through207` and supplies a second Lean proof of the upper bound at 63. Its separate matrix calculations at [201](../formal/Erdos176/Goss/Cases/K201.lean), [205](../formal/Erdos176/Goss/Cases/K205.lean) and [207](../formal/Erdos176/Goss/Cases/K207.lean) give another check on the analytic argument. The [exact Mersenne theorem](../formal/Erdos176/Goss/Mersenne.lean) uses the range through 63 and the standalone computation at 127. From 255 onward the [analytic argument](quartets.md) supplies the bound.
 
 The [universal theorem](../formal/Erdos176/Goss/Universal.lean) uses [the shorter analytic argument](bias.md) together with the range through 157 and seven additional matrix checks through 187. See [the full build and axiom check](universal.md).
 
@@ -123,7 +123,7 @@ A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) g
 ~~~sh
 cd formal
 lake build Erdos176.Goss.Certification
-lake build Erdos176.Goss.Through195
+lake build Erdos176.Goss.Through207
 lake build Erdos176.Goss.OneTwentySeven
 lake build Erdos176.Goss.Mersenne
 lake lean CheckPacked.lean
