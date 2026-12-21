@@ -14,6 +14,8 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 
 Lean also proves [the exact threshold at every Mersenne length](formal/Erdos176/Goss/Mersenne.lean). From $m=8$ onward the [proof of equality](formal/Erdos176/Cycle/Bound.lean) requires only the standard mathlib axioms.
 
+**The two exponential questions.** The [short Lean proof](formal/Erdos176/Exponential.lean) gives $N(k,2)\le3^k$ for $k\ge2$ and $N(k,\sqrt{k})\le3^k$ for $k\ge1$. Both [Formal Conjectures statements](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/176.lean) ask for an integer base. In both cases 3 is the smallest possible because the eight signs $++--++--$ defeat base 2 at $k=3$. The [check file](formal/CheckExponential.lean) expands both statements and allows only the standard mathlib axioms. This short proof uses the [weighted second moment](formal/Erdos176/Bound.lean) and can be built separately from the sharp square bound.
+
 **An earlier formal bound for every length.** Combining the [stability argument](notes/stability.md) with the [pair count](notes/four.md) gives, for every $k\ge2$,
 
 ```math
@@ -102,12 +104,14 @@ For the counterexample alone, use Lean 4.28.0 without mathlib or the certificate
 lean pruebas/Contraejemplo31.lean
 ~~~
 
-For the development and the [universal theorem](notes/universal.md), use the [pinned dependencies](formal/lake-manifest.json). The final two commands include the larger finite computations. Allow several hours on a laptop for a clean build.
+For the development and the [universal theorem](notes/universal.md), use the [pinned dependencies](formal/lake-manifest.json). The `Erdos176.Goss.Universal` target includes the larger finite computations. Allow several hours on a laptop for a clean build.
 
 ~~~sh
 cd formal
 lake exe cache get
 export LEAN_NUM_THREADS=1
+lake build Erdos176.Exponential
+lake lean CheckExponential.lean
 lake build
 lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean

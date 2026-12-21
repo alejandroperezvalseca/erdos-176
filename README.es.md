@@ -108,12 +108,16 @@ Los valores para 11, 13 y 17 ya figuraban en [Lystad](https://zenodo.org/records
 
 ## Verificación formal
 
+La [prueba corta en Lean](formal/Erdos176/Exponential.lean) demuestra $N(k,2)\le3^k$ para $k\ge2$ y $N(k,\sqrt{k})\le3^k$ para $k\ge1$. En ambas preguntas de [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/176.lean), la base entera mínima es 3. Para $k=3$ los ocho signos $++--++--$ descartan la base 2. El [control de axiomas](formal/CheckExponential.lean) solo admite los tres habituales de mathlib.
+
 Se usa Lean 4.28.0 y mathlib fijado en [el manifiesto](formal/lake-manifest.json). Con Lean y Lake disponibles, desde la raíz de una copia limpia se ejecuta
 
 ```sh
 cd formal
 lake exe cache get
 export LEAN_NUM_THREADS=1
+lake build Erdos176.Exponential
+lake lean CheckExponential.lean
 lake build
 lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean

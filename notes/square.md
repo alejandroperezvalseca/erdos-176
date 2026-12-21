@@ -10,7 +10,7 @@ Alejandro Perez-Valseca · 20 December 2026 · [Full paper (PDF)](../output/pdf/
 
 This is the [conjecture of M. J. Goss, Jr.](https://zenodo.org/records/21430486) about the discrepancy-two part of [Erdős problem 176](https://www.erdosproblems.com/176). The [stripe construction of 12 December 2026](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/blob/v1.0.0/lean/Erdos176/Threshold.lean) gives $N(k,2)\ge k^2$ for $k=2^m-1$, $m\ge2$. Hence equality holds at each of these lengths.
 
-This guide follows the route used in the paper. It combines written arguments with finite integer calculations in C++ and Python. The [complete proof in Lean](../formal/Erdos176/Goss/Universal.lean) uses a different partition. It reaches every $k\ge152$ by [comparing error counts across nested strips](layers.md) and [summing the endpoints together](charges.md), with the standard mathlib axioms. Lean also gives [equality at every Mersenne length](../formal/Erdos176/Goss/Mersenne.lean). The [reproduction guide for Lean](universal.md) states the exact trust assumptions.
+This guide follows the route used in the paper. It combines written arguments with finite integer calculations in C++ and Python. The [complete proof in Lean](../formal/Erdos176/Goss/Universal.lean) uses a different partition. It reaches every $k\ge148$ using [error counts across nested strips](layers.md), [endpoint sums](charges.md) and [odd columns at period 152](sectors.md), with the standard mathlib axioms. Lean also gives [equality at every Mersenne length](../formal/Erdos176/Goss/Mersenne.lean). The [reproduction guide for Lean](universal.md) states the exact trust assumptions.
 
 ## 1. Division into cases
 
