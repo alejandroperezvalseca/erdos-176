@@ -114,14 +114,14 @@ The [single-pass computation](../formal/GramArithmetic/Steps.lean) builds the tw
 
 Only the dot products use machine arithmetic. The [word calculation](../formal/Erdos176/Goss/Word.lean) proves that each result is the integer dot product reduced modulo $2^{64}$. On completion the checker bounds the squared norm of every column by $2^{62}-1$, using unbounded integers. The [budget argument](../formal/Erdos176/Goss/Bounded.lean) then bounds every prefix dot product in absolute value by the same number. Thus each signed result is exact, even for the earlier dots used while building a column.
 
-The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 171](../formal/Erdos176/Goss/Through171.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through171` and supplies a second Lean proof of the upper bound at 63.
+The [soundness theorem](../formal/Erdos176/Goss/Certification.lean) proves that a successful run implies `ForcesTwo (k^2) k` for any odd $k\ge3$. The theorem uses only the standard mathlib axioms. The [optional computation for 41 through 183](../formal/Erdos176/Goss/Through183.lean) uses `native_decide` and hence trusts the Lean compiler. It proves `Goss.through183` and supplies a second Lean proof of the upper bound at 63.
 
 A [standalone computation at 127](../formal/Erdos176/Goss/OneTwentySeven.lean) gives `Erdos176.exact127`, or `ForcesTwo n 127 ↔ 16129 ≤ n` for all $n$. The only numerical input to the upper bound is the length. The lower bound comes from the earlier [stripe construction](../RESULTS.md#the-counterexample).
 
 ~~~sh
 cd formal
 lake build Erdos176.Goss.Certification
-lake build Erdos176.Goss.Through171
+lake build Erdos176.Goss.Through183
 lake build Erdos176.Goss.OneTwentySeven
 lake lean CheckPacked.lean
 ~~~
