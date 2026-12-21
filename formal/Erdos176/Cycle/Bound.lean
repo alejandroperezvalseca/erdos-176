@@ -1,5 +1,6 @@
 import Erdos176.Interior.Threshold
 import Erdos176.Trim.Cutoff
+import Erdos176.Mirror.Cutoff
 import Erdos176.Cap.Bound
 import Erdos176.Stability.Bound
 import Erdos176.Mersenne
@@ -7,16 +8,16 @@ import Erdos176.Mersenne
 /-! Goss's conjecture for all sufficiently large lengths. -/
 namespace Erdos176
 
-theorem goss_one_mod_four (k : ℕ) (hk : 482 ≤ k) (hm : k%4=1) : ForcesTwo (k^2) k :=
-  Stability.from_impossible (fun _ safe => Trim.one safe hk hm)
+theorem goss_one_mod_four (k : ℕ) (hk : 422 ≤ k) (hm : k%4=1) : ForcesTwo (k^2) k :=
+  Stability.from_impossible (fun _ safe => Mirror.one safe hk hm)
 
-theorem goss_three_mod_four (k : ℕ) (hk : 428 ≤ k) (hm : k%4=3) : ForcesTwo (k^2) k :=
-  Stability.from_impossible (fun _ safe => Trim.three safe hk hm)
+theorem goss_three_mod_four (k : ℕ) (hk : 376 ≤ k) (hm : k%4=3) : ForcesTwo (k^2) k :=
+  Stability.from_impossible (fun _ safe => Mirror.three safe hk hm)
 
-theorem goss_short_divisor (k : ℕ) (hd : Residual.short_divisor k) : ForcesTwo (k^2) k :=
-  Stability.from_impossible (fun _ safe => Residual.by_short_divisor safe hd)
+theorem goss_short_divisor (k : ℕ) (hd : Mirror.short_divisor k) : ForcesTwo (k^2) k :=
+  Stability.from_impossible (fun _ safe => Mirror.by_short_divisor safe hd)
 
-theorem goss_large (k : ℕ) (hk : 482 ≤ k) : ForcesTwo (k^2) k := by
+theorem goss_large (k : ℕ) (hk : 422 ≤ k) : ForcesTwo (k^2) k := by
   by_cases he : k%2=0
   · exact Goss.even_case k (by omega) he
   by_cases hm : k%4=1
@@ -26,7 +27,7 @@ theorem goss_large (k : ℕ) (hk : 482 ≤ k) : ForcesTwo (k^2) k := by
 theorem exact_mersenne_large (m n : ℕ) (hm : 9 ≤ m) :
     ForcesTwo n (2^m-1) ↔ (2^m-1)^2 ≤ n := by
   have hh : 2^9 ≤ (2:ℕ)^m := Nat.pow_le_pow_right (by decide) hm
-  have hk : 428 ≤ 2^m-1 := by norm_num at hh; omega
+  have hk : 376 ≤ 2^m-1 := by norm_num at hh; omega
   have hd : 4 ∣ (2:ℕ)^m := by
     refine ⟨2^(m-2), ?_⟩
     rw [show (4:ℕ)=2^2 by decide, ← pow_add, Nat.add_sub_of_le (by omega : 2 ≤ m)]

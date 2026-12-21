@@ -45,7 +45,7 @@ After the article was written we formalized the [matrix criterion in Sections 3 
 
 The [executable Lean proof](../notes/goss.md#running-the-proof-in-lean) independently reconstructs the factors. It extends the consecutive range in Lean [through 39](../formal/Erdos176/Goss/Extended.lean). A [separate computation at 63](../formal/Erdos176/Goss/SixtyThree.lean) yields the exact threshold 3969. A [faster implementation](../notes/goss.md#a-faster-matrix-check-in-lean) proves all lengths [through 127](../formal/Erdos176/Goss/Through127.lean). It also proves [the exact threshold 16129 at 127](../formal/Erdos176/Goss/OneTwentySeven.lean). The [integer bounds](../formal/Erdos176/Goss/Bounded.lean) apply in any order of accumulation.
 
-The [projection after subtracting the end average](../notes/residual.md) uses the [alternating sum](../notes/twist.md) and the [interior projection](../notes/interior.md). With [the shorter diagonal exclusion](../notes/trim.md) it covers all $k\ge482$ and all $k\equiv3\pmod4$ from 428 in Lean. Lean proves $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$ with the standard mathlib axioms. The finite inputs for the article are unchanged.
+The [projection after subtracting the end average](../notes/residual.md) uses the [alternating sum](../notes/twist.md) and the [interior projection](../notes/interior.md). With [the shorter diagonal exclusion](../notes/trim.md) and [both orientations](../notes/mirror.md) it covers all $k\ge422$ and all $k\equiv3\pmod4$ from 376 in Lean. Lean proves $N(511,2)=261\,121$ and $N(1023,2)=1\,046\,529$ with the standard mathlib axioms. The finite inputs for the article are unchanged.
 
 ## Build the PDF
 

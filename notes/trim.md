@@ -6,6 +6,8 @@ Alejandro Perez-Valseca · 21 December 2026 · [Lean proof](../formal/Erdos176/T
 
 This strengthens the [earlier formal bound from 542](residual.md). The argument keeps its projection and changes how much of each diagonal is available to the first grid test. For a large alternating sum it also charges errors directly to the variance of a pair of columns. Lean checks the argument with the standard mathlib axioms.
 
+The [projection using both orientations](mirror.md) lowers the two thresholds to 422 and 376 respectively.
+
 ## 1. Two ways to save rows
 
 Suppose an avoiding string exists for odd $k$. Use $p=k+1=2h$, $q=k-1$, the approximating word $w$ with $w_{b+h}=-w_b$ and the strip $A_j=[pj,p(q-j))$. Put
