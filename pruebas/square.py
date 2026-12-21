@@ -1,8 +1,9 @@
 """Unified finite part of the proof of Goss's square bound.
 
-The default reads the table for 3..201 and 205, recomputing the rest. To run
-the matrix proof from scratch, pass --matrix followed by the path to the
-compiled goss.cpp or goss_avx.cpp program. See notes/square.md.
+The default follows the paper. With --alternative the eight column-score
+calculations are replaced by eight more matrix checks. Both routes use
+the recorded pivots unless --matrix is given the path to a compiled
+goss.cpp or goss_avx.cpp executable. See notes/square.md.
 """
 
 import argparse
@@ -15,8 +16,11 @@ from reverse import projection
 from twin import ceiling
 
 
-def matrix_check(executable=None):
-    k_values = list(range(3, 202, 2))+[205]
+def matrix_lengths(alternative):
+    return list(range(3, 202, 2)) + [205] + (list(CASES) if alternative else [])
+
+
+def matrix_check(k_values, executable=None):
     table = Path(__file__).resolve().parents[1] / "resultados" / "goss.txt"
     rows = [tuple(map(int, row.split())) for row in table.read_text().splitlines()]
     require(all(len(row) == 3 and min(row) > 0 for row in rows))
@@ -82,10 +86,11 @@ def short_check(k):
     return intervals, margin
 
 
-def finite():
+def finite(k_values):
+    """Recompute every comparison outside the selected matrix cases."""
     coarse, fine, total = [], [], 0
     for k in range(203, 1940, 2):
-        if k == 205:
+        if k in k_values:
             continue
         if k in CASES:
             result = gap(k)
@@ -97,8 +102,8 @@ def finite():
             require(count and result > 0, k, count, result)
             coarse.append(k)
             total += count
-    require(tuple(fine) == CASES)
-    require(sorted(coarse+fine+[205]) == list(range(203, 1940, 2)))
+    require(tuple(fine) == tuple(k for k in CASES if k not in k_values))
+    require(sorted(k_values+coarse+fine) == list(range(3, 1940, 2)))
     print("Short comparison", len(coarse), "lengths,", total, "intervals")
     print("Full column scores", len(fine), "lengths")
     return len(coarse)+len(fine)
@@ -106,10 +111,13 @@ def finite():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--alternative", action="store_true",
+                        help="replace all eight column scores with matrix checks")
     parser.add_argument("--matrix", type=Path, help="run an exact matrix executable")
     args = parser.parse_args()
-    small = matrix_check(args.matrix)
+    lengths = matrix_lengths(args.alternative)
+    small = matrix_check(lengths, args.matrix)
     print("Matrix checks", small, "recomputed" if args.matrix else "read from the table")
-    count = finite()
+    count = finite(lengths)
     require(small+count == 969)
     print("All 969 odd lengths from 3 to 1939 accounted for")

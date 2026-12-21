@@ -138,3 +138,36 @@ OMP_NUM_THREADS=3 python3 pruebas/square.py --matrix tmp/check-avx
 ~~~
 
 For the Lean development use the [pinned version](../formal/lean-toolchain) and run `lake build` in [the formal directory](../formal/Erdos176.lean). The [finite theorem through 39](../formal/Erdos176/Goss/Extended.lean) and [optional extension through 127](../formal/Erdos176/Goss/Through127.lean) use native computation. The [Lean matrix checker](goss.md#running-the-proof-in-lean) computes both factors and checks each pivot and quotient. The large-length theorem uses the standard mathlib axioms.
+
+## 6. An alternative with 109 matrices
+
+We have also checked both reflection blocks from Sections 3 and 4 of the [paper](../output/pdf/goss-square-bound.pdf) at each of the eight lengths treated by the [column calculation](profile.md). The following are the smallest integer pivots in those blocks. Each is positive. They use the [second choice of weights](goss.md#a-second-choice-of-weights) with the same scaling and rounding as in the other matrix checks.
+
+| $k$ | Plus block | Minus block |
+|---:|---:|---:|
+| 207 | 120,296,650 | 89,442,887 |
+| 211 | 115,884,022 | 88,589,197 |
+| 213 | 114,003,541 | 88,165,947 |
+| 217 | 109,263,222 | 87,343,310 |
+| 225 | 98,286,625 | 85,761,298 |
+| 231 | 89,551,649 | 84,624,965 |
+| 235 | 82,148,656 | 83,898,453 |
+| 241 | 71,992,423 | 82,834,900 |
+
+Thus one may replace the eight calculations in Sections 26 and 27 by eight further matrix checks. The short comparison is unchanged. This partitions the 969 odd lengths below 1940 into 109 matrix checks and 860 short comparisons. The [expanded table](../resultados/goss.txt) has one line per length.
+
+~~~sh
+python3 pruebas/square.py --alternative
+OMP_NUM_THREADS=3 python3 pruebas/square.py --alternative --matrix tmp/check-avx
+~~~
+
+The first command reads the table and recomputes the 860 short comparisons. The second rebuilds all 218 blocks and verifies the minima. The portable executable `tmp/check-goss` also works. To repeat only the eight new matrix checks after building the AVX2 executable, run
+
+~~~sh
+set -e
+for k in 207 211 213 217 225 231 235 241; do
+    OMP_NUM_THREADS=3 tmp/check-avx "$k"
+done > tmp/eight.txt
+awk '$1 > 205' resultados/goss.txt > tmp/eight-recorded.txt
+diff -u tmp/eight-recorded.txt tmp/eight.txt
+~~~

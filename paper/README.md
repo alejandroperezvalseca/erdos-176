@@ -39,6 +39,10 @@ sha256sum tmp/paper-pivots.txt
 
 The SHA-256 digest of the 101 output lines with LF endings is `b62aa397bbb1840b134eba74389045984dc6dba182dfdac47218f501374351ce`.
 
+### An alternative for the last eight lengths
+
+After the 101 factorizations were reproduced, the same test from Sections 3 and 4 also succeeded for $207,211,213,217,225,231,235,241$. The [expanded pivot table](../notes/square.md#6-an-alternative-with-109-matrices) gives a second route through the proof that omits the column scores in Sections 26 and 27. The article and its original computation remain available at the revisions above.
+
 ### Additional formal verification
 
 After the article was written we formalized the [matrix criterion in Sections 3 and 4](../notes/goss.md#a-lean-proof-of-the-matrix-criterion). The [Lean theorem](../formal/Erdos176/Goss/Diagonal.lean) derives the discrepancy bound for any odd length from the two integer factorizations, with all weights fixed. The original calculations produce the factors in C++.

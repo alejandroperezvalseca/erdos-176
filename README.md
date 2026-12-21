@@ -8,7 +8,7 @@ Alejandro Perez-Valseca · [Mathematical results](RESULTS.md) · [Lean 4 proofs]
 \boxed{N(k,2)\le k^2\quad(k\ge2),\qquad N(2^m-1,2)=(2^m-1)^2\quad(m\ge2).}
 ```
 
-[Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
+[Read the paper (PDF)](output/pdf/goss-square-bound.pdf) · [Proof guide](notes/square.md) · [Run the finite checks](notes/square.md#5-reproduction) · [Check the last eight lengths](notes/profile.md) · [Alternative with 109 matrices](notes/square.md#6-an-alternative-with-109-matrices) · [Lean theorem for the infinite range](formal/Erdos176/Cycle/Bound.lean)
 
 The [Lean proof using both orientations](notes/mirror.md) gives the square bound for every $k\ge422$ and for $k\equiv3\pmod4$ from $376$. In particular Lean proves [the exact thresholds at 511 and 1023](formal/Erdos176/Cycle/Bound.lean) with the standard mathlib axioms.
 
