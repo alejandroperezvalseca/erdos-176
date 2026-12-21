@@ -70,6 +70,8 @@ Here $N_j$ is the [count of missing exterior sites](kernel.md#5-the-remaining-co
 
 The eight [full column calculations](profile.md) use the inequalities before maximizing the losses over positions and minimizing the correlations over column sums. The other lengths use (1) directly.
 
+A [finite version of the smoothing calculation](smooth.md) gives an alternative upper bound formally proved in Lean. The comparisons below retain the original version from the article.
+
 ## 3. Short comparison
 
 We describe the [finite calculation](../pruebas/square.py) for the 860 lengths. Set $s=s_j$, $a=2j+2$, $0\le j\le11$.

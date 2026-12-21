@@ -12,6 +12,8 @@ This includes **$N(511,2)=261\,121$**. We use the [two-diagonal theorem](twin.md
 
 The [centered tests](center.md) measure how strongly a progression sum correlates with the deviations of its entries from their column means. The main idea here is to remove a periodic part from the progression sum **before** applying those tests. Pairing steps $d$ and $k+1-d$ cancels almost all of the resulting interior terms.
 
+The [later finite average](smooth.md) gives a related upper bound in Lean. It replaces the infinite geometric series by finitely many integer weights and combines the row and boundary errors in one square.
+
 ## 1. Notation
 
 Write $n=k^2$, $p=k+1=2h$, $q=k-1$, $t=kq$. Suppose $f$ is a string of $n$ signs, indexed from zero, whose $k$-term progression sums are all signs. Use all pairs $(a,d)$ with $d\ne0$ and $0\le a,a+kd < n$. Inner products without subscripts sum over these pairs, including both orientations. Put
