@@ -25,7 +25,7 @@ lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptot
 lake lean CheckUniversal.lean
 ~~~
 
-Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction, run `lake build Erdos176.Charges.Bound` from the same directory.
+Allow several hours for a first build on a laptop. The thread limit keeps large matrix calculations from running concurrently. Lake saves the compiled modules, including individual large instances, so a subsequent build reuses completed work. The ordinary `lake build` target is smaller. To reproduce just the analytic reduction from 148 onward, run `lake build Erdos176.Sectors.Bound` from the same directory.
 
 ## 2. Exhaustion of lengths
 
@@ -79,3 +79,19 @@ For the first statement the ratio is eventually at most one, with equality at ar
 ```
 
 The declaration `prime_filter_neBot` checks that there are arbitrarily large primes. The prime limit makes no assumption on how many Mersenne primes exist.
+
+## 6. The linear term for primes
+
+The [finite estimate](second-order.md) and an [elementary count of exceptions](sieve.md) give the more precise relation $N(p,2)=p^2-p+O(p^{99/100})$ on a set of primes of relative density one. The [formal statement](../formal/Erdos176/Sieve/Primes.lean) has a direct counting interpretation. For every integer $M>0$, once $X$ is large enough, at most a fraction $1/M$ of all primes up to $X$ can fail the bounds
+
+```math
+2\le N(p,2)-p(p-1)\le 4p^{99/100}.
+```
+
+Run the following in `formal/` to build both parts and check all 19 declarations against the three standard axioms.
+
+~~~sh
+lake build Erdos176.Linear.Bound Erdos176.Sieve.Primes
+lake lean CheckLinear.lean
+lake lean CheckDensity.lean
+~~~

@@ -26,7 +26,7 @@ The [interlaced columns argument](notes/odd.md) gives seven earlier cutoffs. For
 
 The leading coefficient is sharp. [Lean proves both limits](formal/Erdos176/Goss/Asymptotics.lean) with the three standard axioms. We have $\limsup_{k\to\infty}N(k,2)/k^2=1$ and the ratio tends to one along the primes.
 
-**The linear term along the primes.** For a set of primes of relative density one we obtain $N(p,2)=p^2-p+O(p^{99/100})$. The [argument](notes/second-order.md) uses columns modulo $k$ and $k+1$. The [finite theorem in Lean](formal/Erdos176/Linear/Bound.lean) gives $N(k,2)\le k(k-1)+\lceil k/H\rceil$ for $H\ge10000$, odd $k\ge H^{100}$ and an odd divisor $3\le r\le H$ of $k+1$. The estimate leaves the constant term open.
+**The linear term along the primes.** For a set of primes of relative density one we obtain $N(p,2)=p^2-p+O(p^{99/100})$. The [argument](notes/second-order.md) uses columns modulo $k$ and $k+1$. The [finite theorem in Lean](formal/Erdos176/Linear/Bound.lean) gives $N(k,2)\le k(k-1)+\lceil k/H\rceil$ for $H\ge10000$, odd $k\ge H^{100}$ and an odd divisor $3\le r\le H$ of $k+1$. The [elementary counting argument](notes/sieve.md) gives at most $O(X/(\log X)^2)$ exceptions up to $X$. [Lean checks the relative density statement](formal/Erdos176/Sieve/Primes.lean). The constant term is still open.
 
 **31 is the first counterexample to the proposed prime formula.** The [formula in the Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/176#post-8414) predicts 932. We obtain **$N(31,2)=961$** and give a [standalone Lean proof of the counterexample](pruebas/Contraejemplo31.lean).
 
@@ -113,6 +113,8 @@ lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne Erdos176.Goss.Asymptot
 lake lean CheckUniversal.lean
 lake build Erdos176.Linear.Bound
 lake lean CheckLinear.lean
+lake build Erdos176.Sieve.Primes
+lake lean CheckDensity.lean
 ~~~
 
 The [verification notes](RESULTS.md#reproduce-the-checks) describe the checks in Python and the trust assumptions. The counterexample does not depend on native computation. The exact prime values use Lean's native compiler for the finite arithmetic.

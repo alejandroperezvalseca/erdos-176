@@ -18,7 +18,7 @@ N(p,2)=p^2-p+O(p^{99/100}).
 \qquad (2)
 ```
 
-Thus $(p^2-N(p,2))/p$ tends to one along that set. We do not obtain the constant term in the [proposed exact value](https://www.erdosproblems.com/forum/thread/176#post-8414). The hypothesis in (1) excludes $k=2^m-1$, where the square bound is attained. The large exponent in the size condition keeps the estimates elementary. This argument gives no practical numerical cutoff for small primes.
+Thus $(p^2-N(p,2))/p$ tends to one along that set. An [elementary count](sieve.md) bounds the number of exceptions up to $X$ by $O(X/(\log X)^2)$. We do not obtain the constant term in the [proposed exact value](https://www.erdosproblems.com/forum/thread/176#post-8414). The hypothesis in (1) excludes $k=2^m-1$, where the square bound is attained. The large exponent in the size condition keeps the estimates elementary. This argument gives no practical numerical cutoff for small primes.
 
 ## 1. Two kinds of columns
 
@@ -286,7 +286,7 @@ For large enough $p$ every $\ell\in F$ is at most $H$. Thus this product bounds 
 
 ## 8. Formal verification
 
-[Lean 4](../formal/Erdos176/Linear/Bound.lean) proves (1), including its form for every $m\le k$ with $mH\ge k$, and the two-sided bound for a prime with the specified divisor. The [axiom check](../formal/CheckLinear.lean) repeats the forcing statement with signs, a positive step and a finite interval. It accepts only `propext`, `Classical.choice` and `Quot.sound`. The argument for relative density in Section 7 uses the two classical number-theoretic results cited there.
+[Lean 4](../formal/Erdos176/Linear/Bound.lean) proves (1), including its form for every $m\le k$ with $mH\ge k$, and the two-sided bound for a prime with the specified divisor. The [axiom check](../formal/CheckLinear.lean) repeats the forcing statement with signs, a positive step and a finite interval. It accepts only `propext`, `Classical.choice` and `Quot.sound`. Section 7 gives a short proof of relative density using the two cited theorems. A separate [elementary count of exceptions](sieve.md) gives a [Lean proof of (2)](../formal/Erdos176/Sieve/Primes.lean) with the same three axioms.
 
 | Part | Lean source |
 | --- | --- |
