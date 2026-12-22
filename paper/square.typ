@@ -1,5 +1,5 @@
 #set document(title: "The square bound for fixed-length progression discrepancy",
-    author: "Alejandro Perez-Valseca", date: datetime(year: 2026, month: 12, day: 21))
+    author: "Alejandro Perez-Valseca", date: datetime(year: 2026, month: 12, day: 22))
 #set page(paper: "a4", margin: (x: 72pt, top: 61pt, bottom: 62pt))
 #let ink = rgb("#17262b")
 #let accent = rgb("#145a60")
@@ -19,14 +19,14 @@
 #let code = "https://github.com/alejandroperezvalseca/erdos-176"
 #let tree = code + "/tree/c392adf0a5fd9b73457bb6b19280173718902420"
 #let src(file, body) = link(code + "/blob/c392adf0a5fd9b73457bb6b19280173718902420/" + file,body)
-#let formal-rev = "3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4"
+#let formal-rev = "ababa5f317641f426a26fdd8c739980fda654bb6"
 #let formal(file, body) = link(code + "/blob/" + formal-rev + "/" + file,body)
 #let thpv = "https://github.com/thpvz1437/erdos-176-quadratic-discrepancy"
 #let goss = "https://doi.org/10.5281/zenodo.21430486"
 #let erdos = "https://www.erdosproblems.com/176"
 
 
-#text(9pt, tracking: 1.15pt, fill: accent, weight: "bold")[DISCREPANCY THEORY  /  21 DECEMBER 2026  /  VERSION 2]
+#text(9pt, tracking: 1.15pt, fill: accent, weight: "bold")[DISCREPANCY THEORY  /  22 DECEMBER 2026  /  VERSION 3]
 #v(13pt)
 #block(width: 100%)[
   #set par(leading: 4.5pt, justify: false)
@@ -757,7 +757,7 @@ $ a+(k-1)d<=k^2, quad abs(sum_(i=0)^(k-1) f(a+i d))>=2. $
 The declaration `Erdos176.N₂_square` states the result in terms of the #formal("formal/Erdos176/Goss/Threshold.lean")[least forcing length].
 
 #head[The finite part in Lean]
-Sections 2–28 give a self-contained argument using C++ and Python for the finite arithmetic. Lean reconstructs each matrix directly from its length. The formal proof counts changes in the error totals as it trims nested strips from the same array. This reduces the number of lengths requiring a matrix calculation from 101 to 63.
+Sections 2–28 give a self-contained argument using C++ and Python for the finite arithmetic. Lean reconstructs each matrix directly from its length. The formal proof counts changes in the error totals as it trims nested strips from the same array. At $k=151$ it also counts the errors in the odd columns separately. This reduces the number of lengths requiring a matrix calculation from 101 to 62.
 
 #align(center)[
   #set text(size: 10.85pt)
@@ -768,20 +768,20 @@ Sections 2–28 give a self-contained argument using C++ and Python for the fini
     table.header([*Lengths in Lean*], [*Argument*]),
     table.hline(stroke: .4pt+accent),
     [All even $k$], [Periodicity of consecutive windows],
-    [63 odd $k<=151$], [#formal("formal/Erdos176/Goss/FiniteSquare.lean")[Two integer matrix factors at each length]],
-    [Other odd $k<=151$], [Divisibility of $k+1$ by three or five],
-    [All $k>=152$], [#formal("notes/charges.md")[Column comparisons and endpoint sums]],
+    [62 odd $k<=147$], [#formal("formal/Erdos176/Goss/FiniteSquare.lean")[Two integer matrix factors at each length]],
+    [Other odd $k<=147$], [Divisibility of $k+1$ by three or five],
+    [All $k>=148$], [#formal("notes/sectors.md")[Column comparisons and endpoint sums]],
     table.hline(stroke: .6pt+accent),
   )
 ]
 
-For each of the 63 matrix lengths, `native_decide` evaluates a Boolean test. A proof in Lean shows that success implies the bound. Evaluating these tests trusts the Lean compiler. The #formal("formal/Erdos176/Charges/Bound.lean")[theorem from 152] uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+For each of the 62 matrix lengths, `native_decide` evaluates a Boolean test. A proof in Lean shows that success implies the bound. Evaluating these tests trusts the Lean compiler. The #formal("formal/Erdos176/Sectors/Bound.lean")[theorem from 148] uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Lean also proves #formal("formal/Erdos176/Goss/Mersenne.lean")[Corollary 2] for every $m>=2$. The #formal("formal/Erdos176/Goss/Asymptotics.lean")[two limit statements] use only the standard axioms. The first follows by equality along $2^m-1$, the second by the lower bound in Section 2.
 $ limsup_(k -> infinity) N(k,2)/k^2 = 1, quad quad lim_(p -> infinity, p " prime") N(p,2)/p^2 = 1. $
 
 #head[Reproduction]
-Run these commands from the root of #link(code + "/tree/" + formal-rev)[revision `3f7d05e`] with Lean 4.28.0.
+Run these commands from the root of #link(code + "/tree/" + formal-rev)[revision `ababa5f`] with Lean 4.28.0.
 ```
 cd formal
 lake exe cache get
@@ -790,7 +790,7 @@ lake build Erdos176.Goss.Universal Erdos176.Goss.Mersenne
 lake build Erdos176.Goss.Asymptotics
 lake lean CheckUniversal.lean
 ```
-The #formal("formal/CheckUniversal.lean")[last command] tests the statement with explicit signs and checks the axioms used by seventeen declarations. The #formal("notes/universal.md")[reproduction guide] lists the cases and dependencies.
+The #formal("formal/CheckUniversal.lean")[last command] tests the statement with explicit signs and checks the axioms used by twenty declarations. The #formal("notes/universal.md")[reproduction guide] lists the cases and dependencies.
 
 #pagebreak()
 
@@ -816,6 +816,8 @@ Alejandro Perez-Valseca directed the research. OpenAI Codex developed the mathem
 #head[Versions]
 *20 December 2026.* The #link(code + "/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf")[first version] contains the written proof with the integer checks in Sections 3, 4 and 25–28.
 
-*21 December 2026.* This revision records Lean proofs of Theorem 1, Corollary 2 and the two asymptotic statements. Sections 2–28 retain the original argument and numerical parameters.
+*21 December 2026.* The #link(code + "/blob/5cdfc4911d618d31972fe24199ec99ddb818a7af/output/pdf/goss-square-bound.pdf")[second version] records Lean proofs of Theorem 1, Corollary 2 and the two asymptotic statements.
+
+*22 December 2026.* This version updates Section 29 to a later revision of the Lean proof, which uses 62 matrix lengths instead of 63 and covers every $k>=148$ without them. Sections 2–28 are the same in all three versions.
 
 #text(10pt, fill: accent)[#link(code)[github.com/alejandroperezvalseca/erdos-176]]

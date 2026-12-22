@@ -37,7 +37,7 @@ def furniture(pages, size):
             c.setFillColor(HexColor("#395B60"))
             c.setFont("Helvetica", 8.3)
             c.drawString(margin, h-33, "FIXED-LENGTH PROGRESSION DISCREPANCY")
-            c.drawRightString(w-margin, h-33, "21 DECEMBER 2026")
+            c.drawRightString(w-margin, h-33, "22 DECEMBER 2026")
             c.line(margin, h-41, w-margin, h-41)
         c.showPage()
     c.save()
@@ -49,7 +49,7 @@ def build():
     parser.add_argument("--body", action="store_true", help="save just the typeset article")
     args = parser.parse_args()
     body = typst.compile(str(HERE / "square.typ"), root=str(HERE),
-                         ignore_system_fonts=True, timestamp=1797883200, pdf_tags=False)
+                         ignore_system_fonts=True, timestamp=1797969600, pdf_tags=False)
     reader = PdfReader(BytesIO(body))
     # There is one section per page. A changed font or line break must not
     # silently move a heading or leave an overflow page in the final PDF.

@@ -1,6 +1,6 @@
 # The square bound for fixed-length progression discrepancy
 
-Alejandro Perez-Valseca · 21 December 2026 · Version 2 · [Read the paper](../output/pdf/goss-square-bound.pdf) · [Typesetting source](square.typ)
+Alejandro Perez-Valseca · 22 December 2026 · Version 3 · [Read the paper](../output/pdf/goss-square-bound.pdf) · [Typesetting source](square.typ)
 
 The article proves $N(k,2)\le k^2$ for all $k\ge2$ and derives equality at $k=2^m-1$ from the earlier stripe construction. It includes the mathematical estimates, the finite inequalities and the instructions to rerun them. Each section starts on its numbered page. The bookmarks follow the same numbering.
 
@@ -21,7 +21,7 @@ The article proves $N(k,2)\le k^2$ for all $k\ge2$ and derives equality at $k=2^
 
 The programs used for the article are fixed at [revision `c392adf`](https://github.com/alejandroperezvalseca/erdos-176/tree/c392adf0a5fd9b73457bb6b19280173718902420). The [reproduction guide](../notes/square.md#5-reproduction) gives both the portable and the AVX2 commands. Only the run with `--matrix` rebuilds the two matrices at every required length. The shorter default run checks the format and coverage of the pivot table and recomputes the 868 comparisons.
 
-Section 29 describes a complete proof in Lean at [revision `3f7d05e`](https://github.com/alejandroperezvalseca/erdos-176/tree/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4). Its [reproduction guide](https://github.com/alejandroperezvalseca/erdos-176/blob/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4/notes/universal.md) gives the build commands and the checks on 17 declarations. The [first edition](https://github.com/alejandroperezvalseca/erdos-176/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf) of 20 December remains available. Sections 2–28 are identical in both editions.
+Section 29 describes a complete proof in Lean at [revision `ababa5f`](https://github.com/alejandroperezvalseca/erdos-176/tree/ababa5f317641f426a26fdd8c739980fda654bb6). Its [reproduction guide](https://github.com/alejandroperezvalseca/erdos-176/blob/ababa5f317641f426a26fdd8c739980fda654bb6/notes/universal.md) gives the build commands and the checks on 20 declarations. The [first edition](https://github.com/alejandroperezvalseca/erdos-176/blob/3c78cdd623d27ad08bcfb9c23d16c36c69de22d9/output/pdf/goss-square-bound.pdf) of 20 December and the [second](https://github.com/alejandroperezvalseca/erdos-176/blob/5cdfc4911d618d31972fe24199ec99ddb818a7af/output/pdf/goss-square-bound.pdf) of 21 December remain available. The second describes [revision `3f7d05e`](https://github.com/alejandroperezvalseca/erdos-176/tree/3f7d05e0a8cebb1da8b4e8d819ead3bb978cf8f4), with 63 matrix lengths. Sections 2–28 are identical in the three editions.
 
 ### Repeating the 101 factorizations
 
