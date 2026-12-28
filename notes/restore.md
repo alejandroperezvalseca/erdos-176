@@ -48,7 +48,7 @@ Only steps with $y+(k-i-j)d\in A_j$ contribute. Suppose two such steps $a,b$ sat
 y+ka\le y+(k-i)b < n,\qquad y+kb\ge y+(k-i)a\ge0.
 ```
 
-Thus $y+ka < 0$ and $y+kb\ge n$, so $b-a>k$. The two sites required in $A_j$ are more than $k(k-i-j)$ apart. But the strip has length $k^2-1-2j(k+1) < k(k-i-j)$. This contradiction proves the [bound of $i$ steps](../formal/Erdos176/Restore/Edges.lean), since the steps are integers. The [sum over these incidences](../formal/Erdos176/Restore/Omitted.lean) can now be taken with the site fixed.
+Thus $y+ka < 0$ and $y+kb\ge n$, so $b-a>k$. The two sites required in $A_j$ are more than $k(k-i-j)$ apart. But the strip has length $k^2-1-2j(k+1) < k(k-i-j)$. This contradiction proves the [bound](../formal/Erdos176/Restore/Edges.lean) of $i$ steps, since the steps are integers. The [sum over these incidences](../formal/Erdos176/Restore/Omitted.lean) can now be taken with the site fixed.
 
 ## 3. Keeping the heights
 

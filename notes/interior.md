@@ -74,7 +74,7 @@ In the first two cases $rV\ge k^2-1$ with $r=4,6$ respectively. Therefore [summi
 \ge (k-24r-3-(4r+4)j)k^2 .
 ```
 
-In the last case [at most $2jp$ errors disappear](../formal/Erdos176/Interior/Distance.lean). Since $4m_b(s-m_b)\ge2(p-2a)m_b$,
+In the last case at most $2jp$ errors [disappear](../formal/Erdos176/Interior/Distance.lean). Since $4m_b(s-m_b)\ge2(p-2a)m_b$,
 
 ```math
 8W_j\ge(k-4j-3)(k^2-125k-18-32j(k+1))

@@ -35,7 +35,7 @@ The [verification record](../resultados/lean-2026-12-21.txt) lists the versions,
 
 | Lengths | Proof |
 |---|---|
-| Even, $k\ge2$ | [Consecutive windows and a progression of step $k$](../formal/Erdos176/Goss/Reduction.lean) |
+| Even, $k\ge2$ | [Consecutive windows](../formal/Erdos176/Goss/Reduction.lean) and a progression of step $k$ |
 | $2\le k\le147$ | [Finite theorem](../formal/Erdos176/Goss/FiniteSquare.lean), using [divisors 3 and 5](charges.md) when applicable |
 | $149,151$ | [Divisor 3 and the odd columns at period 152](sectors.md) |
 | $153,155,157$ | [The endpoint sum and odd divisors](../formal/Erdos176/Charges/Bound.lean) |

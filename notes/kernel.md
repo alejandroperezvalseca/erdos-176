@@ -217,7 +217,7 @@ For the strip estimates use both [diagonal counts](twin.md#4-converting-the-coun
 
 The [integer calculation](../pruebas/kernel.py) proceeds as follows.
 
-1. Bound $W$ below by the strip estimate at zero and above by $\min(pq^2,2B)$ using the [upper bound for $B$](twin.md#1-an-upper-bound-with-decreasing-weights). Partition this integer range into at most 128 consecutive intervals.
+1. Bound $W$ below by the strip estimate at zero and above by $\min(pq^2,2B)$ using the [upper bound](twin.md#1-an-upper-bound-with-decreasing-weights) for $B$. Partition this integer range into at most 128 consecutive intervals.
 2. On each interval substitute the upper end for $W$ in $V,L$ and the lower end in $v_*$ and $-4\beta W$. Round the positive bounds and square roots up. Choose $2\le m\le p/16$ by comparing adjacent values of the two terms in (5) involving $m$.
 3. In (7) take $c_j$ to be a multiple of $1/(qR)$, with $R=10^5$. Round the positive square root down to a multiple of $1/R$, round $10/3$ and each $s_i c_i$ up to that precision and call the resulting lower bound for $r_j$ the number $r'_j$. Use $c_j=\lfloor Rr'_j/s_j\rfloor/(qR)$ until the first nonpositive weight. Round each $\tfrac23s_jN_j$ up to a multiple of $1/R$. Every retained coefficient of $W_j$ is positive, so use the lower end of the interval for the estimate involving $W$.
 4. A strict excess of (7) over (5) on every interval gives a contradiction.

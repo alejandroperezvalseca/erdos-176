@@ -49,7 +49,7 @@ For positions $z_\nu=f(o+pv+\nu(i-v))$, the [second window](grid.md#1-the-second
 
 Write $H_{iv}=f(o+ki+v)$. The turn $(F_i-F_v)(H_{vi}-H_{iv})$ is nonnegative. At a wrong ordered pair it equals four. In this case [at most one order can be wrong](../formal/Erdos176/Interlace/Direction.lean), because both window sums equal the same interior sign and the two targets are opposite. The sum of turns is at most $4k$ on the first grid and $8q$ on the second. For the latter, each line has length $q$ and [extends by one sign](../formal/Erdos176/Interlace/Lines.lean), so each sum has magnitude at most two. The [total number of wrong ordered pairs](../formal/Erdos176/Interlace/Tolls.lean) is therefore at most $k/2+q$.
 
-On each grid a discarded index can play only one role at a given shift. Including the omitted index $k$, the cost for equal margins is at most $2t+p-L$ pairs per shift. For even $h$ the prescribed signs $u_d$ are [balanced over $I$](../formal/Erdos176/Interlace/Balance.lean). Indeed $2I$ comprises all even residues once, translation by $h$ pairs their signs, and $w_d=-w_{2d}$ on $I$. Thus each index excluded from just one role costs half as many pairs on average. This gives $t+j+p-L$ per shift on average. Summing both grids and the wrong windows over all shifts, then multiplying by four, yields [the allowances in (1)](../formal/Erdos176/Interlace/Limiting.lean).
+On each grid a discarded index can play only one role at a given shift. Including the omitted index $k$, the cost for equal margins is at most $2t+p-L$ pairs per shift. For even $h$ the prescribed signs $u_d$ are [balanced](../formal/Erdos176/Interlace/Balance.lean) over $I$. Indeed $2I$ comprises all even residues once, translation by $h$ pairs their signs, and $w_d=-w_{2d}$ on $I$. Thus each index excluded from just one role costs half as many pairs on average. This gives $t+j+p-L$ per shift on average. Summing both grids and the wrong windows over all shifts, then multiplying by four, yields [the allowances in (1)](../formal/Erdos176/Interlace/Limiting.lean).
 
 ## 3. Odd half-period, two small alternating sums
 
@@ -75,7 +75,7 @@ W_j\ge\gamma(p^2/9-1-bp). \qquad (2)
 
 ## 4. A large alternating sum
 
-Take $3\nmid p$. If $2g_G\ge p$, the [masked second test](diagonal.md) already excludes the lengths needed here. If $2g_{G'}\ge p$ use the same elimination on the translated grid. The first charge costs $(2t+4)p$ in the sum of changes on this grid. For the second charge take both margins equal to $j+3$, giving $(2j+10)p\le2(2t+4)p$. The [four roles](../formal/Erdos176/Interlace/ReadAll.lean) now charge the images under $d\mapsto cd+h$ for $c=1,2,3,4$. These maps are [still injective modulo $h$](../formal/Erdos176/Interlace/Shifted.lean). This gives the [second lower bound](../formal/Erdos176/Interlace/Tilt.lean)
+Take $3\nmid p$. If $2g_G\ge p$, the [masked second test](diagonal.md) already excludes the lengths needed here. If $2g_{G'}\ge p$ use the same elimination on the translated grid. The first charge costs $(2t+4)p$ in the sum of changes on this grid. For the second charge take both margins equal to $j+3$, giving $(2j+10)p\le2(2t+4)p$. The [four roles](../formal/Erdos176/Interlace/ReadAll.lean) now charge the images under $d\mapsto cd+h$ for $c=1,2,3,4$. These maps are [still injective](../formal/Erdos176/Interlace/Shifted.lean) modulo $h$. This gives the [second lower bound](../formal/Erdos176/Interlace/Tilt.lean)
 
 ```math
 20W_j\ge(p-2a)(3p^2-20(2t+4)p). \qquad (3)

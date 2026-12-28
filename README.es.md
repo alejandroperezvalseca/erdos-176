@@ -98,7 +98,7 @@ Los verificadores leen los mismos pesos y no necesitan el optimizador. La [búsq
 
 ## Qué estaba resuelto
 
-Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](https://www.erdosproblems.com/176) ya contaban con respuestas propuestas. Kenta Kitamura formalizó cotas polinómicas en Lean para [dos](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean) y [raíz de k](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean). Para una proporción fija, [la colección de Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/) presenta un argumento escrito que excluye toda cota exponencial.
+Las tres preguntas sobre cotas exponenciales del [enunciado de Erdős y Graham](https://www.erdosproblems.com/176) ya contaban con respuestas propuestas. Kenta Kitamura formalizó cotas polinómicas en Lean para [dos](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean) y [raíz de k](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean). Para una proporción fija, [la colección de Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/) presenta una prueba que excluye toda cota exponencial. Su página declara el resultado formalizado en Lean e indica que la prueba escrita no tiene revisión matemática independiente.
 
 [AItoBit](https://github.com/AItoBit/erdos176-palomar) formalizó cotas cúbicas para discrepancia dos y para una fracción fija de la raíz cuadrada. [*Quadratic Bounds*](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0) demostró $N(k,2)\le18k^2$ en Lean.
 
