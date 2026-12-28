@@ -70,7 +70,7 @@ n_j&=16SBv_js_jN_j .
 \end{aligned}
 ```
 
-Apply (1) with $j=1$ in (2). The excess $3Fqe_1$ is [absorbed](../formal/Erdos176/Coupling/Cancel.lean) by $3SBv_1e_1$ in the lower estimate. By [stability](../formal/Erdos176/Stability/Energy.lean) with six slots, $\mathcal B\le B_*=\lfloor k^2(480+3q)/18\rfloor$. Define $U,Z_*$ by the affine identity
+Apply (1) with $j=1$ in (2). The excess $3Fqe_1$ is [absorbed](../formal/Erdos176/Coupling/Cancel.lean) by $3SBv_1e_1$ in the lower estimate. By [stability](../formal/Erdos176/Stability/Energy.lean) with six slots, $\mathcal B\le B_\ast=\lfloor k^2(480+3q)/18\rfloor$. Define $U,Z_\ast$ by the affine identity
 
 ```math
 U+Z_*W=B^2k\mathcal A(W)-Fq\big((2q+90)W-48pq-96B_*\big).
@@ -94,7 +94,7 @@ Write $s=q-2$. In each column let $x=F_0(b)$ and $y=F_1(b)$. For any $a\ge2$,
 \end{aligned}
 ```
 
-The [summed inequality](../formal/Erdos176/Coupling/Shrink.lean) reads $aW\le(a-2)W_1+2p(s+a)^2$. Use $a=s$, $Z_*\ge0$ and write $d W_j\ge L_j$ for the relevant variance bound. If $d>0$ and every $\gamma_j=ac_j-\mathbf{1}_{j=1}Z_*(a-2)$ is nonnegative, (3) implies
+The [summed inequality](../formal/Erdos176/Coupling/Shrink.lean) reads $aW\le(a-2)W_1+2p(s+a)^2$. Use $a=s$, $Z_\ast\ge0$ and write $d W_j\ge L_j$ for the relevant variance bound. If $d>0$ and every $`\gamma_j=ac_j-\mathbf{1}_{j=1}Z_\ast(a-2)`$ is nonnegative, (3) implies
 
 ```math
 \sum_{j < M}\gamma_j L_j\le d\left(a\left(U+\sum_{j < M} n_j\right)+2Z_*p(s+a)^2\right).

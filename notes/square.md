@@ -96,7 +96,7 @@ The [Lean theorem](../formal/Erdos176/Cycle/Bound.lean) already covers $k\ge1940
 
 First $W\ge k^3/14$. If $3\mid p$ use the interlacing inequality with $j=0,r=3$. For even $h$ use $P(m)\le36m$, $V(m)\ge(2q-4)m$ and $T=3(p^2/2-1-16p)\ge 7k^2/5$. For odd $h$ and $3\nmid p$, the two rows have respectively $P(m)\le2m$, $T\ge k^2/10$ and $P(m)=m$, $T\ge k^2/20$. In all cases the stated bound follows.
 
-Take $m=16$ in the [original upper bound (5)](kernel.md#4-four-slots). There $V=W/q+4\le2W/k$, $L\le V$, $v_*\le p$ and $\sqrt{kq}+\sqrt V+\sqrt{v_*}\le3k$, using $W\le pq^2$ and $V\le pq+4$. Substitution gives
+Take $m=16$ in the [original upper bound (5)](kernel.md#4-four-slots). There $V=W/q+4\le2W/k$, $L\le V$, $v_\ast\le p$ and $\sqrt{kq}+\sqrt V+\sqrt{v_\ast}\le3k$, using $W\le pq^2$ and $V\le pq+4$. Substitution gives
 
 ```math
 \|H\|^2\le \frac W3+8V+9000k+\frac{kp^2}{32}+8k\sqrt{k+1}< W.

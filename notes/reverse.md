@@ -73,14 +73,14 @@ The left side is increasing on this interval, since $1-6z^2+4z^3\ge0$, and excee
 
 **Large parity imbalance.** Suppose $z\ge1/2$. Since each $z_g\le1$, their squared sum is at most $1+(2z-1)^2$. Hence $e\ge z(1-z)p^2/2-1/2$. If $a\ge zp/3$, (3) gives $V_c\ge z(2-z)p^2/3-1\ge p^2/4-1$.
 
-Otherwise $i_*\ge e-r+zpa$. Doubling maps $C$ bijectively to $F$, so the [perimeter inequality](cap.md#3-odd-half-period) gives $2c_*+r\le2pa$. Consequently
+Otherwise $i_\ast\ge e-r+zpa$. Doubling maps $C$ bijectively to $F$, so the [perimeter inequality](cap.md#3-odd-half-period) gives $2c_\ast+r\le2pa$. Consequently
 
 ```math
 c_*-i_*\le (1-z)pa+r/2-e
 \le \tfrac32(1-z)pa-e\le 1/2 .
 ```
 
-Now $2i_*+j_*=T+i_*-c_*\ge p^2/2-3/2$. This proves (1).
+Now $2i_\ast+j_\ast=T+i_\ast-c_\ast\ge p^2/2-3/2$. This proves (1).
 
 ## 2. Lower bounds in the strips
 

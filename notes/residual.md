@@ -48,7 +48,7 @@ The square term $`4A^2\|Z\|^2=8A^2B`$ cancels with the contribution $-8A^2B$ fro
 
 ## 2. A centered test pays only for its own slot
 
-Use the [centered tests](center.md#2-reading-a-progression-from-inside) $U_j$ on the strips $[pj,p(q-j))$. In each residue class modulo $p$ let $s=q-2j$ and let $F$ be the column sum in the strip. Write $W_j=\sum_b(s^2-F_b^2)$. The test at $x=a+jd$ has value $G=s f(x)-F$ if $x$ belongs to the strip and $d\in D_x^*$, and zero otherwise. Here $D_x^*$ consists of the nonzero steps with $0\le x+kd < k^2$. These are the $q$ steps on the support of the test at $x$.
+Use the [centered tests](center.md#2-reading-a-progression-from-inside) $U_j$ on the strips $[pj,p(q-j))$. In each residue class modulo $p$ let $s=q-2j$ and let $F$ be the column sum in the strip. Write $W_j=\sum_b(s^2-F_b^2)$. The test at $x=a+jd$ has value $G=s f(x)-F$ if $x$ belongs to the strip and $d\in D_x^\ast$, and zero otherwise. Here $D_x^\ast$ consists of the nonzero steps with $0\le x+kd < k^2$. These are the $q$ steps on the support of the test at $x$.
 
 For $0\le i\le k$, $i\ne j$, add back the zero step. The $k$ positions $x+(i-j)d$ form an allowed progression by the [row geometry](../formal/Erdos176/Center/Moving.lean). Their sum is a sign. After removing $f(x)$ the sum has nonpositive product with $G$, since $G f(x)\ge0$. At $i=j$ the sum without the zero step is $q f(x)$. Also $\sum_x G f(x)=W_j$ over the strip. This proves the [slot calculation](../formal/Erdos176/Residual/Cross.lean)
 

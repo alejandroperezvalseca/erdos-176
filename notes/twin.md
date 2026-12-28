@@ -90,7 +90,7 @@ Use the [two grid tests](grid.md#2-selecting-the-positions-to-check) with the sa
 I=\{d:w_d\ne w_{2d}\},\qquad J=\{d:d\notin I,\ 2d\in I\}.
 ```
 
-Write $i_*= \sum_{d\in I}\Delta(d)$, $j_*=\sum_{d\in J}\Delta(d)$ and $V=\sum_{d\in I}\min(2\Delta(d),p)$. The [cycle inequalities](cap.md#2-even-half-period) apply to this averaged distance. Indeed all the triangle, perimeter, nonnegativity and total bounds used there are linear before truncation, so they hold for the average. Apply the argument to $\Delta$ itself, truncating only after averaging. We obtain
+Write $i_\ast= \sum_{d\in I}\Delta(d)$, $j_\ast=\sum_{d\in J}\Delta(d)$ and $V=\sum_{d\in I}\min(2\Delta(d),p)$. The [cycle inequalities](cap.md#2-even-half-period) apply to this averaged distance. Indeed all the triangle, perimeter, nonnegativity and total bounds used there are linear before truncation, so they hold for the average. Apply the argument to $\Delta$ itself, truncating only after averaging. We obtain
 
 ```math
 \begin{aligned}
@@ -128,7 +128,7 @@ E_I=(2j+5)p,\qquad E_J=(2j+9)p.
 
 Indeed $(4j+3+4a)h+k/2+q$ is less than the respective allowance. The sites $z_l$ for $1\le l\le a+1$ lie strictly between the two diagonal positions, and $z_{p+l}$ for $1\le l\le a$ fit because $i$ has the extra margin $a$. All these sites belong to $A_j$, including when $b=0$ and $v=q-j$.
 
-If the length-$k$ window starting at $z_l$ has sum $\sigma$ and $z_{k+l}=\sigma$, shifting it forces $z_l=\sigma$ and preserves the sum. Here $\sigma=w_{b+d}$. Thus for $I$ a discrepancy occurs at $z_{p+1}$ or $z_2$. For $J$ a discrepancy occurs at one of $z_{p+1},z_{p+2},z_4$ or the site chosen from $z_3,z_{p+3}$ by the [second test](grid.md#2-selecting-the-positions-to-check). The identity $w_{h+c}=-w_c$ makes the same choices of roles valid for both grids.
+If the window of length $k$ starting at $z_l$ has sum $\sigma$ and $z_{k+l}=\sigma$, shifting it forces $z_l=\sigma$ and preserves the sum. Here $\sigma=w_{b+d}$. Thus for $I$ a discrepancy occurs at $z_{p+1}$ or $z_2$. For $J$ a discrepancy occurs at one of $z_{p+1},z_{p+2},z_4$ or the site chosen from $z_3,z_{p+3}$ by the [second test](grid.md#2-selecting-the-positions-to-check). The identity $w_{h+c}=-w_c$ makes the same choices of roles valid for both grids.
 
 For fixed $b$, step residue and role, a site identifies the ordered pair. If signed steps differ by $mp$, equality of the sites forces the two $i$ indices to differ by $(p-l)m$ at an early site or the two $v$ indices by $-(p+l)m$ at a late site. The indicated ranges preclude a nonzero $m$. Therefore, with $\sum_{d\in I}\epsilon_d\le E_I$,
 
